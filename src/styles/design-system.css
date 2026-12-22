@@ -1,0 +1,141 @@
+@theme static {
+    --font-headline: "Plus Jakarta Sans Variable", "Alexandria Variable", "Cairo", sans-serif;
+    --font-body: "Manrope Variable", "Alexandria Variable", "Cairo", sans-serif;
+    --font-sans: "Manrope Variable", "Alexandria Variable", "Cairo", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Plus Jakarta Sans Variable", "Alexandria Variable", "Cairo", "Manrope Variable", sans-serif;
+
+    --color-primary: #0037b0;
+    --color-primary-container: #1d4ed8;
+    --color-on-primary: #ffffff;
+    --color-on-primary: #cad3ff;
+
+    --color-secondary: #505f76;
+    --color-secondary-container: #d0e1fb;
+
+    --color-tertiary: #004f35;
+    --color-tertiary-fixed: #002113;
+
+    --color-background: #f8f9fb;
+    --color-surface: #f8f9fb;
+    --color-surface-container-low: #f3f4f6;
+    --color-surface-container: #eaebee;
+    --color-surface-container-high: #e7e8eb;
+    --color-surface-container-highest: #e1e2e4;
+    --color-surface-container-lowest: #ffffff;
+
+    --color-on-surface: #191c1e;
+    --color-on-surface-variant: #434655;
+    --color-outline: #747784;
+    --color-outline-variant: #c4c5d7;
+    --color-error: #a32132;
+
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --radius-3xl: 1.5rem;
+
+
+}
+
+:root{
+    color: var(--color-on-surface);
+    background: var(--color-background);
+    font-family: var(--font-sans);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+
+    --cc-space-1: 0.25rem;
+    --cc-space-: 0.5rem;
+    --cc-space-3: 0.75rem;
+    --cc-space-4: 1rem;
+    --cc-space-6: 1.5rem;
+    --cc-space-8: 2rem;
+    --cc-space-12: 3rem;
+    --cc-space-16: 4rem;
+
+    --cc-radius-sm: 0.75rem;
+    --cc-radius-md: 1rem;
+    --cc-radius-lg: 1.5rem;
+    --cc-radius-xl: 2rem;
+
+    --cc-border-width: 1px;
+    --cc-border: var(--color-outline-variant);
+    --cc-border-strong: var(--color-outline);
+    --cc-focus-ring: var(--color-primary);
+    --cc-backdrop: rgb(25 28 30 / 0.58);
+
+    --cc-shadow-sm: 0 0.25rem 0.875rem rgb(0 21 81 / 0.06);
+    --cc-shadow-md: 0 0 0.75rem 1.875rem rgb(29 78 216 / 0.16);
+    --cc-shadow-lg: 0 1.5rem 4rem rgb(0 21 81 / 0.18 );
+
+    --cc-transition-fast: 160ms ease;
+    --cc-transition-base: 300ms ease;
+}
+
+@layer base {
+    :where([lang]:lang(ar)){
+        --font-headline: "Alexandria Variable", "Cairo", sans-serif;
+        --font-body: "Alexandria Variable", "Cairo", ui-sans-serif, system-ui, sans-serif;
+        --font-sans: var(--font-body);
+        --font-display: var(--font-headline);
+        font-family: var(--font-body);
+
+    }
+
+    :where([lang]:lang(en)){
+        --font-headline: "Plus Jakarta Sans Variable", "Alexandria Variable", "Cairo", sans-serif;
+        --font-body: "Manrope Variable", "Alexandria Variable", "Cairo", ui-sans-serif, system-ui, sans-serif;
+        --font-sans: var(--font-body);
+        --font-display: var(--font-headline);
+        font-family: var(--font-body);
+    }
+
+    *{
+        border-color: color-mix(in srgb, var(--color-outline-variant) 40%, transparent);
+    }
+
+    body{
+        @apply bg-background text-on-surface font-body antialiased;
+    }
+
+    :focus-visible{
+        outline: 0.1875rem solid var(--cc-focus-ring);
+        outline-offset: 0.1875rem;
+    }
+
+    ::selection{
+        background: color-mix(in srgb, var(--color-primary) 20%, transparent);
+        color: var(--color-primary);
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-primary to-primary-container px-6 py-3 font-headline font-semibold text-on-primary shadow-[0_4px_14px_rgba(0,55,176,0.3)] transition-all duration-300
+        hover:shadow-[0_12px_30px_rgba(29,78,216,0.25)] active:scale-95;
+    }
+
+    .btn-outline {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-outline-variant/30 bg-transparent px-6 py-3 text-center font-headline font-semibold text-primary transition-all duration-300 hover:bg-surface-container-low active:scale-95;
+    }
+
+    .glass, .glass-card {
+        @apply border border-white/20 bg-surface-container-lowest/80 backdrop-blur-xl;
+        box-shadow: var(--cc-shadow-sm);
+    }
+
+    .surface-card{
+        @apply rounded-3xl border border-outline-variant/10 bg-surface-container-lowest;
+        box-shadow: var(--cc-shadow-sm);
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
