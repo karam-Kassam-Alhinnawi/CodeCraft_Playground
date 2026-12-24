@@ -1,0 +1,97 @@
+.prompt-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(17rem,32%);
+    align-items: start;
+    gap: var(--cc-space-6);
+}
+
+.prompt-sheet {min-width: 0;}
+
+.prompt-sheet .cc-field__label {
+    font-size: 1.1rem;
+    font-weight: 750;
+    
+}.prompt-sheet textarea.cc-field__control {
+        resize: vertical;
+        min-height: 12rem;
+        font-size: 1rem;
+        line-height: 1.85;
+        text-align: start;
+        padding: 1rem;
+    }
+
+.prompt-counts, .prompt-counts div, .prompt-actions, .prompt-templates button {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+}
+.prompt-counts, .prompt-actions {flex-wrap: wrap}
+.prompt-counts {
+    margin: .85rem 0 1.3rem;
+    gap:.6rem 1.5rem;
+    color: var(--color-secondary);
+    font-size: .88rem;
+}
+
+.prompt-counts dd {
+    color: var(--color-primary);
+    font-weight: 750;
+    font-variant-numeric: tubular-nums;
+}
+
+.prompt-actions {
+    border-block-start: 1px solid var(--line);
+    padding-block-start: 1.2rem;
+}
+
+.prompt-sheet [role=status]:not(:empty){
+    margin-top: .75rem;
+    color: var(--color-primary);
+}
+
+.prompt-templates {
+    padding: clamp(1.1rem, 2vw, 1.6rem);
+    border: 1px solid var(--color-secondary-container);
+    border-radius: var(--cc-radius-lg);
+    background: linear-gradient(125deg, #f1f7ff, #dceaff)
+}
+[data-theme=dark].prompt-templates {
+    background: linear-gradient(125deg, #121f38, #183465)
+}
+
+.prompt-templates p {
+    color: var(--color-on-surface-variant);
+    margin: .5rem 0 1.125rem;
+    font-size: .94rem
+}
+
+.prompt-templates button {
+    width: 100%;
+    text-align: start;
+    padding: .95rem .85rem;
+    margin-top: .7rem;
+    cursor: pointer;
+    font-size: .94rem;
+    font-weight: 650;
+    background: var(--color-surface-container-lowest);
+    border-radius: var(--cc-radius-sm);
+    border: 1px solid var(--line)
+}
+
+.prompt-templates button svg {
+    color: var(--color-primary)
+}
+
+.prompt-templates button svg:last-child {
+    margin-inline-start: auto;
+}
+
+.prompt-templates button:is(:hover, :focus-visible) {
+    border-color: var(--color-primary);
+    box-shadow: var(--cc-shadow-sm)
+}
+
+@media (max-width: 1050px) {
+    .prompt-workspace {grid-template-columns: minmax(0,1fr); gap: 1rem}
+    .prompt-sheet textarea.cc-field__control {height: 14rem}
+}

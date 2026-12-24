@@ -1,0 +1,46 @@
+.practice-stack {display: grid; gap: .75rem; min-inline-size: 0;}
+.practice {
+    padding-block: var(--cc-space-6);
+    border-block: 1px solid var(--cc-border);
+    overflow-wrap: anywhere;
+}
+
+.practice h2 {font-size: 1.15rem; font-weight: 750; color: var(--color-primary);}
+.practice legend {padding-block-end: .75rem; line-height: 1.7;}
+.practice-row, .practice-actions, .practice-handle{
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+}
+
+.practice-row{
+    border: 1px solid var(--cc-border);
+    border-radius: var(--cc-radius-sm);
+    padding: .5rem;
+    line-height: 1.65;
+}
+
+label.practice-row {cursor: 'pointer'; padding: .85rem; gap: .8rem}
+
+.practice-row input {accent-color: var(--color-primary); inline-size: 1.1rem; block-size: 1.1rem; flex: none}
+
+.practice-row:has(:checked), .practice-row[data-target=true]{
+    border-color: var(--color-primary);
+    background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+
+.practice-label {flex: 1; min-inline-size: 0}
+.practice-handle{
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+    color: var(--color-secondary);
+    min-block-size: 44px;
+    min-inline-size: 40px;
+}
+
+.practice-handle:active {cursor: grabbing}
+.practice-row .cc-button {padding: 0; min-inline-size: 36px; min-block-size: 40px}
+.practice-actions {flex-wrap: wrap}
+.practice-error {color: var(--color-error)}
+.practice [role=status]:empty {margin: 0; height: 0}

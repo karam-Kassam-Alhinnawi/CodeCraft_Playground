@@ -1,0 +1,69 @@
+.lesson-markdown{
+    min-inline-size: 0;
+    line-height:1.95;
+    overflow-wrap: anywhere;
+}
+
+.lesson-markdown > * + * {margin-block-start: var(--cc-space-4);}
+
+.lesson-markdown:is(h2,h3,h4){
+    margin-block-start: var(--cc-space-6);
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+.lesson-markdown ul {
+    list-style: disc
+}
+
+.lesson-markdown ol {
+    list-style: decimal;
+}
+
+.lesson-markdown :is(ul,ol) {
+    padding-inline-start: var(--cc-space-6);
+}
+
+.lesson-markdown li::marker {color: var(--color-primary);}
+
+.lesson-markdown a {
+    color: var(--color-primary); 
+    text-decoration: underline
+}
+
+.lesson-markdown blockquote {
+    margin-inline: 0;
+}
+
+.lesson-markdown :is(pre, :not(pre) > code){
+    background: var(--color-surface-container-low);
+    border-radius: var(--cc-space-2);
+    text-align: start;
+}
+
+.lesson-panel {
+    grid-template-columns: minmax(0,1fr);
+}
+
+.lesson-position {
+    color: var(--color-secondary); 
+    font-size: 0.875rem
+}
+
+.lesson-nav{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--cc-space-4);
+    border-block-start: var(--cc-border-width) solid var(--cc-border);
+    padding-block-start: var(--cc-space-4);
+}
+
+.lesson-nav a:last-child {
+    margin-inline-start: auto
+}
+
+.lesson-nav a {
+    min-block-size: 2.75rem
+}

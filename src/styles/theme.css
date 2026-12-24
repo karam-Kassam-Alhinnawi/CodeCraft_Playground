@@ -1,0 +1,42 @@
+:root{
+    color-scheme:light;
+    --line: color-mix(in srgb, var(--cc-border) 52%, transparent);
+    --selected: color-mix(in srgb, var(--color-primary-container) 8%, var(--color-surface-container-lowest));
+}
+
+:root[data-theme="dark"]{
+    color-scheme: dark;
+    --color-background: #0c111d;
+    --color-surface: #0c111d;
+    --color-surface-container-lowest: #131c2b;
+    --color-surface-container-low: #192436;
+    --color-surface-container: #243146;
+    --color-surface-container-high: #303e54;
+    --color-surface-container-highest: #39475d;
+    --color-on-surface: #f0f4fc;
+    --color-on-surface-variant: #bdc9db;
+    --color-outline: #91a1bb;
+    --color-outline-variant: #465875;
+    --color-primary: #a4c3ff;
+    --color-primary-container: #91abfd;
+    --color-on-primary: #091c44;
+    --color-secondary: #b2c0d8;
+    --color-secondary-container: #203963;
+    --color-tertiary: #86e8c1;
+    --color-error: #c30714;
+    --cc-shadow-sm: 0 4px 14px rgb(0 0 0 / 12%);
+    --cc-shadow-md: 0 12px 30px rgb(0 0 0 / 25%);
+    --cc-shadow-lg: 0 24px 64px rgb(0 0 0 / 40%);
+    --cc-backdrop: rgb(0 5 15 / 72%)
+}
+
+.tone-prompt {--accent: var(--color-primary-container)}
+.tone-context {--acacent: #7952cb;}
+.tone-tokenizer {--accent: #008675;}
+.tone-temperature {--accent: #c65a19;}
+.tone-agents {--accent: #b7428b;}
+
+[data-theme="dark"] .tone-context {--accent: #be9bff}
+[data-theme="dark"] .tone-tokenizer {--accent: #59dfc6;}
+[data-theme="dark"] .tone-temperature {--accent: #ffb677;}
+[data-theme="dark"] .tone-agents {--accent: #f1a0d4}

@@ -1,0 +1,37 @@
+.token-lab {
+    display: grid;
+    gap: 1.15rem;
+    grid-template-columns: minmax(0,1fr);
+}
+.token-tools, .token-tools label, .token-total{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+    font-weight: 650;
+}
+
+.token-tools select, .token-total {
+    border-radius: var(--cc-radius-sm);
+    padding: .6rem 1rem;
+    background: var(--selected);
+    color: var(--color-primary);
+    border: 1px solid var(--color-secondary-container);
+}
+
+.token-tools select {cursor: pointer; max-width: 100%}
+
+.token-total {margin-inline-start: auto}
+.token-total strong {font-size: 1.25rem; font-variant-numeric: tabular-nums}
+.token-lab p, .token-lab small {color: var(--color-secondary)}
+.token-panes {display: grid; grid-template-columns: repeat(2, minmax(0.1fr)); gap : 1rem}
+.token-panes textarea {font-size: 1rem; line-height: 1.8; text-align: start}
+.token-panes textarea[readonly] {
+    background: var(--selected);
+}
+.token-panes textarea[dir=ltr] {font-family: ui-monospace, monospace;}
+@media (max-width: 760px){
+    .token-panes {grid-template-columns: minmax(0,1fr);}
+    .token-panes textarea {height: 9rem;}
+    .token-total {margin-inline-start: 0;}
+}

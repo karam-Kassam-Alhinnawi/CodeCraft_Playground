@@ -1,0 +1,324 @@
+{
+  "id": "ai-foundations",
+  "titleKey": "road.title",
+  "introKey": "road.intro",
+  "level": "beginner",
+  "modules": [
+    {
+      "id": "first-steps",
+      "titleKey": "road.title",
+      "lessons": [
+        {
+          "id": "what-is-ai",
+          "topic": "models",
+          "durationMinutes": 4,
+          "content": {
+            "ar": {
+              "title": "شو يعني ذكاء اصطناعي؟",
+              "markdown": "عندك ملاحظات محاضرة وبدك تراجعها. فيك تستخدم الذكاء الاصطناعي لترتيبها حسب الموضوع أو لتوليد أسئلة جديدة. شو الفرق؟\n\n## التصنيف والتوليد\n\nنموذج التصنيف بيختار فئة من خيارات محدّدة. النموذج التوليدي بيبني محتوى جديد بناءً على الأنماط اللي تعلّمها والطلب اللي أعطيته ياه.\n\n> «صنّف الفقرة كتعريف أو مثال» مهمة تصنيف. «اكتب سؤال من الفقرة» مهمة توليد.\n\n## جرّب بنفسك\n\nاختَر فقرة من ملاحظاتك. اكتب اسم الموضوع، وبعدين حوّل الفقرة لسؤال. أي خطوة أنتجت نص جديد؟"
+            },
+            "en": {
+              "title": "What is AI?",
+              "markdown": "You have a page of lecture notes. AI can sort them by topic or turn them into new practice questions. What changes between these tasks?\n\n## Classification and generation\n\nA classifier picks a category from a set of options. A generative model creates content using patterns it learned and the instructions you give it.\n\n> “Label this paragraph as a definition or an example” asks for classification. “Write a question about this paragraph” asks for generation.\n\n## Try it yourself\n\nPick a paragraph. Assign it a topic, then turn it into a question. Which step required new wording?"
+            }
+          },
+          "challenges": [
+            {
+              "id": "what-is-ai-check",
+              "instructionsKey": "road.choice",
+              "hints": [
+                {
+                  "id": "hint",
+                  "afterAttempts": 1,
+                  "textKey": "road.modelshint"
+                },
+                {
+                  "id": "more",
+                  "afterAttempts": 2,
+                  "textKey": "road.modelsmore"
+                }
+              ],
+              "activity": {
+                "kind": "quiz",
+                "passPercent": 100,
+                "questions": [
+                  {
+                    "id": "what-is-ai",
+                    "promptKey": "road.modelsq",
+                    "explanationKey": "road.modelswhy",
+                    "response": {
+                      "kind": "single-choice",
+                      "choices": [
+                        {
+                          "id": "a",
+                          "textKey": "road.modelsa"
+                        },
+                        {
+                          "id": "b",
+                          "textKey": "road.modelsb"
+                        },
+                        {
+                          "id": "c",
+                          "textKey": "road.modelsc"
+                        }
+                      ],
+                      "correctAnswerId": "b"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "how-models-write",
+          "topic": "tokens",
+          "durationMinutes": 4,
+          "content": {
+            "ar": {
+              "title": "كيف بيكتب النموذج؟",
+              "markdown": "جرّب تكمّل جملة «لما برد الجو لبست…». ممكن تقول جاكيت أو كنزة. السياق بيخلّي بعض الكلمات أرجح من غيرها.\n\n## من أجزاء صغيرة لجواب كامل\n\nالنموذج اللغوي بيقسّم النص لوحدات اسمها **توكنات**. التوكن ممكن يكون كلمة، جزء منها أو علامة ترقيم. بيقدّر احتمالات التوكن التالي، بيختار واحد، وبيرجع بيكرّر الخطوة.\n\n> «عاصمة فرنسا هي…» إلها تكملة متوقّعة. بس سهولة توقّع كلمة ما بتضمن صحّة كل جواب.\n\n## جرّب بنفسك\n\nافتح مختبر التوكنات وجرّب جملتين بنفس المعنى بالعربي والإنجليزي. قارن التقديرات."
+            },
+            "en": {
+              "title": "How a model writes",
+              "markdown": "Finish “When it got cold, I put on my…” You could say coat or sweater. Context makes some continuations more likely.\n\n## From tokens to an answer\n\nA language model breaks text into **tokens**. A token can be a word, part of a word or punctuation. The model estimates probabilities for the next token, selects one and repeats the process.\n\n> “The capital of France is…” has a predictable continuation. A likely continuation is no guarantee of factual accuracy.\n\n## Try it yourself\n\nTry two sentences with the same meaning in Arabic and English in the tokenizer lab. Compare the estimates."
+            }
+          },
+          "challenges": [
+            {
+              "id": "how-models-write-check",
+              "instructionsKey": "road.choice",
+              "hints": [
+                {
+                  "id": "hint",
+                  "afterAttempts": 1,
+                  "textKey": "road.tokenshint"
+                },
+                {
+                  "id": "more",
+                  "afterAttempts": 2,
+                  "textKey": "road.tokensmore"
+                }
+              ],
+              "activity": {
+                "kind": "quiz",
+                "passPercent": 100,
+                "questions": [
+                  {
+                    "id": "how-models-write",
+                    "promptKey": "road.tokensq",
+                    "explanationKey": "road.tokenswhy",
+                    "response": {
+                      "kind": "single-choice",
+                      "choices": [
+                        {
+                          "id": "a",
+                          "textKey": "road.tokensa"
+                        },
+                        {
+                          "id": "b",
+                          "textKey": "road.tokensb"
+                        },
+                        {
+                          "id": "c",
+                          "textKey": "road.tokensc"
+                        }
+                      ],
+                      "correctAnswerId": "a"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "give-ai-context",
+          "topic": "source",
+          "durationMinutes": 5,
+          "content": {
+            "ar": {
+              "title": "شو بيعرف عن ملاحظاتك؟",
+              "markdown": "إذا قلت للنموذج «اختبرني بمحاضرة مبارح»، كيف رح يعرف شو أخدتوا؟\n\n## حدّد المصدر\n\nافتح محادثة جديدة. انسخ الجزء المطلوب من ملاحظاتك بعد حذف الأسماء والبيانات الخاصة. حدّد شو لازم يعمل النموذج إذا المعلومة ناقصة.\n\n> اعتمد بس على النص التالي. إذا الجواب مو موجود، اكتب «غير مذكور». النص: بيتحوّل الماء من سائل لغاز بالتبخّر.\n\n## جرّب بنفسك\n\nاسأل عن اسم العملية، وبعدين عن درجة الحرارة. أي جواب موجود بالنص؟"
+            },
+            "en": {
+              "title": "What can the model see?",
+              "markdown": "If you say “Quiz me on yesterday’s lecture,” how will the model know what you covered?\n\n## Give it a source\n\nOpen a fresh chat. Paste the relevant excerpt after removing names and private details. Tell the model what to do when a detail is missing.\n\n> Use only this note. If the answer is missing, say “not stated.” Note: Water turns from liquid to gas through evaporation.\n\n## Try it yourself\n\nAsk for the name of the process, then ask for the temperature. Which answer does the note contain?"
+            }
+          },
+          "challenges": [
+            {
+              "id": "give-ai-context-check",
+              "instructionsKey": "road.choice",
+              "hints": [
+                {
+                  "id": "hint",
+                  "afterAttempts": 1,
+                  "textKey": "road.sourcehint"
+                },
+                {
+                  "id": "more",
+                  "afterAttempts": 2,
+                  "textKey": "road.sourcemore"
+                }
+              ],
+              "activity": {
+                "kind": "quiz",
+                "passPercent": 100,
+                "questions": [
+                  {
+                    "id": "give-ai-context",
+                    "promptKey": "road.sourceq",
+                    "explanationKey": "road.sourcewhy",
+                    "response": {
+                      "kind": "single-choice",
+                      "choices": [
+                        {
+                          "id": "a",
+                          "textKey": "road.sourcea"
+                        },
+                        {
+                          "id": "b",
+                          "textKey": "road.sourceb"
+                        },
+                        {
+                          "id": "c",
+                          "textKey": "road.sourcec"
+                        }
+                      ],
+                      "correctAnswerId": "c"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "check-ai-answers",
+          "topic": "verify",
+          "durationMinutes": 5,
+          "content": {
+            "ar": {
+              "title": "دقّق بالجواب",
+              "markdown": "الملاحظات بتقول «شارك ١٢ طالب بالورشة». النموذج كتب «شارك ١٢ طالب يوم الخميس». من وين إجت كلمة الخميس؟\n\n## اربط كل ادّعاء بدليل\n\nقسّم الجواب لمعلومات صغيرة. ارجع للمصدر وحدّد الجملة اللي بتدعم كل معلومة. إذا ما لقيت دليل، احذف التفصيل أو تحقّق منه بمصدر موثوق.\n\n> عدد المشاركين مدعوم بالنص. يوم الورشة غير مذكور، حتى لو كان الجواب واثق.\n\n## جرّب بنفسك\n\nراجع هالجواب: «شارك ١٢ طالب بالورشة المجانية». أي كلمة بدها دليل إضافي؟"
+            },
+            "en": {
+              "title": "Check the answer",
+              "markdown": "Your notes say “12 students attended the workshop.” The model writes “12 students attended on Thursday.” Where did Thursday come from?\n\n## Match each claim to evidence\n\nSplit the answer into claims. Find a line in the source supporting each one. Remove unsupported details or check them against a reliable source.\n\n> The attendance count is supported. The day is missing, however confident the answer sounds.\n\n## Try it yourself\n\nReview “12 students attended the free workshop.” Which word needs more evidence?"
+            }
+          },
+          "challenges": [
+            {
+              "id": "check-ai-answers-check",
+              "instructionsKey": "road.choice",
+              "hints": [
+                {
+                  "id": "hint",
+                  "afterAttempts": 1,
+                  "textKey": "road.verifyhint"
+                },
+                {
+                  "id": "more",
+                  "afterAttempts": 2,
+                  "textKey": "road.verifymore"
+                }
+              ],
+              "activity": {
+                "kind": "quiz",
+                "passPercent": 100,
+                "questions": [
+                  {
+                    "id": "check-ai-answers",
+                    "promptKey": "road.verifyq",
+                    "explanationKey": "road.verifywhy",
+                    "response": {
+                      "kind": "single-choice",
+                      "choices": [
+                        {
+                          "id": "a",
+                          "textKey": "road.verifya"
+                        },
+                        {
+                          "id": "b",
+                          "textKey": "road.verifyb"
+                        },
+                        {
+                          "id": "c",
+                          "textKey": "road.verifyc"
+                        }
+                      ],
+                      "correctAnswerId": "b"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "build-study-cards",
+          "topic": "cards",
+          "durationMinutes": 7,
+          "content": {
+            "ar": {
+              "title": "مشروعك الأول: بطاقات مراجعة",
+              "markdown": "صار وقت تجمع الخطوات بمشروع صغير. رح تعمل بطاقتين فيك تختبر حالك فيهن وتراجع مصدر كل جواب.\n\n## اكتب الطلب وجرّبه\n\nاستخدم هالملاحظات: التبخّر تحوّل السائل لغاز. التكاثف تحوّل الغاز لسائل.\n\n1. اطلب بطاقتين، كل وحدة عن عملية مختلفة.\n2. حدّد الحقول: السؤال، الجواب، والدليل من النص.\n3. طابق كل دليل مع الملاحظات وصحّح أي خطأ.\n\n> سؤال: شو اسم تحوّل الغاز لسائل؟ **الجواب:** التكاثف. **الدليل:** «التكاثف تحوّل الغاز لسائل».\n\n## جرّب بنفسك\n\nاكتب البطاقة التانية بنفسك. غطّي الجواب وجرّب تحلّها، وبعدين كرّر التجربة مع فقرة من دراستك."
+            },
+            "en": {
+              "title": "First project: study cards",
+              "markdown": "Combine the steps into a small project. Make two cards you can use to test yourself and trace each answer to its source.\n\n## Write and test the prompt\n\nUse these notes: Evaporation changes liquid into gas. Condensation changes gas into liquid.\n\n1. Ask for two cards, one per process.\n2. Specify three fields: question, answer and supporting quote.\n3. Compare each quote with the notes and fix any errors.\n\n> Question: What changes gas into liquid? **Answer:** Condensation. **Evidence:** “Condensation changes gas into liquid.”\n\n## Try it yourself\n\nWrite the second card yourself. Cover the answer and try it, then repeat with a paragraph from your own notes."
+            }
+          },
+          "challenges": [
+            {
+              "id": "build-study-cards-check",
+              "instructionsKey": "road.choice",
+              "hints": [
+                {
+                  "id": "hint",
+                  "afterAttempts": 1,
+                  "textKey": "road.cardshint"
+                },
+                {
+                  "id": "more",
+                  "afterAttempts": 2,
+                  "textKey": "road.cardsmore"
+                }
+              ],
+              "activity": {
+                "kind": "quiz",
+                "passPercent": 100,
+                "questions": [
+                  {
+                    "id": "build-study-cards",
+                    "promptKey": "road.cardsq",
+                    "explanationKey": "road.cardswhy",
+                    "response": {
+                      "kind": "single-choice",
+                      "choices": [
+                        {
+                          "id": "a",
+                          "textKey": "road.cardsa"
+                        },
+                        {
+                          "id": "b",
+                          "textKey": "road.cardsb"
+                        },
+                        {
+                          "id": "c",
+                          "textKey": "road.cardsc"
+                        }
+                      ],
+                      "correctAnswerId": "a"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

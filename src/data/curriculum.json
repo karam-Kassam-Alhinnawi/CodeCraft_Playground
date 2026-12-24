@@ -1,0 +1,236 @@
+{
+  "id": "prompt-engineering",
+  "titleKey": "course.title",
+  "introKey": "course.intro",
+  "level": "beginner",
+  "modules": [
+    {
+      "id": "prompt-basics",
+      "titleKey": "course.title",
+      "lessons": [
+        {
+          "id": "define-the-task",
+          "topic": "task",
+          "content": {
+            "ar": {
+              "title": "حدّد المطلوب",
+              "markdown": "بدل ما تكتب «ساعدني أدرس»، اسأل حالك شو بدك يكون قدّامك بعد ما تقرأ الإجابة.\n\n## ابدأ بفعل واضح\n\n- **لخّص** إذا بدك تراجع الأفكار بسرعة.\n- **قارن** إذا في مفهومين عم تخلط بينهن.\n- **اختبرني** إذا بدك تتأكد إنك فهمت.\n\n## مثال\n\n> اكتب لي خمس أسئلة مراجعة من ملاحظات المحاضرة اللي رح أرفقها.\n\n## جرّب بنفسك\n\nحوّل «ساعدني بالإنجليزي» لطلب فيه فعل واضح وعدد محدّد من الأمثلة."
+            },
+            "en": {
+              "title": "Define the task",
+              "markdown": "Before writing “help me study,” decide what you want to have in front of you when the model finishes.\n\n## Start with a precise verb\n\n- **Summarize** for a quick review.\n- **Compare** to distinguish two similar ideas.\n- **Quiz me** to test what you remember.\n\n## Example\n\n> Write five practice questions based on the lecture notes I attach.\n\n## Try it yourself\n\nTurn “help me with English” into a request with a specific action and a number of examples."
+            }
+          },
+          "challenges": [
+            {
+              "id": "define-the-task-practice",
+              "instructionsKey": "practice.taskTitle",
+              "activity": {
+                "kind": "quiz",
+                "passPercent": 100,
+                "questions": [
+                  {
+                    "id": "task",
+                    "promptKey": "practice.task",
+                    "explanationKey": "practice.taskTip",
+                    "response": {
+                      "kind": "multiple-choice",
+                      "choices": [
+                        {
+                          "id": "vague",
+                          "textKey": "practice.vague"
+                        },
+                        {
+                          "id": "compare",
+                          "textKey": "practice.compare"
+                        },
+                        {
+                          "id": "help",
+                          "textKey": "practice.help"
+                        },
+                        {
+                          "id": "write",
+                          "textKey": "practice.write"
+                        }
+                      ],
+                      "correctAnswerIds": [
+                        "compare",
+                        "write"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "hints": [
+                {
+                  "id": "task-1",
+                  "afterAttempts": 1,
+                  "textKey": "practice.taskHint1"
+                },
+                {
+                  "id": "task-2",
+                  "afterAttempts": 2,
+                  "textKey": "practice.taskHint2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "add-context",
+          "topic": "context",
+          "content": {
+            "ar": {
+              "title": "أضف السياق",
+              "markdown": "لو طلبت نفس الأسئلة لطالب سنة أولى ولأستاذ اقتصاد، أكيد بيختلف مستوى الصعوبة. اختَر التفاصيل اللي بتأثّر على الإجابة.\n\n## أي تفاصيل بتغيّر النتيجة؟\n\n- **المستوى** — شو بتعرف عن الموضوع؟\n- **المصدر** — أي ملاحظات لازم يعتمد عليها النموذج؟\n- **الهدف** — بدك تفهم الفكرة ولا تتدرّب على الحساب؟\n\n## مثال\n\n> أنا طالب سنة أولى وهاي أول مرة بدرس مرونة الطلب. اكتب لي خمس أسئلة من الملاحظات المرفقة، وركّز على أمثلة من الحياة اليومية.\n\n## جرّب بنفسك\n\nخد طلبك من الدرس السابق وحدّد مستواك وموقف واحد رح تستخدم فيه الإنجليزي."
+            },
+            "en": {
+              "title": "Add context",
+              "markdown": "A first-year student and an economics professor need different practice questions. Include the details that change the difficulty or focus.\n\n## Which details change the answer?\n\n- **Level** — What do you already know?\n- **Source** — Which notes should the model use?\n- **Goal** — Do you need to explain the concept or do the math?\n\n## Example\n\n> I’m a first-year student studying demand elasticity for the first time. Write five questions from the attached notes using everyday examples.\n\n## Try it yourself\n\nTake your previous request and add your English level and one situation where you plan to use the language."
+            }
+          },
+          "challenges": [
+            {
+              "id": "add-context-practice",
+              "instructionsKey": "practice.contextTitle",
+              "activity": {
+                "kind": "quiz",
+                "passPercent": 100,
+                "questions": [
+                  {
+                    "id": "context",
+                    "promptKey": "practice.context",
+                    "explanationKey": "practice.contextTip",
+                    "response": {
+                      "kind": "ordering",
+                      "items": [
+                        {
+                          "id": "goal",
+                          "textKey": "practice.goal"
+                        },
+                        {
+                          "id": "level",
+                          "textKey": "practice.level"
+                        },
+                        {
+                          "id": "source",
+                          "textKey": "practice.source"
+                        }
+                      ],
+                      "correctOrder": [
+                        "level",
+                        "source",
+                        "goal"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "hints": [
+                {
+                  "id": "context-1",
+                  "afterAttempts": 1,
+                  "textKey": "practice.contextHint1"
+                },
+                {
+                  "id": "context-2",
+                  "afterAttempts": 2,
+                  "textKey": "practice.contextHint2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "choose-the-format",
+          "topic": "format",
+          "content": {
+            "ar": {
+              "title": "اختَر شكل الإجابة",
+              "markdown": "تخيّل إنك عم تحلّ اختبار قصير. كيف بتفضّل ترتّب الأسئلة والأجوبة حتى تقدر تختبر حالك؟\n\n## خلي الإجابة سهلة الاستخدام\n\n- حدّد عدد الأسئلة وطريقة ترقيمها.\n- اطلب قسم مستقل للإجابات بعد آخر سؤال.\n- حدّد طول الشرح لكل إجابة.\n\n## مثال\n\n> رقّم الأسئلة من ١ إلى ٥. بعد آخر سؤال، حطّ الإجابات بقسم منفصل واشرح كل إجابة بجملة.\n\n## جرّب بنفسك\n\nاجمع المهمة والسياق وشكل الإجابة ببرومبت واحد. بعدها افتح مختبر البرومبت وقارن طلبك بالمثال."
+            },
+            "en": {
+              "title": "Choose the response format",
+              "markdown": "Imagine taking a short practice test. How should the questions and answers be arranged so you can test yourself?\n\n## Make the answer easy to use\n\n- Specify the number of questions and how to label them.\n- Ask for a separate answer key after the last question.\n- Choose how much explanation each answer needs.\n\n## Example\n\n> Number the questions from 1 to 5. After the last question, add a separate answer key with a one-sentence explanation for each answer.\n\n## Try it yourself\n\nCombine the task, context and format into one prompt. Open the prompt lab and compare your request with the example."
+            }
+          },
+          "challenges": [
+            {
+              "id": "choose-the-format-practice",
+              "instructionsKey": "practice.formatTitle",
+              "activity": {
+                "kind": "quiz",
+                "passPercent": 100,
+                "questions": [
+                  {
+                    "id": "format",
+                    "promptKey": "practice.format",
+                    "explanationKey": "practice.formatTip",
+                    "response": {
+                      "kind": "structured-text",
+                      "fields": [
+                        {
+                          "id": "count",
+                          "labelKey": "practice.count",
+                          "accepted": [
+                            "5",
+                            "five",
+                            "خمس",
+                            "خمسة"
+                          ]
+                        },
+                        {
+                          "id": "location",
+                          "labelKey": "practice.location",
+                          "accepted": [
+                            "end",
+                            "the end",
+                            "at the end",
+                            "after the questions",
+                            "after all questions",
+                            "after the last question",
+                            "النهاية",
+                            "نهاية",
+                            "بالنهاية",
+                            "في النهاية",
+                            "بعد الأسئلة",
+                            "بعد آخر سؤال",
+                            "بعد الاسئلة"
+                          ]
+                        },
+                        {
+                          "id": "length",
+                          "labelKey": "practice.length",
+                          "accepted": [
+                            "1",
+                            "one",
+                            "one sentence",
+                            "جملة",
+                            "جملة واحدة",
+                            "واحدة"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "hints": [
+                {
+                  "id": "format-1",
+                  "afterAttempts": 1,
+                  "textKey": "practice.formatHint1"
+                },
+                {
+                  "id": "format-2",
+                  "afterAttempts": 2,
+                  "textKey": "practice.formatHint2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

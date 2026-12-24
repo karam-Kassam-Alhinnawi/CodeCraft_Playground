@@ -1,0 +1,189 @@
+.road-hero{
+    isolation: isolate;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: clamp(1.6rem, 3.5vw, 3.4rem);
+    border-radius: 1.65rem;
+    border: 1px solid var(--color-secondary-container);
+    background:linear-gradient(115deg, #f1f7ff, #dceaff);
+}
+
+[data-theme=dark].road-hero {
+    background: linear-gradient(115deg, #121f38, #183465);
+}
+.road-hero::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(#5488de66 1px, transparent 1.3px center / 17px 17px);
+    mask-imge: linear-gradient(to right, transparent 35%, black);
+}
+.road-hero:dir(rtl)::before, .road-art:dir(rtl) {
+    transform: scaleX(-1);
+}
+.road-art{
+    width: 100%;
+    max-height: 15rem;
+    filter: drop-shadow(0 14px 10px #0037b01c);
+}
+
+.app-content .road-hero :is(h1,h2){
+    font-size: clamp(1.9rem, 3.55vw, 3.35rem);
+    line-height: 1.3;
+    font-weight: 800; margin: .4rem 0; text-wrap: balance;
+}
+
+.road-hero:lang(en) :is(h1,h2){
+    letter-spacing: -.045em;
+}
+
+.road-hero span, .road-hero strong, .road-link{
+    color: var(--color-primary);
+}
+
+.road-hero p, .road-tile p {
+    line-height: 1.85;
+    color: var(--color-on-surface-variant);
+}
+
+.road-hero p{
+    margin-top: .8rem; max-width: 32rem;
+}
+
+.road-cta, .road-link, .road-meta, .road-list li > * {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+}
+
+.road-cta {
+    display: inline-flex;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    padding: .8rem 1.3rem;
+    margin-top: 1.25rem;
+    border-radius: 2rem;
+    font-weight: 700;
+}
+
+.road-cta:hover{
+    background: var(--color-primary-container);
+}
+.road-heading {
+    margin: 2rem 0 1rem;
+}
+
+.road-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.25rem;
+}
+
+.road-tile, .road-list li > * {
+    background: var(--color-surface-container-lowest);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    box-shadow: var(--cc-shadow-sm);
+}
+
+.road-tile{
+    padding: clamp(1.2rem, 2.4vw, 2rem);
+    display: grid;
+    grid-template-rows: auto auto 1fr auto auto; 
+    gap: .85rem;
+}
+
+.app-content .road-tile h3 {font-size: 1.4rem}
+
+.road-meta, .road-list small {
+    font-weight: 600;
+    font-size: .85rem;
+    color: var(--color-secondary);
+}
+
+.road-link {margin-top: .4rem}
+.road-icon {display: grid; place-items: center; width: 2.85rem;
+height: 2.85rem; flex: none; background: var(--selected); color: var(--color-primary); border-radius: .95rem;
+}
+
+.road-list {
+    margin-top: 1.4rem;
+}
+
+.road-list li {
+    position: relative;
+}
+
+.road-list li + li {
+    margin-top: 1rem;
+}
+
+.road-list li + li::before{
+    content: "" 
+    ;position: absolute;
+    
+    inset-inline-start: 2.62rem;
+     top: -1rem; height: 1rem; 
+     border-inline-start: 2px dashed var(--color-outline-variant)
+}
+
+.road-list li > * {
+    padding: 1rem 1.2rem;
+}
+
+.road-list strong {
+    display: block;
+    font-size: 1.05rem;
+}
+
+.road-list .directional {
+    margin-inline-start: auto;
+}
+
+.road-list [data-state=current] a {
+    border-color: var(--color-primary);
+    background: var(--selected);
+}
+
+[data-state=current] .road-icon {
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+}
+
+[data-state=done]:is(.road-icon, small) {
+    color: var(--color-tertiary)
+}
+
+[data-state=done] .road-icon {
+    background: color-mix(in srgb, var(--color-tertiary-fixed) 22%, transparent)
+}
+
+[data-state=locked]:is(div, .road-icon){
+    background: var(--color-surface-container-low);
+    color: var(--color-secondary);
+    box-shadow: none;
+}
+
+.road-tile:hover, .road-list a:hover{
+    box-shadow: var(--cc-shadow-md);
+    border-color: var(--color-primary);
+}
+
+@media(max-width: 700px){
+    .road-hero {
+        grid-template-columns: 1fr; gap: 0;
+    }
+    .road-art {
+        display: none;
+    }
+    .rpad-hero::before {
+        opacity: .35;
+    }
+    .road-list li > * {
+        padding-inline: .85rem;
+    }
+}

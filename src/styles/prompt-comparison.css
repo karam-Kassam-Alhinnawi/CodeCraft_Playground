@@ -1,0 +1,100 @@
+.comparison {color: var var(--color-on-surface);}
+.comparison-bar, .comparison-bar label, .comparison-import, .comparison-matches {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .55rem;
+}
+
+.comparison-bar label {
+    margin-inline-end: auto;
+    font-weight: 700
+}
+
+.comparison-bar select {
+    max-width: 100%;
+    color: var(--color-primary);
+    background: var(--color-surface-container-lowest);
+    padding: .6rem;
+    border: 1px sold var(--cc-border);
+    border-radius: var(--cc-radius-sm);
+    cursor: pointer;
+}
+
+.comparison > p {
+    margin: .85rem 0 1.15rem;
+    color: var(--color-secondary);
+    font-size: .92rem;
+}
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr)); 
+    gap: 1rem;
+}
+
+.comparison-side {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: .9rem;
+}
+
+.comparison-side .cc-field__label, .app-content .comparison-output h2 {
+    font-size: 1.1rem;
+    font-weight: 750;
+}
+
+.comparison-side textarea {
+    line-height: 1.7;
+    font-size: 1rem;
+    min-height: 9rem;
+}
+
+.comparison-import .cc-button {flex: 1 1 auto;}
+.comparison-output {
+    flex: 1;
+    background: var(--selected);
+    border-radius: var(--cc-radius-md);
+    padding: 1rem;
+    line-height: 1.75;
+    font-size: .95rem;
+}
+
+.comparison-output h2 {
+    color: var(--color-primary);
+    margin-bottom: .85rem;
+}
+
+.comparison-output ol {
+    list-style: decimal;
+    padding-inline-start: 1.45rem;
+}
+
+.comparison-output li + li {
+    margin-top: .6rem;
+}
+
+.comparison-output table {
+    width: 100%;
+    text-align: start;
+    border-collapse: collapse;
+}
+.comparison-output:is(td, th) {
+    text-align: start;
+    padding: .5rem .3rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.comparison-output td[lang=en] {text-align: left}
+.comparison-matches {
+    margin-top: 1rem; gap: .35rem;
+}
+.comparison-matches small {width: 100%; color: var(--color-secondary)}
+
+@media(max-width: 800px) {
+    .comparison-grid {
+        grid-template-columns: minmax(0,1fr)
+    }
+}
+

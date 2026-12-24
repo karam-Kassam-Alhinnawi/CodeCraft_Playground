@@ -1,0 +1,94 @@
+.prompt-builder {
+    display: grid;
+    grid-template-columns: minmax(0,1.45fr) minmax(19rem, 1fr);
+    gap: var(--cc-space-4);
+    align-items: start;
+    color: var(--color-on-surface);
+}
+
+.builder-form {container-type: inline-size}
+.builder-form > p {
+    margin-block: 1rem 1.25rem;
+    font-size: .92rem;
+    color: var(--color-secondary);
+}
+.builder-fields, .builder-preview {
+    display: grid;
+    gap: 1.15rem;
+}
+.builder-fields {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+}
+.builder-tools{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+
+.builder-number{
+    display: inline-grid;
+    place-items: center;
+    font-size: .8rem;
+    color: var(--color-primary);
+    background: var(--selected);
+    border-radius: 50%;
+    width: 1.65rem;
+    height: 1.65rem;
+    margin-inline-end: .5rem;
+}
+
+.prompt-builder .cc-field__control {line-height: 1.65; text-align: start; font-size: .96rem}
+
+.builder-preview{
+    position: sticky;
+    top: calc(var(--nav-height) + 1rem);
+    border-radius: var(--cc-radius-lg);
+    border: 1px solid var(--color-secondary-container);
+    padding: clamp(1rem, 1.8vw, 1.6rem);
+    background: linear-gradient(125deg, #f1f7ff, #dceaff)
+}
+
+[data-theme=dark] .builder-preview {
+    background: linear-gradient(125deg, #121f38, #183465);
+}
+
+.builder-preview .cc-field__label{
+    font-size: 1.15rem;  font-weight: 750;
+}
+
+.builder-preview textarea {
+    height: clamp(13rem, 34vh, 23rem);
+    unicode-bidi: plaintext;
+}
+
+.builder-preview .cc-button {
+    flex: 1 1 auto;
+}
+
+.builder-preview [role=status]:empty {display: none}
+
+@container (max-width: 27rem){
+    .builder-fields {grid-template-columns: minmax(0,1fr)}
+}
+
+@media(max-width: 830px) {
+    .prompt-builder {
+        grid-template-columns: minmax(0,1fr);
+    }
+    .builder-preview {
+        position: static;
+    }
+    .prompt-builder .cc-field__control {
+        font-size: 1rem;
+    }
+    .builder-fields textarea {
+        height: 5.3rem
+    }
+}
+
+@media (max-height: 740) {
+    .builder-preview {
+        position: static;
+    }
+}
