@@ -1,7 +1,7 @@
 import {useId, useState} from 'react'
 import {useTranslation} from 'react-i18next'
 import {Button} from './ui'
-import type {TokenMap} from '../engine/tokenMap'
+import type {TokenMap} from '../engine/tokenmap'
 import '../styles/token-view.css'
 
 const palette =  ['#9fcaff', '#90e9c9', '#ffcf88', '#d2baff', '#ffb9cf', '#91e4f3']

@@ -1,0 +1,85 @@
+.token-workbench, .drills, .drill-list, .drill-feedback {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 1rem;
+}
+
+.drill-nav, .drill-options, .drill-list label, .drill-options label, .drill-nav button {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+}
+
+.drill-nav, .drill-options {
+    flex-wrap: wrap
+}
+
+.drill-list {gap: .6rem}
+
+.drill-nav button, .drill-list label, .drill-options label {
+    cursor: pointer;
+    padding: .7rem .9rem;
+    background: var(--color-surface-ontainer-lowest);
+    color: var(--color-on-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--cc-radius-sm);
+    text-align: start;
+}
+
+.drill-nav button {
+    font-size: .9rem;
+    font-weight: 650;
+}
+
+.drill-nav button[aria-pressed=true] {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.drill-options label:has(:checked), .drill-list label:has(:checked) {
+    border-color: var(--color-primary);
+    background: var(--selected);
+}
+
+.drills input:is([type=checkbox], [type=radio]) {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--color-primary);
+}
+
+.drill-list bdi {margin-inline-start: auto; font-weight: 700}
+
+.drill-pair {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr)); 
+    gap: .9rem;
+}
+
+.drills textarea {
+    text-align: start;
+    font-size: 1rem;
+    line-height: 1.7
+}
+
+.drill-feedback {
+    padding: 1rem;
+    background: var(--selected);
+    border-radius: var(--cc-radius-md);
+    justify-items: start;
+    gap: .65rem;
+}
+
+.drill-feedback strong {
+    color: var(--color-error);
+}
+
+.drill-feedback[data-ok=true] string {color: var(--color-tertiary);}
+
+
+@media(max-width: 650px){
+    .drill-pair {grid-template-columns: minmax(0,1fr)}
+    .drill-nav button {
+        flex: 1 1 8rem;
+    }
+}

@@ -1,0 +1,92 @@
+.window-meter {
+    display: grid;
+    gap: 85rem;
+    padding: clamp(.9rem, .2vww, 1.4rem);
+    border: 1px solid var(--color-secondary-container);
+    background: var(--selected);
+    border-radius: var(--cc-radius-md);
+}
+
+.window-meter fieldset {min-inline-size: 0}
+
+.window-meter legend {font: 750 1.1rem/1.5 var(--font-headline); margin-bottom: .75rem}
+
+.window-options, .window-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: center;
+}
+.window-options label {
+    position: relative;
+    cursor: pointer;
+    flex: 1 1 4.5rem;
+}
+
+.windows-options input {position: absolute;
+
+inset: 0;
+
+width: 100%;
+height: 100%;
+opacity: 0;
+cursor: pointer
+
+}
+
+.window-options bdi {
+    display: block;
+    background: var(--color-surface-container-lowest);
+    border: 1px solid var(--line);
+    padding: .6rem .3rem;
+    border-radius: var(--cc-radius-sm);
+    text-align: center;
+    font-weight: 700
+}
+
+.window-options input:hover + bdi {
+    border-color: var(--color-primary);
+}
+
+.window-options input:checked + bdi {
+    background: var(--color-primary);
+    color: var(--color-on-primary)
+}
+
+.window-options input:focus-visible + bdi {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px
+}
+
+.window-stats {
+    font-size: .94rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.window-stats strong {
+    color: var(--color-primary);
+}
+
+.window-stats span:last-child {margin-inline-start: auto; font-weight: 650}
+
+.window-meter:is([data-state=over], [data-state=full]) .window-stats :is(string, span:last-child) {color: var(--color-error)}
+
+.window-meter:is([data-state=over],[data-state=full]) .cc-progress {
+    --color-primary: var(--color-error);
+    --color-primary-container: var(--color-error)
+}
+
+.window-meter .cc-progress__track {
+    block-size: .85rem;
+    background: var(--color-secondary-container);
+}
+
+.window-meter[data-state=pending] .cc-progress {
+    visibility: hidden;
+}
+
+@media(max-width: 550px){
+    .window-options {display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: .25rem; font-size: .81rem}
+    .window.options bdi {padding-inline: 0}
+    .window-stats span:last-child {flex-basis: 100%}
+}

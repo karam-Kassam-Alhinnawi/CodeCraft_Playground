@@ -1,0 +1,59 @@
+.agent-lab { display: grid; min-width: 0; gap: .85rem; }
+.agent-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem; }
+.agent-board {
+  height: clamp(460px, 65dvh, 760px);
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid var(--color-outline-variant);
+  background: var(--color-surface-container-low);
+  --xy-edge-stroke: var(--color-primary);
+  --xy-edge-stroke-width: 2;
+  --xy-controls-button-background-color: var(--color-surface-container-lowest);
+
+  --xy-controls-button-background-color-hover: var(--color-surface-container-high);
+  --xy-controls-button-border-color: var(--color-outline-variant);
+  --xy-controls-button-color: var(--color-on-surface);
+  --xy-minimap-background-color: var(--color-surface-container-lowest);
+  --xy-minimap-mask-background-color: color-mix(in srgb, var(--color-outline) 20%, transparent);
+}
+.agent-step {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  width: 226px;
+  padding: 1rem;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--color-on-surface);
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 16px;
+  box-shadow: 0 5px 15px #1236680d;
+}
+.agent-step > span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+}
+.agent-step small { display: block; color: var(--color-secondary); }
+.agent-board .selected .agent-step { outline: 2px solid var(--color-primary); }
+.agent-board .react-flow__edge.selected path.react-flow__edge-path { stroke: var(--color-tertiary); stroke-width: 4; }
+.agent-step .react-flow__handle {
+  width: 18px;
+  height: 18px;
+  background: var(--color-primary);
+  border: 3px solid var(--color-surface-container-lowest);
+  cursor: crosshair;
+}
+.agent-step .react-flow__handle.valid { background: var(--color-tertiary); outline: 4px solid var(--color-outline-variant); }
+.agent-board .react-flow__controls-button { width: 36px; height: 36px; }
+.agent-board .react-flow__controls, .agent-board .react-flow__minimap { border-radius: 10px; overflow: hidden; }
+@media (max-width: 640px) {
+  .agent-board .react-flow__minimap { display: none; }
+  .agent-board .react-flow__controls { flex-direction: row; bottom: 0; }
+}

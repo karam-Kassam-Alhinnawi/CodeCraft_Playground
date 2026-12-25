@@ -1,3 +1,6 @@
+import { lazy, Suspense } from 'react'
+import { TemperatureLab } from '../components/TemperatureLab'
+import { ContextCards } from '../components/ContextCards'
 import { TokenizerLab } from '../components/TokenizerLab'
 import { PromptEditor } from '../components/PromptEditor'
 import { ArrowUpRight } from 'lucide-react'
@@ -6,6 +9,8 @@ import { Link } from 'react-router-dom'
 import { BackLink } from '../components/PageElements'
 import { Card } from '../components/ui'
 import { labs } from '../data/catalog'
+
+const AgentCanvas = lazy(() => import('../components/AgentCanvas'))
 
 export function LabGrid({ featured = false }: { featured?: boolean }) {
   const { t } = useTranslation()
@@ -44,12 +49,14 @@ export function Lab({ lab }: { lab: typeof labs[number] }) {
     <>
       <BackLink to="/labs" label={t('shell.allLabs')} />
       <h1>{t(`lab.${lab.id}.name`)}</h1>
-      {lab.id === 'prompt' ? <PromptEditor /> : lab.id === 'tokenizer' ? <TokenizerLab /> : (
-        <Card className={`panel reading tone-${lab.id}`}>
-          <span className="lab-symbol"><lab.icon aria-hidden="true" /></span>
-          <p>{t(`lab.${lab.id}.body`)}</p>
-          <blockquote>{t(`lab.${lab.id}.example`)}</blockquote>
-        </Card>
+      {lab.id === 'prompt' && <PromptEditor />}
+      {lab.id === 'tokenizer' && <TokenizerLab />}
+      {lab.id === 'context' && <ContextCards />}
+      {lab.id === 'temperature' && <TemperatureLab />}
+      {lab.id === 'agents' && (
+        <Suspense fallback={<p role="status">{t('lab.agents.body')}</p>}>
+          <AgentCanvas />
+        </Suspense>
       )}
     </>
   )

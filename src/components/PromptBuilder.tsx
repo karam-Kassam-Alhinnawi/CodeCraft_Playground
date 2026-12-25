@@ -39,7 +39,7 @@ export function PromptBuilder({draft, setDraft, onEdit}: {
         const id = ++revision.current;
         try{
             await navigator.clipboard.writeText(prompt)
-            if(revision.current === id) setNotice({value: prompt, key'copied'})
+            if(revision.current === id) setNotice({value: prompt, key:'copied'})
         } catch {
              if(revision.current !== id || preview.current?.value !== prompt) return
              preview.current.focus()
@@ -94,7 +94,7 @@ export function PromptBuilder({draft, setDraft, onEdit}: {
 
             <div className="builder-tools">
               <Button disabled={!prompt} onClick={copy}>
-                 {status === 'copied' ? <Check size={17}/> : <Clipboard size={17}/> {t('editor.copy')} }
+                 {/* {status === 'copied' ? <Check size={17}/> : <Clipboard size={17}/> {t('editor.copy')} } */}
               </Button>
               <Button variant="outline" disabled={!prompt} onClick={() => onEdit(prompt)}>
                 <PenLine size={17}/> {t('builder.edit')}
