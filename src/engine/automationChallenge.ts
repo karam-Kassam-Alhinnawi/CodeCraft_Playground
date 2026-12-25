@@ -1,6 +1,5 @@
 import {Position, type Edge} from '@xyflow/react'
 import type {AgentNode, Kind} from './agentWorkflow'
-import { initial } from './verification'
 
 const copy = (en: string, ar: string) => ({en, ar})
 

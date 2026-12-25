@@ -67,40 +67,38 @@ export function Tabs ({
 
     return(
         <div className={`cc-tabs ${className}`}>
-            <div className="cc-tabs__list" role="tablist" aria-label={label}>
-
-                {items.map((item, index) => (
-                    <button
-                    key={item.id}
-                    ref={(node) => {
-                        if (node) buttons.current.set(item.id, node)
-                            else buttons.current.delete(item.id)
-                    }}
-                    type="button"
-                    id={`${id}-tab-$${index}`}
-                    role="tab"
-                    aria-selected={item.id === active?.id}
-                    aria-controls={`${id}-panel-${index}`}
-                    tabIndex={item.id === active?.id ? 0 : -1}
-                    onClick={() => select(item.id)}
-                    onKeyDown={(event) => handleKeyDown(event, item.id)}>
-                        {item.label}
-                    </button>
-                ))}
-
-
-            </div>
+          <div className="cc-tabs__list" role="tablist" aria-label={label}>
             {items.map((item, index) => (
-                <div
+                <button
                 key={item.id}
-                className="cc-tabs__panel"
-                id={`${id}-panel-${index}`}
-                role="tabpanel"
-                aria-labelledby={`${id}-tab-${index}`}
-                hidden={item.id !== active?.id}
-                tabIndex={0}
-                >{item.content}</div>
-                ))}
+                ref={(node) => {
+                    if(node) buttons.current.set(item.id, node)
+                        else buttons.current.delete(item.id)
+                }}
+                type="button"
+                id={`${id}-tab-${index}`}
+                role="tab"
+                aria-selected={item.id === active?.id}
+                aria-controls={`${id}-panel-${index}`}
+                tabIndex = {item.id === active?.id ? 0 : -1}
+                disabled={item.disabled}
+                onClick={() => select(item.id)}
+                onKeyDown={(event) => handleKeyDown(event, item.id)}>
+                    {item.label}
+                </button>
+            ))}
+          </div>
+          {items.map((item, index) => (
+            <div
+            key={item.id} className="cc-tabs__panel"
+            id={`${id}-panel-${index}`}
+            role="tabpanel"
+            aria-labelledby={`${id}-tab-${index}`}
+            hidden={item.id !== active?.id}
+            tabIndex={0}>
+                {item.content}
+            </div>
+          ))}
         </div>
     )
 }
