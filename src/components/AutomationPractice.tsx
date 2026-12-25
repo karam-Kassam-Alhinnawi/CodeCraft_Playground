@@ -140,7 +140,7 @@ export function AutomationPractice(props: Props) {
                 </details>
              ))}
 
-             <Button size="sm" variant="outline" onClick={() => setChecked(undefiend)}>
+             <Button size="sm" variant="outline" onClick={() => setChecked(undefined)}>
                 {ar ? 'جرب من جديد' : 'Try again'}
              </Button>
             </div>}
