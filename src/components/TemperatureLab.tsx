@@ -1,5 +1,5 @@
 import { SamplingSimulator } from './SamplingSimulator'
-import { TemperatureLesson } from './TemperatureLesson'
+import { TemperatureLesson } from './TemperatureLessons'
 import { lazy, Suspense, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RotateCcw } from 'lucide-react'
