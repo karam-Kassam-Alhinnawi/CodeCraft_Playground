@@ -15,7 +15,7 @@ padding-top: 1rem;
 
 .tv-heading > span {padding: .45rem .7rem; border-radius: .7rem; background: var(--selected); color: var(--color-primary); font-size: .9rem;}
 
-.tv-text {font-size: 1.18rem; white-space: pre-wrap; ovewrflow-wrap: anywhere; max-height: 16rem; overflow: auto; padding: .85rem; line-height: 2.3; border: 1px solid var(--line); border-radius: .85rem;}
+.tv-text {font-size: 1.18rem; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 16rem; overflow: auto; padding: .85rem; line-height: 2.3; border: 1px solid var(--line); border-radius: .85rem;}
 
 .tv-text span {
     color: #101e34;

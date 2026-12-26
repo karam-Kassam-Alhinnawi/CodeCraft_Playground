@@ -9,7 +9,7 @@
     margin-block-end: 1.65rem;
 }
 
-.app-content h2 {font-size: clamp(1.16re, 1.72vw, 1.55rem);}
+.app-content h2 {font-size: clamp(1.16rem, 1.72vw, 1.55rem);}
 .app-content h3 {font-size: 1.075rem}
 
 .course-banner{
@@ -20,8 +20,8 @@
     padding: clamp(2rem, 3.25vw, 3.5rem);
     color: white;
     background: 
-    radial-gradient(ellipse at 79% 58%, #437cfd, transparent, 44%),
-    linear-gradient(118deg, #0037b0 0%, #164bd4 58%, #235adc 100%);
+    radial-gradient(ellipse at 79% 58%, #437cfd, transparent 44%),
+    linear-gradient(118deg, #0037b0 0%, #164bd4 58%, #235adc 100%)
 }
 
 .course-banner:dir(rtl){
@@ -242,7 +242,7 @@
 }
 
 .list-row strong {margin-inline-end: auto; font-weight: 600;}
-.list-row .sucess {color: var(--color-tertiary)}
+.list-row .success {color: var(--color-tertiary)}
 a.list-row:hover {color: var(--color-primary);}
 
 .reading {line-height: 2}

@@ -36,7 +36,7 @@
 .prompt-counts dd {
     color: var(--color-primary);
     font-weight: 750;
-    font-variant-numeric: tubular-nums;
+    font-variant-numeric: tabular-nums;
 }
 
 .prompt-actions {
@@ -55,13 +55,13 @@
     border-radius: var(--cc-radius-lg);
     background: linear-gradient(125deg, #f1f7ff, #dceaff)
 }
-[data-theme=dark].prompt-templates {
+[data-theme=dark] .prompt-templates {
     background: linear-gradient(125deg, #121f38, #183465)
 }
 
 .prompt-templates p {
     color: var(--color-on-surface-variant);
-    margin: .5rem 0 1.125rem;
+    margin: .5rem 0 1.25rem;
     font-size: .94rem
 }
 

@@ -37,8 +37,28 @@
 
 .lesson-markdown :is(pre, :not(pre) > code){
     background: var(--color-surface-container-low);
-    border-radius: var(--cc-space-2);
+    border-radius: var(--cc-space-sm);
+    padding: 0.2em 0.4em;
     text-align: start;
+}
+
+.lesson-markdown pre {
+    padding: var(--cc-space-4);
+    text-align: left;
+}
+
+.lesson-markdown pre, .lesson-table{
+    overflow-x: auto;
+}
+
+.lesson-table table{
+    width: 100%
+}
+
+.lesson-table :is(th, td) {
+    border: var(--cc-border-width) solid var(--cc-border);
+    padding: var(--cc-space-2);
+    text-align:L start;
 }
 
 .lesson-panel {

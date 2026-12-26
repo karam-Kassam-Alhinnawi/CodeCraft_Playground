@@ -57,3 +57,181 @@
   .agent-board .react-flow__minimap { display: none; }
   .agent-board .react-flow__controls { flex-direction: row; bottom: 0; }
 }
+
+.agent-palatte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  font-size: .875rem
+}
+
+.agent-palette strong {margin-inline-end: .4rem}
+
+.agent-palatte {
+  height: 108px;
+  padding: 12px 16px;
+}
+
+.agent-step > span {
+  flex-shrink: 0
+}
+
+.agent-step[data-kind="condition"] > span, .agnet-step[data-kind="result"] > span {
+  color: var(--color-tertiary);
+  background: color-mix(in srgb, var(--color-tertiary) 10%, transparent)
+}
+
+.agent-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.agent-copy small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.agent-copy button {
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  padding-block: 2px
+}
+
+.agent-copy button:hover {text-decoration: underline}
+
+.agent-port {position: absolute; font-size: 12px; color:var(--color-secondary); pointer-events: none}
+
+.agent-port.left {left: -32px; top: 25px}
+
+.agent-port.right {right: -32px; top: 25px}
+
+.agent-port.bottom {
+  bottom: -26px;
+  left: 56%;
+}
+
+.agent-step[data-active=true] {
+  border-color: var(--color-tertiary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-tertiary) 25%, transparent);
+}
+
+.agent-board .agent-live .react-flow__edge-path {
+  stroke: var(--color-tertiary);
+  stroke-width: 3
+}
+
+.agent-result {
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-inline-start: 4px solid var(--color-tertiary);
+  padding: .75rem 1rem;
+  border-radius: var(--cc-radius-sm);
+  overflow-wrap: anywhere;
+}
+
+.agent-result[data-error=true] {border-inline-color: var(--color-error)}
+
+.agent-lab > [role=status]:empty {display: none;}
+
+@media (prefers-reduced-motion: reduce){
+    .agent-board .agent-live path {
+      animation: none;
+    }
+}
+
+.agent-board[data-compact=true] {height: clamp(530px, 74dvh, 640px)}
+.agent-board[data-compact=true] .agent-step {width: 186px; font-size: 17px}
+.agent-board[data-compact=true] .agent-step > span {display: none}
+.agent-board[data-compact=true] .agent-copy button {font-size: 16px}
+.agent-board[data-compact=true] .agent-step .react-flow__handle {width: 24px; height: 24px}
+.agent-board[data-compact=true] .react-flow__controls {left: aut; right: 0}
+
+.agent-runbar {display: flex; flex-wrap: wrap; align-items: center; gap: .45rem}
+
+.agent-board .react-flow__edge.agent-current .react-flow__edge-path {
+  stroke: var(--color-primary);
+  stroke-width: 4;
+  stroke-dasharray: 7 3;
+}
+
+.agent-board .agent-step[data-executing=true] {
+   outline: 3px solid var(--color-primary);
+   background: color-mix(in srgb, var(--color-primary) 9%, var(--color-surface-container-lowest));
+   box-shadow: 0 0 0 px color-mix(in srgb, var(--color-primary) 14%, transparent)
+}
+
+.agent-copy button:disabled {opacity: .5; cursor: default; text-decoration: none}
+
+.agent-result[data-status=running], .agent-result[data-status=paused] {
+  border-inline-start-color: var(--color-primary);
+}
+
+.agent-result p {
+  max-height: 5rem;
+  overflow: auto
+}
+
+.agent-log {
+  min-width: 0;
+  padding: 1rem;
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--cc-radius-md);
+  overflow-wrap: anywhere;
+  font-size: .875rem;
+}
+
+.agent-log header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.agent-log header span {
+  color: var(--color-secondary);
+}
+
+.agent-log ol {
+  max-height: 18rem;
+  overflow: auto;
+  margin-block: .75rem;
+}
+
+.agent-log ol:empty {
+  display: none;
+}
+
+.agent-log li {
+  padding: .65rem .85rem;
+  border-inline-start: 3px solid var(--color-outline-variant);
+}
+
+.agent-log li + li {margin-block-start: .5rem}
+
+.agent-log li[aria-current] {
+  border-color: var(--color-primary);
+  background: var(--color-surface-container-low)
+}
+
+.agent-log button {
+  color: var(--color-primary);
+  font-weight: 700;
+  cursor: pointer;
+
+}
+
+.agent-log button:hover {
+  text-decoration: underline;
+}
+
+.agent-log > p {margin-block-start: .6rem}
+
+@media (prefers-reduced-motion: reduce){
+  .agent-board .react-flow__edge.agent-current path {animation: none}
+}

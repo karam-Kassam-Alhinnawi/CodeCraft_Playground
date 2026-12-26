@@ -29,7 +29,7 @@
 }
 
 .cost-link {cursor: pointer; justify-self: start}
-.cost-link input {width: 1.1rem; flex: none; accent-color: var(--color-primary)}
+.cost-link input {width: 1.1rem; flex: none; height: 1.1rem; accent-color: var(--color-primary)}
 .cost-fields, .cost-results {
     display: grid;
     gap: .95rem;

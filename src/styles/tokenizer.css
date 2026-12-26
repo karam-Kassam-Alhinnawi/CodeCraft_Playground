@@ -24,7 +24,7 @@
 .token-total {margin-inline-start: auto}
 .token-total strong {font-size: 1.25rem; font-variant-numeric: tabular-nums}
 .token-lab p, .token-lab small {color: var(--color-secondary)}
-.token-panes {display: grid; grid-template-columns: repeat(2, minmax(0.1fr)); gap : 1rem}
+.token-panes {display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap : 1rem}
 .token-panes textarea {font-size: 1rem; line-height: 1.8; text-align: start}
 .token-panes textarea[readonly] {
     background: var(--selected);

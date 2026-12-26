@@ -7,13 +7,13 @@
     --color-primary: #0037b0;
     --color-primary-container: #1d4ed8;
     --color-on-primary: #ffffff;
-    --color-on-primary: #cad3ff;
+    --color-on-primary-container: #cad3ff;
 
     --color-secondary: #505f76;
     --color-secondary-container: #d0e1fb;
 
     --color-tertiary: #004f35;
-    --color-tertiary-fixed: #002113;
+    --color-on-tertiary-fixed: #002113;
 
     --color-background: #f8f9fb;
     --color-surface: #f8f9fb;
@@ -44,7 +44,7 @@
     text-rendering: optimizeLegibility;
 
     --cc-space-1: 0.25rem;
-    --cc-space-: 0.5rem;
+    --cc-space-2: 0.5rem;
     --cc-space-3: 0.75rem;
     --cc-space-4: 1rem;
     --cc-space-6: 1.5rem;
@@ -64,7 +64,7 @@
     --cc-backdrop: rgb(25 28 30 / 0.58);
 
     --cc-shadow-sm: 0 0.25rem 0.875rem rgb(0 21 81 / 0.06);
-    --cc-shadow-md: 0 0 0.75rem 1.875rem rgb(29 78 216 / 0.16);
+    --cc-shadow-md: 0 0.75rem 1.875rem rgb(29 78 216 / 0.16);
     --cc-shadow-lg: 0 1.5rem 4rem rgb(0 21 81 / 0.18 );
 
     --cc-transition-fast: 160ms ease;

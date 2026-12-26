@@ -87,7 +87,7 @@
     }
 }
 
-@media (max-height: 740) {
+@media (max-height: 740px) {
     .builder-preview {
         position: static;
     }

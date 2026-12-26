@@ -19,7 +19,7 @@
 .drill-nav button, .drill-list label, .drill-options label {
     cursor: pointer;
     padding: .7rem .9rem;
-    background: var(--color-surface-ontainer-lowest);
+    background: var(--color-surface-container-lowest);
     color: var(--color-on-surface);
     border: 1px solid var(--line);
     border-radius: var(--cc-radius-sm);
@@ -74,7 +74,7 @@
     color: var(--color-error);
 }
 
-.drill-feedback[data-ok=true] string {color: var(--color-tertiary);}
+.drill-feedback[data-ok=true] strong {color: var(--color-tertiary);}
 
 
 @media(max-width: 650px){

@@ -1,7 +1,7 @@
 .window-meter {
     display: grid;
-    gap: 85rem;
-    padding: clamp(.9rem, .2vww, 1.4rem);
+    gap: .85rem;
+    padding: clamp(.9rem, .2vw, 1.4rem);
     border: 1px solid var(--color-secondary-container);
     background: var(--selected);
     border-radius: var(--cc-radius-md);
@@ -23,7 +23,7 @@
     flex: 1 1 4.5rem;
 }
 
-.windows-options input {position: absolute;
+.window-options input {position: absolute;
 
 inset: 0;
 
@@ -69,7 +69,7 @@ cursor: pointer
 
 .window-stats span:last-child {margin-inline-start: auto; font-weight: 650}
 
-.window-meter:is([data-state=over], [data-state=full]) .window-stats :is(string, span:last-child) {color: var(--color-error)}
+.window-meter:is([data-state=over], [data-state=full]) .window-stats :is(strong, span:last-child) {color: var(--color-error)}
 
 .window-meter:is([data-state=over],[data-state=full]) .cc-progress {
     --color-primary: var(--color-error);
@@ -87,6 +87,6 @@ cursor: pointer
 
 @media(max-width: 550px){
     .window-options {display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: .25rem; font-size: .81rem}
-    .window.options bdi {padding-inline: 0}
+    .window-options bdi {padding-inline: 0}
     .window-stats span:last-child {flex-basis: 100%}
 }

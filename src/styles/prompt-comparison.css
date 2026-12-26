@@ -1,4 +1,4 @@
-.comparison {color: var var(--color-on-surface);}
+.comparison {color: var(--color-on-surface);}
 .comparison-bar, .comparison-bar label, .comparison-import, .comparison-matches {
     display: flex;
     align-items: center;
@@ -16,7 +16,7 @@
     color: var(--color-primary);
     background: var(--color-surface-container-lowest);
     padding: .6rem;
-    border: 1px sold var(--cc-border);
+    border: 1px solid var(--cc-border);
     border-radius: var(--cc-radius-sm);
     cursor: pointer;
 }
@@ -80,7 +80,7 @@
     text-align: start;
     border-collapse: collapse;
 }
-.comparison-output:is(td, th) {
+.comparison-output :is(td, th) {
     text-align: start;
     padding: .5rem .3rem;
     border-bottom: 1px solid var(--line);

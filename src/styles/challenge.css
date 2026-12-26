@@ -20,7 +20,7 @@
     line-height: 1.65;
 }
 
-label.practice-row {cursor: 'pointer'; padding: .85rem; gap: .8rem}
+label.practice-row {cursor: pointer; padding: .85rem; gap: .8rem}
 
 .practice-row input {accent-color: var(--color-primary); inline-size: 1.1rem; block-size: 1.1rem; flex: none}
 

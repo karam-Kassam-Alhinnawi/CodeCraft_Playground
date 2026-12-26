@@ -23,7 +23,7 @@
     --color-secondary: #b2c0d8;
     --color-secondary-container: #203963;
     --color-tertiary: #86e8c1;
-    --color-error: #c30714;
+    --color-error: #ffa9af;
     --cc-shadow-sm: 0 4px 14px rgb(0 0 0 / 12%);
     --cc-shadow-md: 0 12px 30px rgb(0 0 0 / 25%);
     --cc-shadow-lg: 0 24px 64px rgb(0 0 0 / 40%);
@@ -31,7 +31,7 @@
 }
 
 .tone-prompt {--accent: var(--color-primary-container)}
-.tone-context {--acacent: #7952cb;}
+.tone-context {--accent: #7952cb;}
 .tone-tokenizer {--accent: #008675;}
 .tone-temperature {--accent: #c65a19;}
 .tone-agents {--accent: #b7428b;}
