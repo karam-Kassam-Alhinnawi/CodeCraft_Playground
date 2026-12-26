@@ -126,6 +126,10 @@
     }
   },
   "practice": {
+    "stored": "Answers saved on this device",
+    "restored": "Previous answers restored",
+    "history": "Recent attempts",
+    "attemptNo": "Attempt {{n}}",
     "taskTitle": "Select all that apply",
     "task": "Which two prompts specify both the task and the number of examples?",
     "vague": "Help me with English.",

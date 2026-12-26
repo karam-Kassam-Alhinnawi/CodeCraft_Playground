@@ -44,3 +44,44 @@ label.practice-row {cursor: pointer; padding: .85rem; gap: .8rem}
 .practice-actions {flex-wrap: wrap}
 .practice-error {color: var(--color-error)}
 .practice [role=status]:empty {margin: 0; height: 0}
+
+.quiz-save {
+    color: var(--color-secondary);
+}
+
+.quiz-save:empty {
+    display: none;
+}
+
+.quiz-history {
+    border-block-start: 1px solid var(--line);
+    font-size: .9rem;
+}
+
+.quiz-history summary {
+    cursor: pointer;
+    color: var(--color-primary);
+    padding-block: .85rem;
+    font-weight: 700
+}
+
+.quiz-history ol, .quiz-values {
+    display: grid;
+    gap: .55rem;
+}
+
+.quiz-history li {
+    padding: .85rem 1rem;
+    border-radius: var(--cc-radius-sm);
+    background: var(--color-surface-container-low);
+}
+
+.quiz-history time {
+    color: var(--color-secondary);
+    font-size: .8rem;
+}
+
+.quiz-values {
+    margin-block-start: .55rem;
+    gap: .25rem;
+}

@@ -1,7 +1,8 @@
 import Dexie from 'dexie'
-import {courses, lessons} from '../data/catalog'
+import {courses, lessons, loadLesson, progress} from '../data/catalog'
 import {
-    db, localUserId as userId, progressSchema, 
+    db, localUserId as userId, progressSchema, type QuizDraft, 
+    type LessonProgress, draftSchema,
     type ChallengeProgress, type Settings,
 } from './database'
 
@@ -66,12 +67,14 @@ async function updateCourses(ids: string[], imported: boolean){
     const known = new Set(rows.map(row => row.lessonId))
 
     for (const course of courses) {
-        const done = course.lessons.filter(I => known.has(I.id) || ids.includes(I.id))
+    const done = course.lessons.filter(l => known.has(l.id) || ids.includes(l.id))
         if(!done.length) continue
         for(const lesson of done) {
             if (known.has(lesson.id)) continue
             await db.lessonProgress.put({
-                userId, courseId: course.id, lessonId: lesson.id, status: 'completed', ...(imported ? {} : {completedAt: now})
+                ...await db.lessonProgress.get([userId, lesson.id]),
+                userId, courseId: course.id, lessonId: lesson.id, status: 'completed',
+                ...(imported ? {} : {completedAt: now})
             })
             known.add(lesson.id)
         }
@@ -123,7 +126,7 @@ export function latestAttempt(id: string){
 }
 
 async function importChallenges() {
-    const keys = await db.challengeAttempts.where('[userId + challengeId]').between([userId, Dexie.minKey], [userId, Dexie.maxKey]).uniqueKeys()
+    const keys = await db.challengeAttempts.where('[userId+challengeId]').between([userId, Dexie.minKey], [userId, Dexie.maxKey]).uniqueKeys()
 
     const ids = new Set<string>()
     for(const key of keys) {
@@ -172,7 +175,14 @@ export async function initializeDatabase() {
             }
             await db.settings.put(settings)
             completed = await updateCourses(readCompleted(), true)
-            await importChallenges()
+            const rows = await db.lessonProgress.where('userId').equals(userId).toArray()
+            for(const row of rows) {
+                if(row.lastVisitedAt) visits.set(row.lessonId, row.lastVisitedAt)
+                for (const[id, draft] of Object.entries(row.drafts ?? {})) {
+                  const parsed = draftSchema.safeParse(draft)
+                  if (parsed.success) drafts.set(id, parsed.data)
+                }
+            }
         })
         available = true
 
@@ -188,4 +198,76 @@ export async function initializeDatabase() {
         if(theme === 'light' || theme === 'dark') settings.theme = theme
         reportFailure(error)  
     }
+}
+
+const drafts = new Map<string, QuizDraft>()
+const visits = new Map<string, string>()
+
+export function readDraft(id: string) {
+    const local = draftSchema.safeParse(cachedJSON('draft:' + id))
+    const stored = drafts.get(id)
+    return local.success && (!stored || local.data.savedAt > stored.savedAt) ? local.data : stored
+}
+
+function visitTime(lessonId: string) {
+    const cached = readCache('visit:' + lessonId)
+    const stored = visits.get(lessonId) ?? ""
+    return cached && Number.isFinite(Date.parse(cached)) && cached > stored ? cached : stored
+}
+
+async function editLesson(lessonId: string, change: (row: LessonProgress) => void) {
+    const loaded = loadLesson(lessonId, readCompleted())
+    if(!available || !loaded || loaded.locked) return false
+    try {
+        await db.transaction('rw', db.lessonProgress, async () => {
+            const row = await db.lessonProgress.get([userId, lessonId]) ?? {
+                userId, lessonId, courseId: loaded.course.id, status: 'in-progress' as const,
+            }
+            change(row)
+            await db.lessonProgress.put(row)
+        })
+        return true
+    } catch (error) {
+        reportFailure(error)
+        return false
+    }
+}
+
+export function rememberLesson(id: string) {
+    const loaded = loadLesson(id, readCompleted())
+    if(!loaded || loaded.current?.id !== id) return
+    const now = new Date().toISOString()
+    visits.set(id, now)
+    writeCache('visit:' + id, now)
+    void editLesson(id, row => {row.lastVisitedAt = now})
+}
+
+export async function saveDraft(lessonId: string, id: string, draft: QuizDraft) {
+    drafts.set(id, draft)
+    const cached = writeCache('draft:' + id, JSON.stringify(draft))
+    const stored = await editLesson(lessonId, row=>{
+        row.drafts = {...row.drafts, [id]: draft}
+    })
+    return cached || stored
+}
+
+export function courseState(course: typeof courses[number], completedIds: string[]) {
+    const state = progress(course, completedIds)
+    let visited = ""
+    let attempts = 0
+    for(const lesson of course.lessons) {
+       const time = visitTime(lesson.id)
+       if(time > visited) visited = time
+       for (const challenge of lesson.challenges ?? []) {
+        attempts += cachedChallenge(challenge.id)?.attempts ?? 0
+       }
+    }
+    return {course, ...state, attempts, visited, started: Boolean(visited || state.count || attempts)}
+}
+
+export function continueLearning(completedIds: string[]){
+    const candidates = courses.map(c => courseState(c, completedIds)).filter(state => state.next)
+    return candidates.sort((a,b) => 
+    b.visited.localeCompare(a.visited) || Number(b.started) - Number(a.started)
+    )[0]
 }

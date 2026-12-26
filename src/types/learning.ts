@@ -28,14 +28,14 @@ export interface Challenge {
     activity: 
     | {
         kind: 'quiz'
-        question: readonly [Question, ...Question[]]
+        questions: readonly [Question, ...Question[]]
         passPercent: number
     }
     | {
         kind: 'lab'
-        labId: 'prompt' | 'context' | 'tokenizer' | 'temprature' | 'agents'
+        labId: 'prompt' | 'context' | 'tokenizer' | 'temperature' | 'agents'
         starterTextKey?: string
-        critriaKeys: readonly [string, ...string[]]
+        criteriaKeys: readonly [string, ...string[]]
     }
 }
 
@@ -50,6 +50,11 @@ export interface Question {
         choices: readonly [Answer, Answer, ...Answer[]]
         correctAnswerId: Answer['id']
     } 
+    | {
+        kind: 'multiple-choice',
+        choices: readonly[Answer, Answer, ...Answer[]]
+        correctAnswerIds: readonly [Answer['id'], ...Answer['id'][]]
+    }
     | {
         kind: 'ordering'
         items: readonly [Answer, Answer, ...Answer[]]
@@ -89,7 +94,7 @@ export interface UserProgress {
     lastLessonId?: Lesson['id']
     challenges: Partial<Record<Challenge['id'], {
         attempts: number
-        bestScorePrecent?: number
+        bestScorePercent?: number
         completedAt?: string
         usedHintIds: readonly Hint['id'][]
     }>>

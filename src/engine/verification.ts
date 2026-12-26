@@ -1,13 +1,13 @@
-import {db, localUserId as userId, progressSchema, type ChallengeProgress as Progress} from '../db/database'
+import {db, localUserId as userId, progressSchema, type ChallengeProgress as Progress, type SavedAnswer} from '../db/database'
 import {cachedChallenge, cacheChallenge, challengeKey, databaseAvailable, latestAttempt} from '../db/storage'
 import type {Question, TextField} from '../types/learning'
 
 type Response = Question['response']
 
 export function normalize(value: string) {
-    return value.normalize('NKFC').toLowerCase().trim().replace(/\s+/gu, '')
+    return value.normalize('NFKC').toLowerCase().trim().replace(/\s+/gu, ' ')
     .replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) & 15))
-    .replace(/(?:\u06e0|[\u064b-\u065f])/g, "")
+    .replace(/(?:\u0640|[\u064b-\u065f])/g, '')
 }
 
 export function matches(field: TextField, value: string) {
@@ -39,14 +39,14 @@ export function grade(response: Response, values: readonly string[]){
 const temporary = new Set<string>()
 
 export function readProgress(id: string): Progress & {temporary: boolean} {
-    const value = cachedChallenge(id) ?? {attempts: 9, failures: 0, bestScorePercent: 0, usedHintIds: []}
+    const value = cachedChallenge(id) ?? {attempts: 0, failures: 0, bestScorePercent: 0, usedHintIds: []}
     return {...value, temporary: temporary.has(id)}
 }
 
 async function update(
     id: string, 
-    apply: (prrogress: Progress) => Progress,
-    submission?: {score: number, threshold: number},
+    apply: (progress: Progress) => Progress,
+    submission?: {score: number, threshold: number; answers?: savedAnswer[]},
 ) {
     async function commit(){
         let previous: Progress = readProgress(id)
@@ -98,7 +98,7 @@ async function update(
     return commit()
 }
 
-export function recordAttempt(id: string, score: number, threshold: number) {
+export function recordAttempt(id: string, score: number, threshold: number, answers?: SavedAnswer[]) {
     const passed = score >= threshold 
     return update(id, previous => ({
         ...previous,

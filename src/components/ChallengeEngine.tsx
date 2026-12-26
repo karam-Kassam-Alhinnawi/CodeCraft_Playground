@@ -1,10 +1,13 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { ArrowDown, ArrowUp, GripVertical } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import type { Answer, Challenge, Hint } from '../types/learning'
+import type { Answer, Challenge, Hint , Question} from '../types/learning'
 import { grade, initial, matches, normalize, readProgress, recordAttempt, revealHint } from '../engine/verification'
 import { Badge, Button, Input } from './ui'
 import '../styles/challenge.css'
+import {useLiveQuery} from 'dexie-react-hooks'
+import {db, localUserId, type SavedAnswer} from '../db/database'
+import {databaseAvailable, readDraft, savedDraft} from '../db/storage'
 
 type Quiz = Extract<Challenge['activity'], { kind: 'quiz' }>
 function Ordering({ items, values, change, translate }: {
@@ -69,7 +72,96 @@ function Ordering({ items, values, change, translate }: {
   )
 }
 
-export function ChallengeEngine({ quiz, instructionsKey, challengeId, hints = [] }: {
+function snapshot(questions: Question[], values: string[][]): SavedAnswer[] {
+  return questions.map(({id, response}, index) => ({
+    questionId: id,
+    kind: response.kind,
+    values: [...values[index]],
+    fieldIds: response.kind === 'structured-text' ? response.fields.map(field => field.id) : undefined
+  }))
+}
+
+function restore(questions: Question[], answers?: SavedAnswer[]){
+   if(!answers || answers.length !== questions.length) return 
+   const rows: string[][] = []
+   for(const {id, response} of questions){
+    const saved = answers.find(a => a.questionId === id && a.kind === response.kind)
+    if(!saved) return
+    const values = saved.values
+    if(response.kind === 'structured-text'){
+      if(values.length !== response.fields.length || response.fields.some((f,i) => f.id !== saved.fieldIds?.[i])) return 
+    } else {
+      if(response.kind === 'free-text' || new Set(values).size !== values.length) return
+      const options = response.kind === 'ordering' ? response.items : response.choices 
+      if(response.kind === 'ordering' && values.length !== options.length) return
+      if(response.kind === 'single-choice' && values.length > 1) return
+      if(values.some(value => !options.some(item => item.id === value))) return
+    }
+    rows.push([...values])
+   } 
+   return rows 
+}
+
+function AttemptHistory({id, questions, translate}: {
+  id: string
+  questions: Question[]
+  translate: (key: string) => string
+}) {
+  const {t, i18n} = useTranslation()
+  const history = useLiveQuery(async () => {
+    if(!databaseAvailable()) return []
+    return db.challengeAttempts.where('[userId+challengeId]').equals([localUserId, id])
+    .reverse().filter(row => !!row.submission?.answers).limit(5).toArray()
+  }, [id], [])
+  if(!history.length) return null
+  return (
+    <details className="quiz-history">
+      <summary>
+        {t('practice.history')}
+      </summary>
+      <ol>
+        {history.map(({attemptNumber, submission}) => {
+          if(!submission) return null
+          const rows = restore(questions, submission.answers)
+          return (
+            <li key={attemptNumber}>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <strong>
+                  {t('practice.attemptNo', {n: attemptNumber})} · <bdi>{Math.round(submission.score)}%</bdi>
+                </strong>
+                <time dateTime={submission.submittedAt}>
+                  {new Date(submission.submittedAt).toLocaleString(i18n.resolvedLanguage, {dataStyle: 'medium', timeStyle: 'short'})}
+                </time>
+              </div>
+
+              {rows?.map((row, i) => {
+                const {id, response} = questions[i]
+                const options = response.kind === 'ordering' ? response.items : 'choices' in response ? response.choices : []
+                return (
+                  <div key={id} className="quiz-values">
+                    {row.map((value, j) => {
+                      const option = options.find(item => item.id === value)
+                      return (
+                        <span key={j}>
+                          {response.kind === 'ordering' && (j+1) + '.'}
+                          {response.kind === 'structured-text' && translate(response.fields[j].labelKey) + '.'}
+                          <bdi>{options ? translate(options.textKey) : value}</bdi>
+                        </span>
+                      )
+                    })}
+                  </div>
+                )
+              })}
+            </li>
+          )
+        })}
+      </ol>
+    </details>
+  )
+}
+
+export function ChallengeEngine({ lessonId, quiz, instructionsKey, challengeId, hints = [] }: {
+  lessonId: string
   quiz: Quiz
   instructionsKey: string
   challengeId: string
@@ -79,17 +171,46 @@ export function ChallengeEngine({ quiz, instructionsKey, challengeId, hints = []
   const uid = useId()
   const questions = quiz.questions.filter(q => q.response.kind !== 'free-text')
   const fresh = () => questions.map(q => initial(q.response))
-  const [answers, setAnswers] = useState(fresh)
-  const [checked, setChecked] = useState(false)
-  const [progress, setProgress] = useState(() => readProgress(challengeId))
-  const [earned, setEarned] = useState(false)
-  const [busy, setBusy] = useState(false)
-  const pending = useRef(false)
+ const [restored] = useState(() => {
+  const draft = readDraft(challengeId)
+  const value = restore(questions, draft?.answers)
+  return {values, checked: Boolean(values && draft?.value)}
+ })
+
+ const [answers, setAnswers] = useState(() => restored.values ?? fresh())
+ const [checked, setChecked] = useState(restored.checked)
+ const [notice, setNotice] = useState<'restored' | 'stored' | 'temporary' | undefined>(restored.values ? 'restored' : undefined)
+
+ const [progress, setProgress] = useState(() => readProgress(challengeId))
+ const [earned, setEarned] = useState(false)
+ const [busy, setBusy] = useState(false)
+ const pending = useRef(false)
+ const revision = useRef(0)
+ 
+ function persist(values: string[][], submitted: boolean) {
+  const current = ++revision.current
+  void saveDraft(lessonId, challengeId, {
+    answers: snapshot(questions, values), checked: submitted, savedAt: new Date().toISOString(),
+  }).then(saved => {
+    if(current === revision.current) setNotice(saved?'stored':'temporary')
+  })
+ }
+
+ function edit(values: string[][]){
+  if(pending.current) return 
+  setAnswers(values)
+  setChecked(false)
+  setEarned(false)
+  persist(values, false)
+ }
+
+
   useEffect(() => {
     const refresh = () => setProgress(readProgress(challengeId))
     window.addEventListener('storage', refresh)
     return () => window.removeEventListener('storage', refresh)
   }, [challengeId])
+  
   if (!questions.length) return null
   const translate = (key: string) => i18n.getResource(i18n.resolvedLanguage ?? 'ar', 'translation', key) as string
   const results = questions.map((q, i) => grade(q.response, answers[i]))
@@ -113,9 +234,10 @@ export function ChallengeEngine({ quiz, instructionsKey, challengeId, hints = []
     try {
       const result = hint
         ? await revealHint(challengeId, hint.id)
-        : await recordAttempt(challengeId, score, quiz.passPercent)
+        : await recordAttempt(challengeId, score, quiz.passPercent, snapshot(questions, answers))
       setProgress(result.progress)
       if (!hint) {
+        persist(answers, true)
         setChecked(true)
         setEarned(result.firstPass)
       }
@@ -136,12 +258,15 @@ export function ChallengeEngine({ quiz, instructionsKey, challengeId, hints = []
         <Badge variant="secondary">{t('practice.best')} · {Math.floor(progress.bestScorePercent)}%</Badge>
         {progress.completedAt && <Badge variant="success">✓ {t('practice.passed')}</Badge>}
       </div>
-      {progress.temporary && <small role="alert">{t('practice.temporary')}</small>}
+      <small role="status" className="quiz-save">
+  {progress.temporary || notice === 'temporary' ? t('practice.temporary') :
+    notice === 'restored' ? t('practice.restored') : notice === 'stored' ? t('practice.stored') : null}
+</small>
+
       {questions.map(({ id, promptKey, response, explanationKey }, i) => {
         const values = answers[i]
         function change(next: string[]) {
-          setAnswers(current => current.map((row, j) => i === j ? next : row))
-          setChecked(false)
+            edit(answers.map((row, j) => i === j ? next : row))
         }
         return (
           <fieldset disabled={busy} key={id} className="practice-stack">
@@ -185,12 +310,13 @@ export function ChallengeEngine({ quiz, instructionsKey, challengeId, hints = []
             {t('practice.showHint')}
           </Button>
         )}
-        <Button variant="ghost" disabled={busy} onClick={() => { setAnswers(fresh()); setChecked(false) }}>
+        <Button variant="ghost" disabled={busy} onClick={() => { edit(fresh()); setChecked(false) }}>
           {t('practice.reset')}
         </Button>
         <span role="status">{checked && questions.length > 1 &&
           [t('practice.score'), Math.floor(score) + '%', score >= quiz.passPercent && t('practice.passed')].filter(Boolean).join(' · ')}</span>
       </div>
+      {progress.attempts > 0 && <AttemptHistory id={challengeId} questions={questions} translate={translate} />}
     </form>
   )
 }
