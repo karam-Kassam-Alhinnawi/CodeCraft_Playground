@@ -1,0 +1,109 @@
+import Dexie, {type Table} from 'dexie'
+import {z} from 'zod'
+import type {Edge, Viewport} from '@xyflow/react'
+import type {Draft} from '../components/PromptBuilder'
+import type {AgentNode} from '../engine/agentWorkflow'
+import type  {Achievement, Challenge, Course, Lesson, UserProgress} from '../types/learning'
+
+export const localUserId = 'local'
+export interface UserProfile {
+    id: string
+    displayName?: string
+    createdAt: string
+}
+
+export interface Settings {
+    userId: string
+    language: 'ar' | 'en'
+    theme: 'light' | 'dark' | 'system'
+}
+
+export interface CourseProgress {
+    userId: string
+    courseId: Course['id']
+    completedLessonIds: string[]
+    totalLessons: number
+    status: 'in-progress' | 'completed'
+    updatedAt: string
+}
+
+export interface LessonProgress {
+    userId: string
+    courseId: Course['id']
+    lessonId: Lesson['id']
+    status: 'in-progress' | 'completed'
+    completedAt?: string
+}
+
+export const progressSchema = z.object({
+    attempts: z.number().int().nonnegative(),
+    failures: z.number().int().nonnegative(),
+    bestScorePercent: z.number().min(0).max(100),
+    usedHintIds: z.array(z.string()),
+    completedAt: z.iso.datetime().optional(),
+}) satisfies z.ZodType<NonNullable<UserProgress['challenges'][string]>>
+
+export type ChallengeProgress = z.infer<typeof progressSchema>
+
+export interface ChallengeAttempt {
+    userId: string
+    challengeId: Challenge['id']
+    attemptNumber: number
+    progress: ChallengeProgress
+    submission?: {score: number; threshold: number; submittedAt: string}
+}
+
+interface SavedItem {
+    id?: number
+    userId: string
+    title: string
+    createdAt: string
+    updatedAt: string
+}
+
+export interface SavedPrompt extends SavedItem {
+    text: string
+    draft?: Draft
+}
+
+export interface SavedWorkflow extends SavedItem {
+    nodes: AgentNode[]
+    edges: Edge[]
+    viewport?: Viewport
+}
+
+export interface UnlockdeAchievement {
+    userId: string
+    achievementId: Achievement['id']
+    unlockedAt: string
+}
+
+type UserItemKey = [string, string]
+export const db = new Dexie('CodeCraftPlayground') as Dexie & {
+    userProfile: Table<UserProfile, string>
+    courseProgress: Table<UserProfile, UserItemKey>
+
+    lessonProgress: Table<LessonProgress, UserItemKey>
+    challengeAttempts: Table<ChallengeAttempt, [string, string, number]>
+
+    savedPrompts: Table<SavedPrompt, number>
+    savedWorkflows: Table<SavedWorkflow, number>
+    achievements: Table<UnlockdeAchievement, UserItemKey>
+    
+    settings: Table<Settings, string>
+
+}
+
+db.version(1).stores({
+    userProfile: 'id',
+    courseProgress: '[userId+courseId], userId, [userId+status]',
+    lessonProgress: '[userId+lessonId], userId, [userId+courseId], [userId+status]',
+    challengeAttempts: '[userId+challengeId+attemptNumber], userId, [userId+challengeId]',
+
+    savedPrompts: '++id, userId, [userId+updatedAt]',
+    savedWorkflows: '++id, userId, [userId+updatedAt]',
+
+    achievements: '[userId+achievementId], userId, [userId+unlockedAt]',
+    settings: 'userId'
+
+})
