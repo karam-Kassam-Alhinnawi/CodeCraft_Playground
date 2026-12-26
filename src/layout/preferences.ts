@@ -44,7 +44,7 @@ export function useTheme() {
 
 function readProgress(): LessonId[] {
     try {
-        const saved: unknown = JSON.parse(readPreference('lesson') ?? '[]')
+        const saved: unknown = JSON.parse(readPreference('lessons') ?? '[]')
         if(Array.isArray(saved)) {
             return lessons.filter((lesson) => saved.includes(lesson.id)).map((lesson) => lesson.id)
         }
@@ -71,7 +71,7 @@ export function useProgress() {
         if(!loaded || loaded.locked || known.includes(id)) return 
         const next = [...known, id]
         setCompleted(next)
-        savePreference('lesson', JSON.stringify(next))
+        savePreference('lessons', JSON.stringify(next))
     }
 
     return {completed, completeLesson}

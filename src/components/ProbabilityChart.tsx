@@ -44,7 +44,7 @@ export default function ProbabilityChart({candidates, lang, temperature, onSelec
                    <LineChart data={data} margin={{top: 14, right: 14, bottom: 0, left: 0}} aria-label={title} onClick={state => {
                     const point = state.activeIndex == null ? undefined : data[Number(state.activeIndex)]; if (point) onSelect(point.t)
                    }}>
-                    <CartesianGrid vertical={false} stroke="var(--color-outline)" strokeOpacity={0.28} strokeDasharray="4.4" />
+                    <CartesianGrid vertical={false} stroke="var(--color-outline)" strokeOpacity={0.28} strokeDasharray="4 4" />
 
                     <XAxis type="number" domain={[0,2]} dataKey="t" ticks={ticks} interval={0}
                       tickFormatter={v => Number(v).toFixed(1)}

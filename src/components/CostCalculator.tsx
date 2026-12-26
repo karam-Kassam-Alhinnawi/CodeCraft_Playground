@@ -10,13 +10,13 @@ const isRate = (key: Field) => key === 'inputPrice'|| key === 'outputPrice'
 
 function parse(key: Field, raw: string){
     const value = raw.trim().replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) & 15))
-    .replace(',', '.')
+    .replace(/[٫,]/, '.')
     if(isRate(key)) {
         if(!/^(?:\d+(?:\.\d{0,6})?|\.\d{1,6})$/.test(value)) return null 
         const [whole, fraction = ""] = value.split('.')
         return BigInt((whole || '0') + fraction.padEnd(6, '0'))
     }
-    if(!/^d+$/.test(value)) return null
+    if(!/^\d+$/.test(value)) return null
     const n = BigInt(value)
     if(key === 'days' && (n < 1n || n > 31n)) return null
     return n

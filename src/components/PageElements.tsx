@@ -2,8 +2,8 @@ import '../styles/roadmap.css'
 import {ArrowRight, ChevronLeft} from 'lucide-react'
 import {useTranslation} from 'react-i18next'
 import {Link} from 'react-router-dom'
-import {courses, progress, type Track} from '../data/catalog'
-import {usePlayground} from '../layout/AppLayout'
+import {courses, progress} from '../data/catalog'
+import {usePlayground, useCourseCopy} from '../layout/preferences'
 
 export function BackLink({to, label}: {to: string, label: string}){
     return(
@@ -13,15 +13,7 @@ export function BackLink({to, label}: {to: string, label: string}){
     )
 }
 
-export function useCourseCopy(){
-    const {t} = useTranslation()
-    return (course: Track) => ({
-        title: t(course.titleKey as 'road.title' | 'course.title'),
-        intro: t(course.introKey as 'road.intro' | 'course.intro'),
-    })
-}
-
-export function CourseBanner(){
+export function CourseBanner (){
     const {t, i18n} = useTranslation()
     const {completed} = usePlayground()
     const copy = useCourseCopy()
@@ -61,14 +53,21 @@ export function PathArt(){
                     <stop stopColor="#fff"/>
                     <stop offset="1" stopColor="#bad5ff"/>
                 </linearGradient>
-                <linearGradient id="blue" x2="0.8" y2="1">
+
+                <linearGradient
+                 id="blue" x2="0.8" y2="1">
                   <stop stopColor="#649fff"/>
-                  <stop offset="1" stopColor="#0037b0"/>
+
+                  <stop offset="1"
+                   stopColor="#0037b0"/>
                 </linearGradient>
             </defs>
+
+
              <path d="M56 172Q-6 133 92 126T175 91Q130 56 255 75" stroke="#548bea" strokeWidth="3" strokeDasharray="5 6" fill="none"/>
       {[[65,166],[170,110],[266,70]].map(([x,y],i) => (
-        <g key={x} transform={`translate(${x} ${y})`}>
+       
+       <g key={x} transform={`translate(${x} ${y})`}>
           <path d="M-51 0v12q0 5 7 9l36 19q8 4 16 0l36-19q7-4 7-9V0Z" fill={i === 2 ? '#0037b0' : '#8db7fa'}/>
           <path d="M-45-7l37-20q8-4 16 0L45-7q13 7 0 14L8 27q-8 4-16 0L-45 7q-13-7 0-14Z" fill={i === 2 ? 'url(#blue)' : 'url(#stone)'} stroke="white" strokeWidth="2"/>
           {i === 0 && <path d="M-16 0l12 8L17-7" stroke="#1d4ed8" strokeWidth="6" strokeLinecap="round" fill="none"/>}
