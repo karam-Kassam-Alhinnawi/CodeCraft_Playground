@@ -1,4 +1,4 @@
-import { ArrowRight, Award, CheckCircle2, GraduationCap, Moon, Sun } from 'lucide-react'
+import { ArrowRight, CheckCircle2, GraduationCap, Moon, Sun } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { LanguageSwitcher } from '../components/LanguageSwitcher'
@@ -8,6 +8,7 @@ import { courses, lessons, progress } from '../data/catalog'
 import { usePlayground } from '../layout/preferences'
 import { LabGrid } from './Labs'
 import {XPBreakdown} from '../components/Experience'
+import {AchievementGrid} from '../components/Achievements'
 
 export function Dashboard(){
   const { t } = useTranslation()
@@ -36,32 +37,33 @@ export function  Achievements() {
   const { t } = useTranslation()
   const { completed } = usePlayground()
   const left = Math.min(...courses.map(course => progress(course, completed).remaining))
-  const milestones = [
-    { icon: Award, title: t('shell.firstLesson'), target: 1 },
-    { icon: GraduationCap, title: t('shell.firstCourse'), target: completed.length + left },
-  ]
+  
   return (
     <>
-      <h1>{t('nav.achievements')}</h1>
-      <XPBreakdown/>
-      <Card className="panel">
-        <ProgressBar
-          label={t('shell.completed', { total: lessons.length, done: completed.length })}
-          max={lessons.length}
-          value={completed.length}
-          showValue
-        />
-        {milestones.map(({ icon: Icon, title, target }) => (
-          <div className="list-row" key={title}>
-            <Icon aria-hidden="true" />
-            <strong>{title}</strong>
-            {completed.length >= target
-              ? <CheckCircle2 className="success" aria-label={t('done')} />
-              : <span>{t('shell.remaining', { number: target - completed.length })}</span>}
-          </div>
-        ))}
-        <Link className="text-link" to="/learn">{t('course.catalog')}</Link>
-      </Card>
+     <h1>{t(('nav.achievements'))}</h1>
+     <AchievementGrid/>
+     <XPBreakdown/>
+     <Card className="panel">
+      <ProgressBar
+       label={t('shell.completed', {total: lessons.length, done: completed.length})}
+       max={lessons.length}
+       value={completed.length}
+       showValue
+      />
+      <div className="list-row">
+        <GraduationCap aria-hidden="true"/>
+        <strong>
+          {t('shell.firstCourse')}
+        </strong>
+        {left === 0
+         ? <CheckCircle2 className="success" aria-label={t('done')} />
+         : <span>{t('shell.remaining', {number: left})}</span>
+        } 
+      </div>
+      <Link className="text-link" to="/learn">
+       {t('course.catalog')}
+      </Link>
+     </Card>
     </>
   )
 }
@@ -104,3 +106,5 @@ export function NotFound () {
     </>
   )
 }
+
+

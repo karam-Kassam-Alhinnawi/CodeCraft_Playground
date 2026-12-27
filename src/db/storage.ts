@@ -2,7 +2,9 @@ import Dexie from 'dexie'
 import {activites, calculateXP, firstTry, type Experience} from '../engine/xp'
 import {courses, lessons, loadLesson, progress} from '../data/catalog'
 import {
-    db, localUserId as userId, progressSchema, draftSchema, type ChallengeProgress, type ChallengeProgress, type LessonProgress, type QuizDraft, type Settings,} from './database'
+    db, localUserId as userId, progressSchema, draftSchema, type ChallengeProgress, type LessonProgress, type QuizDraft, type Settings,} from './database'
+import { achievementFacts } from '@/engine/achievements'
+import {recordStudy, restoreAchievements, syncAchievements} from './achievementStore'
 
 const prefix = 'codecraft-playground:'
 export const challengeKey = (id: string) => 'challenge:' + id
@@ -61,7 +63,7 @@ async function updateCourses(ids: string[], imported: boolean) {
     const rows = await db.lessonProgress.where('[userId+status]').equals([userId, 'completed']).toArray()
     const known = new Set(rows.map(row => row.lessonId))
     for (const course of courses) {
-        const done = courses.lessons.filter(l => known.has(l.id) || ids.includes(l.id))
+        const done = course.lessons.filter(l => known.has(l.id) || ids.includes(l.id))
         if(!done.length) continue
         for(const lesson of done) {
             if(known.has(lesson.id)) continue
@@ -80,16 +82,17 @@ async function updateCourses(ids: string[], imported: boolean) {
                 status: done.length === total ? 'completed' : 'in-progress', updatedAt: now,
             })
         }
-        await unlock('first-lesson', now)
         if(done.length === total) await unlock('first-course', now)
     }
 return [...known]
 }
 
 export function saveCompleted(ids: string[]){
+    const added = ids.some(id => !completed.includes(id) && lessons.some(lesson => lesson.id === id))
     completed = ids 
     writeCache('lessons', JSON.stringify(ids))
     refreshXP(true)
+    if(added) recordStudy(achievementFacts(xp, challenges))
     if(!available) return 
     void db.transaction('rw', db.lessonProgress, db.courseProgress, db.achievements, () => updateCourses(ids, false)).catch(reportFailure)
 }
@@ -104,16 +107,16 @@ export function cachedChallenge(id: string){
     return stored
 }
 
-export function cacheChallenge(id: string, value: ChallengeProgress) {
+export function cacheChallenge(id: string, value: ChallengeProgress, submitted: boolean) {
     challenges.set(id, value)
     const cached = writeCache(challengeKey(id), JSON.stringify(value))
     refreshXP(true)
+    if (submitted) recordStudy(achievementFacts(xp, challenges))
     return cached
 }
 
 export function latestAttempt(id: string){
-    return
-    db.challengeAttempts.where('[userId+challengeId]').equals([userId, id]).last()
+    return db.challengeAttempts.where('[userId+challengeId]').equals([userId, id]).last()
 }
 
 function addCachedIds(ids: Set<string>){
@@ -128,8 +131,7 @@ function addCachedIds(ids: Set<string>){
 }
 
 async function importChallenges() {
-    const keys = await
-    db.challengeAttempts.where('[userId+challengeId]')
+    const keys = await db.challengeAttempts.where('[userId+challengeId]')
     .between([userId, Dexie.minKey], [userId, Dexie.maxKey]).uniqueKeys()
     const ids = new Set<string>()
     for(const key of keys) {
@@ -143,21 +145,21 @@ async function importChallenges() {
         if(current) challenges.set(id, current.progress)
         let progress = cachedChallenge(id)
         if(!progress) continue
-        if(progress.completedAt && progress.firstAttempPassed === undefined) {
+        if(progress.completedAt && progress.firstAttemptPassed === undefined) {
             const first = await db.challengeAttempts.get([userId, id, 1])
             progress = {...progress, firstAttemptPassed: firstTry(progress, first?.progress)}
         }
         if(progress === current?.progress) continue 
 
         await db.challengeAttempts.put({
-            userId, challengeId: id, attemptNumber: progress?.attempts, progress,
+            userId, challengeId: id, attemptNumber: progress.attempts, progress,
             submission: current?.attemptNumber === progress.attempts? current.submission : undefined,
         })
         challenges.set(id, progress)
     }
 }
 
-export async function initiaizeDatabase() {
+export async function initializeDatabase() {
     const theme = readCache('theme')
     const language = readCache('language')
 
@@ -178,8 +180,7 @@ export async function initiaizeDatabase() {
             }
             await db.settings.put(settings)
             completed = await updateCourses(readCompleted(), true)
-            const rows = await
-            db.lessonProgress.where('userId').equals(userId).toArray()
+            const rows = await db.lessonProgress.where('userId').equals(userId).toArray()
             for(const row of rows) {
                 if(row.lastVisitedAt) visits.set(row.lessonId, row.lastVisitedAt)
                 for(const [id, draft] of Object.entries(row.drafts ?? {})) {
@@ -199,7 +200,8 @@ export async function initiaizeDatabase() {
         for (const [id, value] of challenges) {
             const key = challengeKey(id)
             const cache = progressSchema.safeParse(cachedJSON(key))
-            if(!cache.success || cache.data.attempts <value.attempts || (cache.data.attempts === value.attempts && cache.data.firstAttempPassed === undefined && value.firstAttempPassed !== undefined && cache.data.usedHintIds.length <= value.usedHintIds.length)){
+            if(!cache.success || cache.data.attempts <value.attempts
+                 || (cache.data.attempts === value.attempts && cache.data.firstAttemptPassed === undefined && value.firstAttemptPassed !== undefined && cache.data.usedHintIds.length <= value.usedHintIds.length)){
                 writeCache(key, JSON.stringify(value))
             }
         }
@@ -217,6 +219,7 @@ export async function initiaizeDatabase() {
         }
     }
     refreshXP(false)
+    const dates = [...challenges.values()].flatMap(value => value.completedAt ? [value.completedAt] : [])
 }
 
 const drafts = new Map<string, QuizDraft>()
@@ -317,6 +320,7 @@ function onStorage(event: StorageEvent) {
     } else if(event.key !== null && event.key !== prefix + 'lessons')
         return 
         refreshXP(false)
+        syncAchievements(achievementFacts(xp, challenges))
 }
 
 export function subscribeXP(listener: () => void) {

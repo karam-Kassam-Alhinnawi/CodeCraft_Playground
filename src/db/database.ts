@@ -10,6 +10,7 @@ export interface UserProfile {
     id: string
     displayName?: string
     createdAt: string
+    studyDays?: number[]
 }
 
 export interface Settings {
@@ -57,7 +58,7 @@ export interface LessonProgress {
 export const progressSchema = z.object({
     attempts: z.number().int().nonnegative(),
     failures: z.number().int().nonnegative(),
-    firstAttempPassed: z.boolean().optional(),
+    firstAttemptPassed: z.boolean().optional(),
     bestScorePercent: z.number().min(0).max(100),
     usedHintIds: z.array(z.string()),
     completedAt: z.iso.datetime().optional(),

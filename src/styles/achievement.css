@@ -1,0 +1,110 @@
+.badge-collection {
+    margin-block-end: 1.5rem;
+}
+
+.badge-collection ~ .panel {
+    max-width: none
+}
+
+.badge-summary, .badge-head, .badge-state, .streak-status, .badge-next, .badge-toast {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.badge-summary, .badge-head {
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.badge-summary {
+    border-radius: var(--cc-radius-md);
+    padding: clamp(1rem, 2.2vw, 1.7rem);
+    border: 1px solid var(--color-secondary-container);
+    background: linear-gradient(110deg, var(--selected), var(--color-surface-container-lowest));
+    gap: 1.5rem;
+}
+
+.badge-summary > div:first-child {flex: 1 1 15rem; display: grid; gap: .65rem}
+
+.streak-status {color: var(--color-primary)}
+
+.streak-status smalll, .badge-toast small {display: block; color: var(--color-secondary)}
+
+.streak-rule {margin: .85rem 0 1.3rem; font-size: .9rem; color: var(--color-secondary)}
+
+.badge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+
+}
+
+.study-badge {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: .5rem;
+    padding: clamp(1rem, 1.75vw, 1.4rem);
+    min-inline-size: 0;
+    background: var(--color-surface-container-lowest);
+    border: 1px solid var(--line);
+    box-shadow: var(--cc-shadow-sm);
+    border-radius: var(--cc-radius-md);
+
+}
+
+.study-badge[data-earned=true] {
+    border-color: color-mix(in srgb, var(--color-tertiary) 28%, var(--line));
+}
+
+.badge-head {
+    margin-block-end: .4rem;
+}
+
+.badge-symbol {
+    width: 3rem;
+    height: 3rem;
+    display: grid;
+    place-items: center;
+    border-radius: 1rem;
+    background: var(--selected);
+    color: var(--color-primary);
+}
+
+.badge-state {font-size: .8rem; gap: .35rem; font-weight: 650; color: var(--color-secondary)}
+
+.study-badge[data-earned=true] :is(.badge-state, .badge-symbol), .study-badge time {color: var(--color-tertiary);}
+.study-badge[data-earned=true] .badge-symbol {background: color-mix(in srgb, var(--color-tertiary) 10%, transparent)}
+.study-badge p {font-size: .9rem; color: var(--color-secondary); line-height: 1.75rem;}
+.badge-next, .study-badge time {min-height: 2.5rem; font-weight: 700; font-size: .87rem}
+.study-badge time {display: flex; align-items: center}
+.badge-next {color: var(--color-primary)}
+.badge-next:hover {text-decoration: underline}
+.badge-next .cc-progress {flex: 1}
+.badge-next .cc-progress__track {block-size: .45rem}
+.badge-notices {
+    position: fixed;
+    inset-inline-end: var(--gutter);
+    inset-block-end: 1.5rem;
+    z-index: 8;
+}
+
+.badge-toast {
+    max-inline-size: min(25rem, calc(100vw - 2 * var(--gutter)));
+    padding: .85rem 1rem;
+    border: 1px solid var(--line);
+    border-inline-start: .25rem solid var(--color-tertiary);
+    border-radius: var(--cc-radius-md);
+    background: var(--color-surface-container-lowest);
+    box-shadow: var(--cc-shadow-lg)
+}
+
+.badge-toast > svg {color: var(--color-tertiary);}
+
+.badge-toast a {font-size: .9rem; overflow-wrap: anywhere}
+.badge-toast a:hover strong {text-decoration: underline}
+.badge-toast button {display: grid; place-items: center; width: 2rem; height: 2rem; cursor: pointer; flex: none}
+
+@media (max-width: 57.999rem) {
+    .badge-notices {inset-block-end: calc(5.5rem + env(safe-area-inset-bottom))}
+}

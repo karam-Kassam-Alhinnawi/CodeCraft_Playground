@@ -80,7 +80,7 @@ export function SamplingSimulator({lang, candidates, temperature, onSelect, form
                      {ar ? 'غيّرت الحرارة. اسحب من جديد لتشوف تأثيرها. الأرقام تحت من آخر تجربة.' : 'Temperature changed. Draw again to test it. The results below still show the last run.'}
             </p>}
             {previous && <p className="text-sm">
-              {ar ? 'التجربة السابقة' : 'Previous.run'} · {label(previous)}
+              {ar ? 'التجربة السابقة' : 'Previous'} · {label(previous)}
             </p>}
             {candidates.map((item, i) => {
                 const rows = [

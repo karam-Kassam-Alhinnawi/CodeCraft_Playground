@@ -38,7 +38,8 @@ export function calculateXP(catalog: Catalog, completed: readonly string[],
 
     }
     for(const progress of challenges.values()){
-        if(!progress.completedAt || progress.attempts < 1) continue count.challenge++
+        if(!progress.completedAt || progress.attempts < 1) continue
+        count.challenge++
         if(firstTry(progress)) count.firstAttempt++
     }
     const total = activites.reduce((sum, type) => sum + count[type] * XP[type], 0)

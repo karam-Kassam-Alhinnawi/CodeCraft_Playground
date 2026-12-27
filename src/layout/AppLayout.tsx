@@ -1,21 +1,22 @@
 import {useLayoutEffect, useRef, useState} from 'react'
 import {useTranslation} from 'react-i18next'
-import {Outlet, useLocation} from'react-router-dom'
+import {Outlet, useLocation} from 'react-router-dom'
+import {AchievementNotice} from '../components/Achievements'
 import {Navbar} from './Navbar'
-import {MobileNavigation, Sidebar} from './Navigation.tsx'
-import {useProgress, useTheme} from './preferences'
+import { MobileNavigation, Sidebar } from './Navigation.tsx'
+import {useProgress, useTheme} from './preferences.ts'
 
-export function AppLayout(){
+export function AppLayout() {
     const {pathname} = useLocation()
     const {t} = useTranslation()
     const main = useRef<HTMLElement>(null)
     const [collapsed, setCollapsed] = useState(false)
     const appearance = useTheme()
     const progress = useProgress()
-     
+
     useLayoutEffect(() => {
-        const title = main.current?.querySelector('h1')?.textContent 
-        document.title = title ? title + '| CodeCraft Playground' : 'CodeCraft Playground'
+        const title = main.current?.querySelector('h1')?.textContent
+        document.title = title ? title + ' | CodeCraft Playground' : 'CodeCraft Playground'
     }, [pathname, t])
 
     useLayoutEffect(() => {
@@ -25,19 +26,17 @@ export function AppLayout(){
 
     return (
         <div className="app-shell" data-collapsed={collapsed}>
-            <a className="skip-link" href="#content">
-                {t('shell.skip')}
-            </a>
+            <a className="skip-link" href="#content">{t('shell.skip')}</a>
             <Sidebar count={progress.completed.length}/>
             <div className="app-body">
-                <Navbar {...appearance} collapsed={collapsed}
-                onToggle={() => setCollapsed((value) => !value)} />
-
-                <main ref={main} id="content" className="app-content" tabIndex={-1}>
+                <Navbar {...appearance} collapsed={collapsed} onToggle={() => setCollapsed((value) => !value)}/>
+                <main ref={main} id="content" className='app=content' tabIndex={-1}>
                     <Outlet context={{...appearance, ...progress}} />
                 </main>
             </div>
             <MobileNavigation/>
+            <AchievementNotice/>
         </div>
+        
     )
 }
