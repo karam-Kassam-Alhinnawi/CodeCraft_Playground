@@ -28,7 +28,7 @@ export interface CourseProgress {
 }
 
 export const answerSchema = z.object({
-    quesstionId: z.string(),
+    questionId: z.string(),
     kind: z.string(),
     values: z.array(z.string()),
     fieldIds: z.array(z.string()).optional(),
@@ -57,6 +57,7 @@ export interface LessonProgress {
 export const progressSchema = z.object({
     attempts: z.number().int().nonnegative(),
     failures: z.number().int().nonnegative(),
+    firstAttempPassed: z.boolean().optional(),
     bestScorePercent: z.number().min(0).max(100),
     usedHintIds: z.array(z.string()),
     completedAt: z.iso.datetime().optional(),
@@ -73,15 +74,10 @@ export interface ChallengeAttempt {
         score: number;
         threshold: number;
         submittedAt: string;
-        answer?: SavedAnswer[]
+        answers?: SavedAnswer[]
     }
 
 }
-
-export interface SavedPrompt extends SavedItem {
-        text: string
-        
-    }
 
 interface SavedItem{
     id?: number
@@ -122,10 +118,10 @@ export const db = new Dexie('CodeCraftPlayground') as Dexie & {
 db.version(1).stores({
     userProfile: 'id',
     courseProgress: '[userId+courseId], userId, [userId+status]',
-    lessonProgress: '[userId+lessonId], userId, [userId+courseId] [userId+status]',
+    lessonProgress: '[userId+lessonId], userId, [userId+courseId], [userId+status]',
     challengeAttempts: '[userId+challengeId+attemptNumber], userId, [userId+challengeId]',
     savedPrompts: '++id, userId, [userId+updatedAt]',
     savedWorkflows: '++id, userId, [userId+updatedAt]',
-    achievements: '[userId+achievementId], userId[userId+unlockedAt]',
+    achievements: '[userId+achievementId], userId, [userId+unlockedAt]',
     settings: 'userId'
 })
