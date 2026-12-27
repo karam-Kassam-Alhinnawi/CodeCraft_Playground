@@ -1,5 +1,7 @@
 import { useState } from "react";
 import {Button, Card} from './ui'
+import {useTranslation} from 'react-i18next'
+import {readProgress, recordAttempt} from '../engine/verification'
 
 const text = (en: string, ar: string) => ({en, ar})
 const steps = [
@@ -42,12 +44,24 @@ const steps = [
 
 export function TemperatureLesson({lang}: {lang: 'ar' | 'en'}) {
     const ar = lang === 'ar'
+    const {t} = useTranslation()
+    const [busy, setBusy] = useState(false)
+    const [progress, setProgress] = useState(() => readProgress('temperature-quiz'))
     const [index, setIndex] = useState(0)
     const [choice, setChoice] = useState<boolean>()
     const [correct, setCorrect] = useState(0)
     const step = steps[index]
     const finished = index === steps.length 
-    function advance() {
+
+    async function advance() {
+        if (busy) return 
+        if (index === steps.length - 1){
+            setBusy(true)
+            try {
+                const result = await recordAttempt('temperature-quiz', correct / steps.length * 100, 100)
+                setProgress(result.progress)
+            } finally {setBusy(false)}
+        }
         setChoice(undefined)
         setIndex(finished ? 0 : index + 1)
         if(finished) setCorrect(0)
@@ -58,6 +72,10 @@ export function TemperatureLesson({lang}: {lang: 'ar' | 'en'}) {
             <h2>
                 {ar ? 'اختبر فهمك للحرارة' : 'Test your intuition'}
             </h2>
+            <p className="text-sm text-secondary">
+                {t('xp.quiz')} {t('practice.attempts')} · {progress.attempts}
+                {progress.completedAt && '·' + t('practice.passed')}
+            </p>
             {finished ? (
                 <p role="status">
                     {ar ? 'إجابات صحيحة' : 'Correct answers'}
@@ -102,7 +120,7 @@ export function TemperatureLesson({lang}: {lang: 'ar' | 'en'}) {
 
             </>}
             {(finished || choice !== undefined)} && <div>
-                <Button onClick={advance}>
+                <Button disabled={busy} onClick={advance}>
                     {finished ? (ar ? 'جرّب مرة تانية' : 'Try again') : index === steps.length - 1 ? (ar? 'شوف النتيجة' : 'See score') : (ar ? ' التالي': 'Next')}
                 </Button>
             </div>

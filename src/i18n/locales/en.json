@@ -125,6 +125,20 @@
       "example": "A study agent reads your calendar, finds free slots and shows you a plan for approval before adding events."
     }
   },
+  "xp": {
+    "title": "Experience points",
+    "open": "View XP breakdown",
+    "close": "Dismiss",
+    "lesson": "Lessons completed",
+    "challenge": "Challenges passed",
+    "firstAttempt": "First-attempt bonus",
+    "module": "Modules completed",
+    "course": "Courses completed",
+    "rule": "Each reward counts once. Pass a challenge on your first submission for the bonus.",
+    "submit": "Submit exercise",
+    "requirements": "Requirements met",
+    "quiz": "Get all five right to pass this challenge."
+  },
   "practice": {
     "stored": "Answers saved on this device",
     "restored": "Previous answers restored",

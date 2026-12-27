@@ -6,6 +6,7 @@ import {Button} from '../components/ui'
 import {Brand} from './Navigation.tsx'
 import {sectionFor} from './navigation.ts'
 import type {useTheme} from './preferences'
+import { XPBadge } from '@/components/Experience.tsx'
 
 type NavbarProps = ReturnType<typeof useTheme> & {
     collapsed: boolean
@@ -37,6 +38,7 @@ export function Navbar({collapsed, onToggle, theme, toggleTheme}: NavbarProps){
             </div>
             <Brand/>
             <div className="navbar-tools">
+                <XPBadge/>
                 <div className="language-control">
                    <Globe2 size={18} aria-hidden="true"/>
                    <LanguageSwitcher className="language-button"/>    

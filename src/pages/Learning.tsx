@@ -1,13 +1,14 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { ArrowLeft, ArrowRight, BrainCircuit, CheckCircle2, LockKeyhole, MessagesSquare, Play } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router-dom'
 import { ChallengeEngine } from '../components/ChallengeEngine'
-import { BackLink, PathArt, useCourseCopy } from '../components/PageElements'
+import { BackLink, PathArt } from '../components/PageElements'
 import { Button, Card, LoadingSpinner, ProgressBar } from '../components/ui'
-import { courses, loadLesson, progress } from '../data/catalog'
-import { usePlayground } from '../layout/AppLayout'
+import { courses, loadLesson } from '../data/catalog'
+import { usePlayground, useCourseCopy } from '../layout/preferences'
 import { NotFound } from './Overview'
+import { cachedChallenge, courseState, rememberLesson } from '../db/storage'
 
 const LessonMarkdown = lazy(() => import('../components/LessonMarkdown'))
 
@@ -27,7 +28,7 @@ export function Learn() {
       <h2 className="road-heading">{t('course.catalog')}</h2>
       <div className="road-grid">
         {courses.map(course => {
-          const { count, next } = progress(course, completed)
+          const { count, next, started} = courseState(course, completed)
           const Icon = course.id === 'ai-foundations' ? BrainCircuit : MessagesSquare
           const { title, intro } = copy(course)
           return (
@@ -42,7 +43,7 @@ export function Learn() {
               <ProgressBar value={count} max={course.lessons.length} showValue
                 label={t('shell.completed', { done: count, total: course.lessons.length })} />
               <strong className="road-link">
-                {next ? t(count ? 'course.resume' : 'course.view') : t('road.review')}
+                {next ? t(started ? 'course.resume' : 'course.view') : t('road.review')}
                 <ArrowRight size={18} className="directional" />
               </strong>
             </Link>
@@ -61,7 +62,7 @@ export function Course() {
   const course = courses.find(c => c.id === courseId)
   const copy = useCourseCopy()
   if(!course) return <NotFound/>
-  const {next, count} = progress(course, completed)
+  const {next, count, started} = courseState(course, completed)
   const {title, intro} = copy(course)
 
   return (
@@ -73,7 +74,7 @@ export function Course() {
           <h1>{title}</h1>
           <p>{intro}</p>
           <Link className="road-cta" to={'/lesson/' + (next ?? course.lessons[0]).id}>
-            {next ? t(count ? 'course.resume' : 'course.start') : t('road.review')}
+            {next ? t(started ? 'course.resume' : 'course.start') : t('road.review')}
             <ArrowRight className="directional" size={18} />
           </Link>
         </div>
@@ -88,13 +89,16 @@ export function Course() {
         {course.lessons.map((lesson, i) => {
           const done = completed.includes(lesson.id)
           const active = lesson === next
+          const attempts = (lesson.challenges ?? []).reduce((total, item) =>
+             total + (cachedChallenge(item.id)?.attempts ?? 0), 0)
           const Icon = done ? CheckCircle2 : active ? Play : LockKeyhole
           const body = (
             <>
               <span className="road-icon"><Icon size={20} /></span>
               <span>
                 <small>{String(i + 1).padStart(2, '0')} · {done ? t('done') : active ?
-                  t(count ? 'road.current' : 'road.available') : t('road.locked')}
+                  t(started ? 'road.current' : 'road.available') : t('road.locked')}
+                  {attempts > 0 && <> · {t('practice.attempts')} {attempts}</>}
                   {lesson.durationMinutes && ' · ' + t('road.mins', { n: lesson.durationMinutes })}
                 </small>
                 <strong>{lesson.content[language].title}</strong>
@@ -123,6 +127,12 @@ export function Lesson() {
   const {lessonId} = useParams()
   const copy = useCourseCopy()
   const loaded = loadLesson(lessonId, completed)
+  const activeId = loaded?.current?.id === lessonId ? lessonId : undefined
+  useEffect(() => {
+    if(activeId) rememberLesson(activeId)
+  }, [activeId])
+
+ 
   if(!loaded) return <NotFound/>
 
   const { lesson, previous, next, position, course, current, locked } = loaded
@@ -151,7 +161,7 @@ export function Lesson() {
           <LessonMarkdown markdown={markdown} />
         </Suspense>
         {lesson.challenges?.map(({ id, activity, instructionsKey, hints }) => activity.kind === "quiz" && (
-          <ChallengeEngine key={id} challengeId={id} hints={hints} quiz={activity} instructionsKey={instructionsKey} />
+          <ChallengeEngine key={id} lessonId={lesson.id} challengeId={id} hints={hints} quiz={activity} instructionsKey={instructionsKey} />
         ))}
         <div className="lesson-actions">
           <Button disabled={done} onClick={() => completeLesson(lesson.id)}>

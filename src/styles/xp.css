@@ -1,0 +1,75 @@
+.xp-badge, .xp-heading strong {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-primary);
+    white-space: nowrap;
+}
+
+.xp-badge {
+    min-block-size: 2.65rem;
+    padding-inline: .8rem;
+    font-size: .9rem;
+    border-radius: var(--cc-radius-sm);
+    background: var(--selected);
+    border: 1px solid var(--color-secondary-container);
+}
+
+.xp-badge:hover {border-color: currentColor}
+.xp-feedback {
+    position: absolute;
+    inset-block-start: calc(100% + .65rem);
+    inset-inline-end: var(--gutter);
+}
+.xp-toast {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    max-width: min(28rem, calc(100vw - 2 * var(--gutter)));
+    padding: .8rem .75rem .8rem 1rem;
+    background: var(--color-surface-container-lowest);
+    color: var(--color-on-surface);
+    border: 1px solid var(--line);
+    border-inline-start: .25rem solid var(--color-primary);
+    border-radius: var(--cc-radius-md);
+    box-shadow: var(--cc-shadow-lg);
+    font-size: .875rem;
+    line-height: 1.65;
+}
+
+.xp-toast strong {white-space: nowrap; color: var(--color-primary); font-size: 1rem}
+.xp-toast button {display: grid; place-items: center; min-width: 2rem; height: 2rem; cursor: pointer; border-radius: 50%}
+.xp-toast button:hover {
+    background: var(--selected)
+}
+.xp-panel {
+    margin-block-end: 1.2rem;
+}
+
+.xp-heading, .xp-row, .xp-row dt, .xp-row dd {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+}
+
+.xp-heading, .xp-row {
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.xp-heading strong {font-size: 1.3rem}
+.xp-row {padding-block: .75rem; border-block-end: 1px solid var(--line); font-size: .95rem}
+.xp-row dt {font-weight: 650}
+.xp-row svg {color: var(--color-primary)}
+.xp-row dd {margin-inline-start: auto; font-variant-numeric: tabular-nums; color: var(--color-secondary)}
+.xp-row strong {text-align: end; min-inline-size: 5rem; color: var(--color-on-surface)}
+.xp-panel p {color: var(--color-secondary); font-size: .875rem}
+
+@media (max-width: 29rem){
+    .navbar > .brand span {display: none}
+    .xp-badge {padding-inline: .55rem; font-size: .8rem}
+    .xp-row {display: grid; grid-template-columns: minmax(0,1fr); gap: .25rem}
+    .xp-row dd {justify-content: space-between; margin-inline-start: 1.75rem; font-size: .85rem}
+}

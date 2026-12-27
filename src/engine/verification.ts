@@ -1,6 +1,7 @@
 import {db, localUserId as userId, progressSchema, type ChallengeProgress as Progress, type SavedAnswer} from '../db/database'
 import {cachedChallenge, cacheChallenge, challengeKey, databaseAvailable, latestAttempt} from '../db/storage'
 import type {Question, TextField} from '../types/learning'
+import { firstTry } from './xp'
 
 type Response = Question['response']
 
@@ -46,7 +47,7 @@ export function readProgress(id: string): Progress & {temporary: boolean} {
 async function update(
     id: string, 
     apply: (progress: Progress) => Progress,
-    submission?: {score: number, threshold: number; answers?: savedAnswer[]},
+    submission?: {score: number, threshold: number; answers?: SavedAnswer[]},
 ) {
     async function commit(){
         let previous: Progress = readProgress(id)
@@ -104,9 +105,10 @@ export function recordAttempt(id: string, score: number, threshold: number, answ
         ...previous,
         attempts: previous.attempts + 1,
         failures: previous.failures + (passed ? 0 : 1),
+        firstAttemptPassed: previous.attempts === 0 ? passed : firstTry(previous),
         bestScorePercent: Math.max(previous.bestScorePercent, score),
         completedAt: previous.completedAt ?? (passed ? new Date().toISOString() : undefined)
-    }), {score, threshold})
+    }), {score, threshold, answers})
 }
 
 export function revealHint(id: string, hintId: string) {

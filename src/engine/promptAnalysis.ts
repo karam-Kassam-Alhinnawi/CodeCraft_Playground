@@ -22,7 +22,7 @@ const originalRules = {
 function normalize(text: string) {
   return text.normalize('NFKC').toLowerCase()
     .replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) & 15))
-    .replace(/[\u0640\u064b-\u065f\u0670]/gu, '')
+    .replace(/(?:\u0640|[\u064b-\u065f]|\u0670)/gu, '')
     .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ئ/g, 'ي')
     .replace(/[-–—:/]/gu, ' ').replace(/\s+/gu, ' ').trim()
 }
