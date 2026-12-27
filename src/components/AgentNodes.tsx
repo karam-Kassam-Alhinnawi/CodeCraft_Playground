@@ -2,6 +2,7 @@ import {createContext, useContext} from 'react'
 import {Handle, Position, type NodeProps} from '@xyflow/react'
 import {Bot, Database, GitBranch, MessageSquareText, Monitor, Play, Wrench} from 'lucide-react'
 import {fieldValue, type AgentNode, type Kind, type Run} from '../engine/agentWorkflow'
+import {actions as actionLabels} from '../engine/automationChallenge'
 
 export const catalog = {
   trigger: {icon: Play, en:['Trigger', 'Start here'], ar: ['البداية', 'ابدأ من هون'] },
@@ -16,6 +17,7 @@ export const catalog = {
 export const NodeActions = createContext<{
   ar: boolean
   report?: Run
+  executing?: string
   edit: (id: string) => void
   start: (id: string) => void
 } | null>(null)
@@ -25,8 +27,9 @@ function nodeOf(kind:Kind){
   return function AgentStep({id, data, sourcePosition, targetPosition, isConnectable}: NodeProps<AgentNode>){
     const actions = useContext(NodeActions)
     if(!actions) return null
-    const {ar, report, edit, start} = actions
+    const {ar, report, executing, edit, start} = actions
     const [title, help] = ar? labels.ar : labels.en 
+    const action = data.action && actionLabels[data.action][ar ? 'ar' : 'en']
     const branch = kind === 'condition'
     const editable = kind === 'userInput' || branch
     const value = fieldValue({data}, ar)
@@ -36,19 +39,17 @@ function nodeOf(kind:Kind){
     Position.Left : Position.Right
 
     return (
-      <div className="agent-step" dir={ar ? 'rtl' : 'ltr'} data-kind={kind} data-active={preview !== undefined}>
+      <div className="agent-step" dir={ar ? 'rtl' : 'ltr'} data-kind={kind} data-active={preview !== undefined} data-executing={executing === id}>
         {kind !== 'trigger' && <Handle type="target" position={targetPosition ?? Position.Top} isConnectable={isConnectable} />}
         <span>
           <Icon size={20} aria-hidden="true"/>
         </span>
 
         <div className="agent-copy">
-          <strong>
-            {title}
-          </strong>
+          <strong>{action || title}</strong>
           <small title={detail} dir="auto">{detail}</small>
           {(editable || kind === 'trigger') && (
-            <button type="button" className="nodrag nopan"
+            <button type="button" className="nodrag nopan" disabled={!!executing}
             onClick={event => {
            event.stopPropagation()
            if (editable) edit(id)
@@ -61,7 +62,7 @@ function nodeOf(kind:Kind){
         {branch ? 
         <>
           <Handle id="yes" type="source" position={yesSide} isConnectable={isConnectable} />
-          <b className={'agent-port' + yesSide}>{ar ? 'نعم' : 'Yes'}</b>
+          <b className={'agent-port ' + yesSide}>{ar ? 'نعم' : 'Yes'}</b>
           <Handle id="no" type="source" position={Position.Bottom} isConnectable={isConnectable} />
           <b className="agent-port bottom">
             {ar ? 'لا' : 'No'}

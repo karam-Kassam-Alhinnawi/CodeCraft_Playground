@@ -7,7 +7,7 @@ import { Badge, Button, Input } from './ui'
 import '../styles/challenge.css'
 import {useLiveQuery} from 'dexie-react-hooks'
 import {db, localUserId, type SavedAnswer} from '../db/database'
-import {databaseAvailable, readDraft, savedDraft} from '../db/storage'
+import {databaseAvailable, readDraft, saveDraft} from '../db/storage'
 
 type Quiz = Extract<Challenge['activity'], { kind: 'quiz' }>
 function Ordering({ items, values, change, translate }: {

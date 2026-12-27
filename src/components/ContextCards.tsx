@@ -1,7 +1,7 @@
 import { scenarios, scenarioFor } from '../data/contextScenarios'
 import { ContextReview } from './ContextReview'
 import { workshop, type ExerciseId } from '../engine/contextEvaluation'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useEffectEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   ArrowDown, ArrowUp, Building2, ClipboardList, FileText, Flag, GripVertical, Layers,
@@ -72,8 +72,10 @@ export function ContextCards() {
       root.current?.querySelector<HTMLButtonElement>(`[data-card="${id}"] .context-toggle`)?.focus())
   }
 
+  const dropCard = useEffectEvent(move)
+  const dragging = drag?.pointer
   useEffect(() => {
-    if (!drag) return
+    if (dragging === undefined) return
     function cancel() {
       pointer.current = undefined
       setDrag(undefined)
@@ -103,7 +105,7 @@ export function ContextCards() {
       const current = pointer.current
       if (!current || event.pointerId !== current.pointer) return
       const target = locate(event.clientX, event.clientY)
-      if (target) move(current.id, target)
+      if (target) dropCard(current.id, target)
       cancel()
     }
     let frame = 0
@@ -133,7 +135,7 @@ export function ContextCards() {
       window.removeEventListener('blur', cancel)
       window.removeEventListener('keydown', escape)
     }
-  }, [drag?.pointer])
+  }, [dragging])
 
   return (
     <div className="context-board" ref={root}>

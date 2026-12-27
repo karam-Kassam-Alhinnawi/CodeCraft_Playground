@@ -15,7 +15,7 @@ interface Props {
     load: (index: number) => void
 }
 
-export function evaluateCases({exercise, nodes, edges, trigger, ar}: Omit<Props, 'busy' | 'load'>) {
+function evaluateCases({exercise, nodes, edges, trigger, ar}: Omit<Props, 'busy' | 'load'>) {
     const lang = ar ? 'ar' : 'en'
     const byId = new Map(nodes.map(node => [node.id, node]))
     return challenges[exercise].cases.map(test => {
@@ -54,7 +54,7 @@ export function AutomationPractice(props: Props) {
     const [checked, setChecked] = useState<string>()
     const [saving, setSaving]= useState(false)
     const [hint, setHint] = useState(false)
-    const signature = JSON.stringify([ar, trigger, nodes.map(n => [n.type,n.data]),
+    const signature = JSON.stringify([ar, trigger, nodes.map(n => [n.id, n.type, n.data]),
     edges.map(e => [e.source, e.sourceHandle, e.target, e.targetHandle])])
 
     const visible = signature === checked 

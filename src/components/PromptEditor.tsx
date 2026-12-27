@@ -19,7 +19,7 @@ function measure(text: string, language: string){
     if(typeof Intl.Segmenter !== 'function') {
       return {
         characters: Array.from(text).length,
-        words: text.match(/[\p{L}\p{N}][\p{N}\p{M}]*/gu)?.length ?? 0,
+        words: text.match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu)?.length ?? 0,
       }
     }
 

@@ -1,9 +1,51 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CheckCircle2, CircleDashed } from 'lucide-react'
 import { analyzePrompt, exercises, type Exercise } from '../engine/promptAnalysis'
 import { isPractical, tasks } from '../engine/practical'
 import '../styles/prompt-analysis.css'
+import {readProgress, recordAttempt} from '../engine/verification'
+import {Button} from './ui'
+
+function SubmitExercise({exercise, prompt, met, total} : {
+  exercise: Exercise
+  prompt: string
+  met: number
+  total: number
+}) {
+  const {t} = useTranslation()
+  const key = 'prompt-' + exercise
+  const [progress, setProgress] = useState(() => readProgress(key))
+  const [submitted, setSubmitted] = useState<string>()
+  const [busy, setBusy] = useState(false)
+  const ready = Boolean(prompt.trim()) && total > 0 && !busy && submitted !== prompt
+
+  async function submit(){
+    if(!ready) return
+    setBusy(true)
+    try {
+      const result = await recordAttempt(key, met === total ? 100 : 0, 100)
+      setProgress(result.progress)
+      setSubmitted(prompt)
+
+    } finally {setBusy(false)}
+  }
+
+  return(
+    <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
+      <Button size="sm" onClick={submit} disabled={!ready}>
+        {t('xp.submit')}
+      </Button>
+      <span>
+        {t('practice.attempts')} · {progress.attempts}
+      </span>
+      <span role="status">
+        {submitted === prompt && (met === total ? t('practice.passed') : t('xp.requirements') + ' ' + met + ' / ' + total)}
+        {submitted !== prompt && progress.completedAt && t('done')}
+      </span>
+    </div>
+  )
+}
 
 export function PromptAnalysis({ prompt, exercise, setExercise }: {
   prompt: string
@@ -52,6 +94,7 @@ export function PromptAnalysis({ prompt, exercise, setExercise }: {
             })}
           </ul>
           <small>{t('analysis.scope')} {t('analysis.note')}</small>
+          <SubmitExercise key={exercise} exercise={exercise} prompt={prompt} met={checks.filter(item => item.evidence).length} total={checks.length}/>
         </>
       )}
     </section>

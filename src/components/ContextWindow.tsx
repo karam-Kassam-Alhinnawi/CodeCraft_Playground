@@ -8,7 +8,7 @@ const sizes = {
     '8K': 8192,
     '32K': 32768,
     '128K': 131072, 
-    '1M': 100000
+    '1M': 1000000
 }
 
 export function ContextWindow({used}: {used?: number}){
