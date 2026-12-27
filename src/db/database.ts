@@ -4,6 +4,9 @@ import type {Edge, Viewport} from '@xyflow/react'
 import type {Draft} from '../components/PromptBuilder'
 import type {AgentNode} from '../engine/agentWorkflow'
 import type {Achievement, Challenge, Course, Lesson, UserProgress} from '../types/learning'
+import type {Activity} from '../engine/automationChallenge'
+import type {Exercise} from '../engine/promptAnalysis'
+
 
 export const localUserId = 'local'
 export interface UserProfile {
@@ -91,11 +94,14 @@ interface SavedItem{
 export interface SavedPrompt extends SavedItem {
     text: string
     draft?: Draft
+    mode?: 'builder' | 'editor'
+    exercise?: Exercise | ''
 }
 export interface SavedWorkflow extends SavedItem {
     nodes: AgentNode[]
     edges: Edge[]
     viewport?: Viewport
+    activity?: Activity
 }
 
 export interface UnlockedAchievement {

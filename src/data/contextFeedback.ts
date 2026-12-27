@@ -55,7 +55,7 @@ announcement : {
     why: workshop,
     output: arabic('بدّك تتعلّم تكتب طلب واضح للذكاء الاصطناعي؟ انضمّ لورشة خطوة المجانية للمبتدئين، السبت الساعة ٦ المسا بتوقيت دمشق. رح نتدرّب سوا أونلاين لمدة ساعة. سجّل من الرابط بالبايو.'),
 },
-ressurance: {    why: { ...workshop, feedback: pair('Beginners may assume they need coding experience unless you address it directly.', 'المبتدئين ممكن يفكّروا إنهم بحاجة لخبرة برمجية إذا ما وضّحت هالنقطة.') },
+reassurance: {    why: { ...workshop, feedback: pair('Beginners may assume they need coding experience unless you address it directly.', 'المبتدئين ممكن يفكّروا إنهم بحاجة لخبرة برمجية إذا ما وضّحت هالنقطة.') },
 output: arabic('ما بتعرف تبرمج؟ ما في مشكلة، ما بدك أي خبرة سابقة. بورشة خطوة المجانية رح نتعلّم نكتب طلبات واضحة للذكاء الاصطناعي. منلتقي أونلاين السبت الساعة ٦ المسا بتوقيت دمشق لمدة ساعة. سجّل من الرابط بالبايو.'),},
 voice: {
     why: { ...workshop, example: pair('Past openings show how to invite readers in with a question and a small action.', 'المقدّمات السابقة بتورجيك كيف تبدأ بسؤال وتدعو القارئ لخطوة بسيطة.') },

@@ -15,7 +15,7 @@ export const badgeIds = Object.keys(targets) as BadgeId[]
 export type Unlocks = Partial <Record<BadgeId, string>>
 
 export function studyDay(date = new Date()) {
-    return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_400
+    return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000
 }
 
 export function streak(days: readonly number[], today = studyDay()) {

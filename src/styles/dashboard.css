@@ -1,0 +1,222 @@
+.desk{container-type: inline-size}
+.desk-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.43fr) minmax(0, 1fr);
+    gap: clamp(1rem, 2cqi, 1.5rem);
+}
+
+.desk-row, .desk-greeting, .desk harder time, .desk-points, .desk-hero strong,
+.desk-hero p, .desk-fire, .desk-entry, .desk-course {
+    display: flex;
+    gap: .6rem;
+    align-items: center;
+}
+
+.desk-row {justify-content: space-between; flex-wrap: wrap}
+.desk > header {margin-block-end: 1.4rem}
+.desk-greeting {gap: .25rem; min-width: 0}
+.desk .desk-greeting h1 {margin: 0; font-size: clamp(1.4rem, 3cqi, 2rem)}
+.desk-greeting .cc-button {padding: .5rem; color: var(--color-secondary)}
+
+.desk time, .desk-box small, .desk-empty, .desk-files p {
+    color: var(--color-secondary);
+    font-size: .85rem;
+}
+
+.desk time {font-weight: 550;}
+.desk-box.cc-card, .desk-hero {
+    min-width: 0;
+    border-radius: var(--cc-radius-md);
+    padding: clamp(1.15rem, 2.45cqi, 1.8rem);
+    border-color: var(--line);
+    box-shadow: 0 3px 14px #00155106;
+}
+
+.desk-box {display: flex; flex-direction: column; gap: .9rem}
+
+.desk .desk-box h2 {font-size: clamp(1.05, 1.9cqi, 1.24rem)}
+
+.desk-box .text-link {font-size: .82rem; gap: .35rem}
+
+.desk-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(115deg, #0037b0 8%, #1d4ed8 75%, #3873e8);
+    display: flex;
+    align-items: center;
+    min-height: 14rem;
+}
+
+.desk-hero::before{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, #d5e7ff63 1px, transparent 1.4px) center / 16px 16px;
+    mask-image: linear-gradient(to right, transparent 34%, black);
+    z-index: -1;
+}
+
+.desk-hero:dir(rtl) {background: linear-gradient(245deg, #0037b0 8%, #1d4ed8 75%, #3873e8)}
+
+.desk-hero:dir(rtl)::before {transform: scaleX(-1)}
+
+.desk-hero .road-art g:last-child path[fill="#1d4ed8"] {
+    fill: #b6f4ff;
+}
+
+.desk-hero .road-art{
+    position: absolute;
+    inset-inline-end: 0;
+    width: 41%;
+    z-index: -1;
+    filter: drop-shadow(0 10px 12px #00278066);
+}
+
+.desk-hero > div {width: 64%}
+
+.desk-hero strong, .desk-hero p {
+    color: #e2edff;
+    font-size: .855rem;
+    flex-wrap: wrap;
+    gap: .45rem;
+}
+
+.desk .desk-hero h2 {
+    font-size: clamp(1.3rem, 2.65cqi, 1.9rem);
+    margin-block: .5rem; text-wrap: balance;
+}
+
+.desk-hero .banner-button {margin-top: 1.25rem; font-size: .88rem; padding: .7rem 1rem; max-inline-size: 100%}
+
+.desk-level {justify-content: space-between; gap: 1.5rem}
+
+.desk-level .desk-row {flex: 1}
+
+.desk .desk-level h2 {font-size: 1.15rem; color: var(--color-secondary)}
+
+.desk-medal {width: clamp(4.4rem, 8.6cqi, 6rem); filter: drop-shadow(0 7px 10px #1947cb26)}
+
+.desk-points {font: 800 clamp(1.55rem, 3cqi, 2rem)/1.45 var(--font-headline); color: var(--color-primary); margin-top: .3rem;}
+.desk-points:hover {text-decoration: underline}
+
+.desk-box .cc-progress__labels {font-size: .82rem; color: var(--color-secondary)}
+
+.desk-box .cc-progress__track {
+    height: .48rem;
+    background: var(--color-surface-container);
+}
+
+.desk-course, .desk-activity {justify-content: space-between}
+
+.desk-icon {
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    color: var(--accent, var(--color-primary));
+    width: 2.55rem;
+    height: 2.55rem;
+    border-radius: var(--cc-radius-sm);
+    flex-shrink: 0;
+}
+
+.desk-course {align-items: start; gap: .9rem; font-size: .925rem}
+
+.desk-course:last-child .desk-icon {color: var(--color-tertiary)}
+
+.desk-course > div, .desk-entry > :nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.desk-course bdi {color: var(--color-primary); font-size: .85rem; font-weight: 750;}
+
+.desk-course .cc-progress {margin: .38rem 0 .25rem}
+
+.desk-course small, .desk-entry small {display: block; font-size: .78rem}
+
+.desk-fire{font-size: .875rem; font-weight: 650}
+
+.desk-fire svg {color: var(--accent); fill: color-mix(in srgb, currentColor 18%, transparent)}
+
+.desk-week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0,1fr));
+    font-size: .745rem;
+    color: var(--color-secondary);
+    font-weight: 550;
+}
+.desk-week li {display: grid; gap: .55rem; justify-items: center; align-content: end}
+.desk-week li > span[aria-hidden] {white-space: nowrap;}
+
+.desk-week:lang(ar) li > span[aria-hidden] {font-size: clamp(.625rem, 1.08cqi, .745rem)}
+.desk-week .desk-short {display: none}
+.desk-week b {
+    display: grid;
+    place-items: center;
+    font-size: .82rem;
+    background: var(--color-surface-container-low);
+    width: min(86%, 2.25rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+.desk-week [aria-current] {color: var(--color-primary)}
+.desk-week [aria-current] b{outline: 1.5px solid var(--color-primary); outline-offset: 1px}
+.desk-week [data-active=true] b {
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+} 
+
+.desk-empty {
+    display: flex;
+    flex: 1;
+    gap: .6rem;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    padding: .6rem 0;
+}
+
+.desk-empty > svg {color: var(--color-primary)}
+
+.desk-entry {font-size: .88rem; gap: .8rem}
+
+.desk-entry time {font-size: .77rem}
+
+.desk-entry .desk-icon {width: 2.2rem; height: 2.2rem}
+.desk-files {align-self: start; min-height: 100%}
+.desk-entry:hover:is(a), .desk-course:hover strong {color: var(--color-primary); text-decoration: underline;}
+
+@container (max-width: 51rem){
+    .desk-grid {grid-template-columns: 1fr}
+    .desk-level .desk-row {flex-wrap: nowrap}
+    .desk-level .desk-row > div {display: flex; align-items: center; gap: .45rem 1.2rem; flex-wrap: wrap}
+
+    .desk-level .desk-points {margin: 0; font-size: 1.3rem}
+    .desk-level {gap: .85rem}
+    .desk-medal {width: 3.2rem}
+    .desk-week:lang(ar) li > span[aria-hidden] {
+        font-size: clamp(.625rem, 2.65cqi, .75rem)
+    }
+
+}
+
+@container(max-width: 28rem) {
+    .desk-hero .road-art {display: none}
+    .desk-hero > div {width: 100%}
+    .desk-course {gap: .6rem;}
+    .desk-course .desk-icon {width: 2rem; height: 2rem}
+    .desk-course strong {font-size: .85rem}
+    .desk-hero {min-height: 0}
+    .desk-week {font-size: .66rem}
+    .desk-week b{font-size: .72rem}
+}
+
+@container (max-width: 22rem) {
+    .desk-week:lang(ar) .desk-wide{display: none}
+    .desk-week:lang(ar) .desk-short {display: inline; font-size: .73rem}
+    .desk-course .desk-icon {display: none}
+    .desk-course .desk-row {flex-wrap: nowrap}
+}

@@ -2,7 +2,7 @@ const text = (en: string, ar: string) => ({en, ar})
 const check = (en: string, ar: string, pattern: RegExp) => ({label: text(en, ar), pattern})
 
 const workshop = check('AI workshop ', 'ورشة ذكاء اصطناعي', /ai workshop | workshop (?:on|about) ai |ل?ورشة (?:عمل )?(?:عن |لل)?(?:ال)?ذكاء (?:ال)?اصطناعي/u)
-const beginners = check('For beginners', 'للمبتدئين', /beginners? | (?:لل|ال|ل)?مبتدي(?:ين|ون)?/u)
+const beginners = check('For beginners', 'للمبتدئين', /beginners?|(?:لل|ال|ل)?مبتدي(?:ين|ون)?/u)
 const table = check('Use a table', 'استخدم جدول', /table|tabular|(?:ب|بال|ال)?جدول/u)
 const article = text(
     'A school library tested longer opening hours for four weeks. It stayed open until 6 PM instead of 4 PM. Average daily visits rose from 40 to 65. The school also started a book during the trial, so the lirarian could not tell which change brought in more readers.',

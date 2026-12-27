@@ -17,19 +17,27 @@ import {
   type Kind, type AgentNode,
 } from '../engine/agentWorkflow'
 
+import {db, type SavedWorkflow } from '../db/database'
+import {OpenExperiment, SaveExperiment} from './Experiments'
+
 const defaults = { type: 'smoothstep', markerEnd: { type: MarkerType.ArrowClosed, color: 'var(--color-primary)' } }
 const fit = { padding: 0.18, maxZoom: 1.15 }
 
 export default function AgentCanvas() {
+  return <OpenExperiment table={db.savedWorkflows}>
+    {saved => <Canvas saved={saved} />} </OpenExperiment>
+}
+
+function Canvas({saved}:{saved?: SavedWorkflow}) {
   const { i18n } = useTranslation()
   const ar = i18n.resolvedLanguage !== 'en'
   const lang = ar ? 'ar' : 'en'
   const [compact] = useState(() => window.matchMedia('(max-width: 640px)').matches)
-  const [activity, setActivity] = useState<Activity>('study')
+  const [activity, setActivity] = useState<Activity>(saved?.activity ?? 'study')
   const drafts = useRef(new Map<Activity, { nodes: AgentNode[]; edges: Edge[] }>())
   const initial = compact ? compactNodes : starterNodes
-  const [nodes, setNodes, onNodesChange] = useNodesState(initial)
-  const [edges, setEdges, onEdgesChange] = useEdgesState(starterEdges)
+  const [nodes, setNodes, onNodesChange] = useNodesState(saved?.nodes ?? initial)
+  const [edges, setEdges, onEdgesChange] = useEdgesState(saved?.edges ?? starterEdges)
   const [revision, setRevision] = useState(0)
   const playback = useWorkflowRun()
   const { report, status, busy } = playback
@@ -70,17 +78,17 @@ export default function AgentCanvas() {
 
   function edit(id: string) {
     const node = nodes.find(n => n.id === id)
-    if (node) setEditor({ id, value: fieldValue(node, ar) })
+    if(node) setEditor({id, value: fieldValue(node,ar)})
   }
 
   function add(kind: Kind, general = false) {
-    // Prefer a free slot in the starter grid, then grow it downwards.
     let x = 0, y = 0, index = 0
     do {
       x = compact ? index % 2 * 242 : index % 3 * 286
       y = compact ? Math.floor(index / 2) * 150 : Math.floor(index / 3) * 172
       index++
     } while (nodes.some(n => Math.abs(n.position.x - x) < (compact ? 218 : 250) && Math.abs(n.position.y - y) < 132))
+      while (nodes.some(n => n.id === 'custom-' + (serial.current + 1))) serial.current++
     const node = makeNode(kind, 'custom-' + ++serial.current, x, y)
     if (activity !== 'study') node.data = general ? { action: 'general' } : exerciseData(activity, kind)
     setNodes(list => [...list.map(n => ({ ...n, selected: false })), { ...node, selected: true }])
@@ -115,6 +123,15 @@ export default function AgentCanvas() {
       <div className="agent-toolbar">
         <h2>{activity === 'study' ? (ar ? 'مخطط وكيل الدراسة' : 'Study agent workflow') : challenges[activity].title[lang]}</h2>
         <div className="flex flex-wrap gap-2">
+          <SaveExperiment initial={saved} disabled={busy || !nodes.length} item={{
+            kind: 'agents', content: {
+              activity,
+              nodes: nodes.map(({id, type, data, position, sourcePosition, targetPosition}) => 
+              ({
+                id, type, data, position, sourcePosition, targetPosition
+              })), edges: edges.map(edge => ({...edge, selected: false}))
+            }
+          }}/>
           <Button size="sm" variant="outline" disabled={busy || !selected} onClick={() => {
             void flow.current?.deleteElements({ nodes: nodes.filter(n => n.selected), edges: edges.filter(e => e.selected) })
           }}>

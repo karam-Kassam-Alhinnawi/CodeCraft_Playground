@@ -47,6 +47,43 @@
     "settings": "Settings",
     "quick": "Quick access"
   },
+  "desk": {
+    "hello": "Welcome back, {{name}}",
+    "profile": "Edit display name",
+    "name": "Your name",
+    "saveName": "Save name",
+    "xp": "Total XP",
+    "level": "Level {{level}}",
+    "next": "{{remaining}} XP to level {{level}}",
+    "lesson": "Lesson {{index}} of {{total}}",
+    "courses": "Course progress",
+    "finished": "You’ve finished all courses",
+    "activity": "Learning activity",
+    "active": "{{count}} of 7 days active",
+    "today": "Today",
+    "studied": "Active",
+    "emptyDay": "No activity",
+    "recent": "Recent achievements",
+    "all": "View all",
+    "first": "Complete your first lesson to earn a badge.",
+    "experiments": "Saved experiments",
+    "empty": "Save a prompt or workflow in a lab to reopen it here.",
+    "prompt": "Prompt",
+    "agents": "Workflow",
+    "more": "Show all ({{count}})",
+    "less": "Show less",
+    "save": "Save experiment",
+    "copy": "Save a copy",
+    "update": "Save changes",
+    "saved": "Experiment saved",
+    "title": "Experiment name",
+    "storage": "Saved in this browser on this device.",
+    "missing": "This experiment is unavailable in this browser.",
+    "failed": "Couldn’t save changes. Check browser storage or save a copy if another tab edited this experiment.",
+    "offline": "Browser storage is unavailable. Enable site storage to save and open experiments.",
+    "busy": "Loading…",
+    "profileError": "Couldn’t save your name. Check browser storage and try again."
+  },
   "shell": {
     "welcome": "Welcome to CodeCraft",
     "skip": "Skip to content",
@@ -123,6 +160,46 @@
       "summary": "Follow how an agent uses tools to complete a task.",
       "body": "An agent chooses its next step from its goal and tool results. Define its permissions and stopping point before it starts.",
       "example": "A study agent reads your calendar, finds free slots and shows you a plan for approval before adding events."
+    }
+  },
+  "badges": {
+    "collection": "Your badges",
+    "count": "{{earned}} of {{total}} unlocked",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "notice": "Achievement unlocked",
+    "close": "Dismiss",
+    "open": "View achievements",
+    "current": "Current streak",
+    "days": "{{count}} days",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "active": "Today counts",
+    "waiting": "Study today to keep going",
+    "rule": "Complete a lesson, submit a graded attempt, or run a successful workflow. Each local calendar day counts once.",
+    "first-lesson": {
+      "title": "First lesson",
+      "body": "Mark any lesson as complete."
+    },
+    "first-prompt": {
+      "title": "First successful prompt",
+      "body": "Submit a prompt that meets every requirement in a Prompt Lab exercise."
+    },
+    "five-challenges": {
+      "title": "Five challenges",
+      "body": "Pass five different challenges across lessons and labs."
+    },
+    "first-workflow": {
+      "title": "First workflow",
+      "body": "Run a workflow that produces an output or pass an automation exercise."
+    },
+    "first-module": {
+      "title": "First module",
+      "body": "Complete every lesson in one module."
+    },
+    "seven-day-streak": {
+      "title": "Seven-day streak",
+      "body": "Study on seven consecutive days. You keep the badge even if your streak ends."
     }
   },
   "xp": {

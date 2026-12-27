@@ -1,4 +1,4 @@
-import { makeInspector, type TokenMap } from './tokenMap'
+import { makeInspector, type TokenMap } from './tokenmap'
 import { createTokenizer, parseIds } from './tokenizer'
 import type { TiktokenBPE } from 'js-tiktoken/lite'
 

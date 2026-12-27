@@ -79,7 +79,7 @@ async function update(
         return finish(progressSchema.parse(apply(previous)))
 
         function finish(next: Progress) {
-            if(cacheChallenge(id, next) || durable) temporary.delete(id)
+            if(cacheChallenge(id, next, Boolean(submission)) || durable) temporary.delete(id)
             else temporary.add(id)
             
             return {

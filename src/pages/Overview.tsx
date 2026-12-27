@@ -1,37 +1,13 @@
-import { ArrowRight, CheckCircle2, GraduationCap, Moon, Sun } from 'lucide-react'
+import { CheckCircle2, GraduationCap, Moon, Sun } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { LanguageSwitcher } from '../components/LanguageSwitcher'
-import { CourseBanner } from '../components/PageElements'
 import { Button, Card, ProgressBar } from '../components/ui'
 import { courses, lessons, progress } from '../data/catalog'
 import { usePlayground } from '../layout/preferences'
-import { LabGrid } from './Labs'
 import {XPBreakdown} from '../components/Experience'
 import {AchievementGrid} from '../components/Achievements'
-
-export function Dashboard(){
-  const { t } = useTranslation()
- 
-   return (
-    
-    <>
-      <h1>{t('shell.welcome')}</h1>
-      <CourseBanner />
-      <section>
-        <div className="section-header">
-          <h2>{t('shell.explore')}</h2>
-  <Link className="text-link" to="/labs">
-            {t('shell.allLabs')} <ArrowRight size={17} className="directional" aria-hidden="true" />
-          </Link>
-        </div>
-        <LabGrid featured />
-
-        
-      </section>
-    </>
-  )
-}
+export {Dashboard} from './Dashboard'
 
 export function  Achievements() {
   const { t } = useTranslation()

@@ -6,17 +6,17 @@ export type Run = {text: string; first: number; last: number}
 
 export type TokenMap = {pieces: Piece[]; runs: Run[]; characters: number | null; graphemes: boolean}
 
-export function makeInpector(ranks: TiktokenBPE){
+export function makeInspector(ranks: TiktokenBPE){
     const ranksById: string[] = []
     for(const row of ranks.bpe_ranks.split('\n')){
         if(!row) continue 
-        const [,offset, ...items] = row.split('')
+        const [,offset, ...items] = row.split(' ')
         items.forEach((value, i) => {ranksById[Number(offset) + i] = value})
     }
     const encoder = new TextEncoder()
     const special = new Map(Object.entries(ranks.special_tokens).map(([text, id]) => [id, encoder.encode(text)]))
     const segmenter = typeof Intl.Segmenter === 'function' ?
-    new Intl.Segmenter(undefined, {granularity: 'graphme'}) : null
+    new Intl.Segmenter(undefined, {granularity: 'grapheme'}) : null
     const strict = new TextDecoder('utf-8', {fatal: true, ignoreBOM:true})
     
     return (ids: number[]): TokenMap => {
@@ -39,7 +39,7 @@ export function makeInpector(ranks: TiktokenBPE){
             const start = offset
             data.set(bytes, start)
             offset += bytes.length
-            const hex = Array.from(bytes, n => n.toString(16).padStart(2,'0')).join('').toUpperCase()
+            const hex = Array.from(bytes, n => n.toString(16).padStart(2,'0')).join(' ').toUpperCase()
             return {start, end: offset, hex, fragment: "", shared: false}
         })
         const runs: Run[] = []

@@ -7,6 +7,9 @@ import {PromptAnalysis} from './PromptAnalysis'
 import {PromptBuilder, type Draft} from './PromptBuilder'
 import {Button, Card, Tabs, Textarea} from './ui'
 import '../styles/prompt-editor.css'
+import {db, type SavedPrompt} from '../db/database'
+import {OpenExperiment, SaveExperiment} from './Experiments'
+import { initial } from '@/engine/verification'
 
 const templates = [
   ['quiz', ClipboardList],
@@ -33,11 +36,17 @@ function measure(text: string, language: string){
 }
 
 export function PromptEditor() {
+  return <OpenExperiment table={db.savedPrompts}>
+    {initial => <Editor initial={initial} />}
+  </OpenExperiment>
+}
+
+function Editor({initial}: {initial?: SavedPrompt}) {
   const {t, i18n} = useTranslation()
-  const [draft, setDraft] = useState<Draft>({})
-  const [exercise, setExercise] = useState<Exercise | "">("")
-  const [mode, setMode] = useState('builder')
-  const [text, setText] = useState("")
+  const [draft, setDraft] = useState<Draft>(initial?.draft ??{})
+  const [exercise, setExercise] = useState<Exercise | "">(initial?.exercise ?? "")
+  const [mode, setMode] = useState<string>(initial?.mode ?? (initial  && !initial.draft ? 'editor' : 'builder'))
+  const [text, setText] = useState(initial?.text ?? "")
 
   const [previous, setPrevious] = useState<string>()
   const [status, setStatus] = useState<'copied' | 'manual' | null>(null)
@@ -152,6 +161,11 @@ export function PromptEditor() {
      <div hidden={mode==='compare'}>
        <PromptAnalysis exercise={exercise} setExercise={setExercise} prompt={mode === 'editor' ? text :
         [draft.role, draft.task, draft.context, draft.constraints, draft.format].join('\n')}/>
+     </div>
+     <div className={mode === 'compare' ? 'hidden' : 'my-3 flex justify-end'}>
+       <SaveExperiment initial={initial} item={{kind: 'prompt', content: {
+        text, draft, exercise, mode: mode === 'editor' ? 'editor' : 'builder',
+       }}} disabled={mode === 'editor' ? !text.trim() : !Object.values(draft).some(value=>value?.trim())} />
      </div>
      <Tabs label={t('builder.mode')} value={mode} onValueChange={setMode}
      items={[
