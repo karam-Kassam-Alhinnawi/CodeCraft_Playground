@@ -12,6 +12,7 @@ export const localUserId = 'local'
 export interface UserProfile {
     id: string
     displayName?: string
+    legacyCourseCredits?: string[]
     createdAt: string
     studyDays?: number[]
 }

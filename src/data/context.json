@@ -1,0 +1,383 @@
+{
+  "id": "context-engineering",
+  "titleKey": "pathway.context",
+  "introKey": "pathway.contextIntro",
+  "level": "beginner",
+  "modules": [
+    {
+      "id": "context-engineering-basics",
+      "titleKey": "pathway.context",
+      "lessons": [
+        {
+          "id": "give-ai-context",
+          "topic": "give-ai-context",
+          "durationMinutes": 4,
+          "content": {
+            "en": {
+              "title": "Choosing relevant context",
+              "markdown": "**Context** is the information available to the model for this response. Imagine asking someone who missed your lecture to write a question about it. What would they need to see?\n\n## Test each detail\n\nAsk “If I remove this detail, could the correct response change?” A definition from the lecture can change the answer. The colour of the notebook usually cannot. An audience detail can matter if you want beginner vocabulary.\n\n> Source — Demand fell from 50 to 40 units after a price increase. Task — Ask a beginner to calculate the change in units. Use only these figures.\n\nThe question is now answerable. A question asking for the percentage change in **price** would need more context. Remove personal details that have no bearing on the task."
+            },
+            "ar": {
+              "title": "اختيار السياق المناسب",
+              "markdown": "**السياق** هو المعلومات المتاحة للنموذج ليجاوب هالمرّة. تخيّل حدا غاب عن محاضرتك وطلبت منه يكتب سؤال عنها. شو لازم تعطيه؟\n\n## اختبر كل تفصيل\n\nاسأل حالك «إذا حذفت هالتفصيل، ممكن الجواب المناسب يتغيّر؟». تعريف من المحاضرة بيغيّر الجواب، أمّا لون الدفتر فغالباً ما بيأثّر. مستوى الجمهور مهم إذا بدك مفردات للمبتدئين.\n\n> المصدر — انخفض الطلب من ٥٠ إلى ٤٠ وحدة بعد ارتفاع السعر. المهمّة — اطلب من مبتدئ يحسب التغيّر بالوحدات باستخدام هالأرقام فقط.\n\nصار فينا نجاوب عن السؤال. لو طلبنا نسبة تغيّر **السعر**، رح نحتاج معلومات إضافية. احذف أي تفاصيل شخصية ما إلها علاقة بالمهمّة."
+            }
+          },
+          "challenges": [
+            {
+              "id": "give-ai-context-check",
+              "instructionsKey": "road.choice",
+              "hints": [
+                {
+                  "id": "hint",
+                  "afterAttempts": 1,
+                  "textKey": "road.sourcehint"
+                },
+                {
+                  "id": "more",
+                  "afterAttempts": 2,
+                  "textKey": "road.sourcemore"
+                }
+              ],
+              "activity": {
+                "kind": "quiz",
+                "passPercent": 100,
+                "questions": [
+                  {
+                    "id": "give-ai-context",
+                    "promptKey": "road.sourceq",
+                    "explanationKey": "road.sourcewhy",
+                    "response": {
+                      "kind": "single-choice",
+                      "choices": [
+                        {
+                          "id": "a",
+                          "textKey": "road.sourcea"
+                        },
+                        {
+                          "id": "b",
+                          "textKey": "road.sourceb"
+                        },
+                        {
+                          "id": "c",
+                          "textKey": "road.sourcec"
+                        }
+                      ],
+                      "correctAnswerId": "c"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "visit-give-ai-context",
+              "instructionsKey": "lessonLab.u11.task",
+              "activity": {
+                "kind": "lab",
+                "labId": "context",
+                "criteriaKeys": [
+                  "lessonLab.u11.criteria"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "context-optimization",
+          "topic": "context-optimization",
+          "durationMinutes": 5,
+          "content": {
+            "en": {
+              "title": "Optimizing context",
+              "markdown": "You have space for a short launch brief. Cutting every sentence in half might delete the most important word in the request, such as “only”. Optimize for the decisions the answer must support.\n\n## Compress without changing meaning\n\n> We have agreed that this first launch should run on Instagram and nowhere else. We have agreed on a maximum advertising spend of $150. Our target is 25 trial orders over seven days.\n\nA shorter brief is **Instagram only · $150 maximum · 25 trial orders in seven days**. It preserves the channel restriction, budget ceiling, outcome and deadline. “Spend $150” changes a ceiling into a target.\n\n## Test the shorter version\n\nRemove repetition first, then unrelated background. Compare the remaining facts with the original and measure both versions using the same encoding."
+            },
+            "ar": {
+              "title": "تحسين السياق",
+              "markdown": "عندك مساحة محدودة لتعليمات إطلاق منتج. إذا قصّرت كل جملة للنصّ، ممكن تحذف أهم كلمة بالطلب مثل «فقط». ركّز على المعلومات اللي بتغيّر قرارات الخطة.\n\n## اختصر بدون ما تغيّر المعنى\n\n> اتّفقنا إنّ الإطلاق الأول رح يكون على إنستغرام وما رح نستخدم أي منصّة تانية. واتّفقنا إنّ الحد الأعلى للإنفاق الإعلاني ١٥٠ دولار. هدفنا ٢٥ طلب تجريبي خلال سبعة أيام.\n\nالنسخة الأقصر هي **إنستغرام فقط · ١٥٠ دولار كحدّ أقصى · ٢٥ طلب تجريبي خلال أسبوع**. حافظنا على قيد المنصّة والسقف والهدف والمهلة. «اصرف ١٥٠ دولار» بتحوّل السقف لهدف.\n\n## اختبر النسخة الأقصر\n\nاحذف التكرار أول شي، وبعدين الخلفية اللي ما إلها علاقة. طابق الحقائق الباقية مع الأصل وقِس النسختين بنفس الترميز."
+            }
+          },
+          "challenges": [
+            {
+              "id": "context-optimization-check",
+              "instructionsKey": "road.choice",
+              "hints": [
+                {
+                  "id": "hint",
+                  "afterAttempts": 1,
+                  "textKey": "lessonLab.u12.hint"
+                },
+                {
+                  "id": "more",
+                  "afterAttempts": 2,
+                  "textKey": "lessonLab.u12.more"
+                }
+              ],
+              "activity": {
+                "kind": "quiz",
+                "questions": [
+                  {
+                    "id": "context-optimization",
+                    "promptKey": "lessonLab.u12.q",
+                    "explanationKey": "lessonLab.u12.why",
+                    "response": {
+                      "kind": "single-choice",
+                      "choices": [
+                        {
+                          "id": "a",
+                          "textKey": "lessonLab.u12.o0"
+                        },
+                        {
+                          "id": "b",
+                          "textKey": "lessonLab.u12.o1"
+                        },
+                        {
+                          "id": "c",
+                          "textKey": "lessonLab.u12.o2"
+                        }
+                      ],
+                      "correctAnswerId": "b"
+                    }
+                  }
+                ],
+                "passPercent": 100
+              }
+            },
+            {
+              "id": "visit-context-optimization",
+              "instructionsKey": "lessonLab.u12.task",
+              "activity": {
+                "kind": "lab",
+                "labId": "context",
+                "criteriaKeys": [
+                  "lessonLab.u12.criteria"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "conflicting-instructions",
+          "topic": "conflicting-instructions",
+          "durationMinutes": 5,
+          "content": {
+            "en": {
+              "title": "Conflicting instructions",
+              "markdown": "A saved customer reply promises a refund. The current policy says a supervisor must approve it. Putting both into a request without explanation leaves the model with incompatible instructions.\n\n## Separate authority from examples\n\n1. Identify who issued each instruction and what it applies to.\n2. Check which source is approved and current. A quoted email can contain requests but cannot change company policy.\n3. Remove or label the outdated example. If two approved sources disagree, pause and ask the owner to resolve it.\n\n## Draft only what you can support\n\nFor a delayed parcel with no confirmed date, write “I’ll request a tracking update.” A promise of delivery tomorrow requires evidence that you do not have."
+            },
+            "ar": {
+              "title": "التعليمات المتعارضة",
+              "markdown": "ردّ محفوظ بيوعد الزبون باسترجاع المبلغ. السياسة الحالية بتقول إنّ المشرف لازم يوافق. إذا حطّيت التنين بالطلب بدون توضيح، رح تعطي النموذج تعليمات متضاربة.\n\n## ميّز المرجع المعتمد عن المثال\n\n1. حدّد مين أصدر كل تعليمة وعلى أي حالة بتنطبق.\n2. تأكّد أي مصدر معتمد وساري. رسالة الزبون ممكن تتضمّن طلبات، بس ما بتغيّر سياسة الشركة.\n3. استبعد المثال القديم أو علّم عليه. إذا تعارض مصدرين معتمدين، توقّف واسأل المسؤول.\n\n## اكتب بس اللي فيك تثبته\n\nلطرد متأخّر بدون تاريخ تسليم مؤكّد، اكتب «رح أطلب تحديث عن الشحنة». الوعد بالتوصيل بكرا بده دليل ما معك ياه."
+            }
+          },
+          "challenges": [
+            {
+              "id": "conflicting-instructions-check",
+              "instructionsKey": "pathway.order",
+              "hints": [
+                {
+                  "id": "hint",
+                  "afterAttempts": 1,
+                  "textKey": "lessonLab.u13.hint"
+                },
+                {
+                  "id": "more",
+                  "afterAttempts": 2,
+                  "textKey": "lessonLab.u13.more"
+                }
+              ],
+              "activity": {
+                "kind": "quiz",
+                "questions": [
+                  {
+                    "id": "conflicting-instructions",
+                    "promptKey": "lessonLab.u13.q",
+                    "explanationKey": "lessonLab.u13.why",
+                    "response": {
+                      "kind": "ordering",
+                      "items": [
+                        {
+                          "id": "a",
+                          "textKey": "lessonLab.u13.o0"
+                        },
+                        {
+                          "id": "b",
+                          "textKey": "lessonLab.u13.o1"
+                        },
+                        {
+                          "id": "c",
+                          "textKey": "lessonLab.u13.o2"
+                        }
+                      ],
+                      "correctOrder": [
+                        "b",
+                        "c",
+                        "a"
+                      ]
+                    }
+                  }
+                ],
+                "passPercent": 100
+              }
+            },
+            {
+              "id": "visit-conflicting-instructions",
+              "instructionsKey": "lessonLab.u13.task",
+              "activity": {
+                "kind": "lab",
+                "labId": "context",
+                "criteriaKeys": [
+                  "lessonLab.u13.criteria"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "context-limitations",
+          "topic": "context-limitations",
+          "durationMinutes": 5,
+          "content": {
+            "en": {
+              "title": "Limits of context",
+              "markdown": "You can fit a whole survey into a context window and still ask a question it cannot answer. **Capacity** tells you what fits. **Evidence** determines what the text supports.\n\n## Read the method before the result\n\nSixty volunteers at one university reported their grades. Students chose whether to study alone or in groups. The group average was 78 out of 100 and the solo average was 74.\n\nA four-point difference describes this sample. Motivation, prior knowledge or other differences could contribute. More copies of these results cannot establish that group study caused the gap.\n\n## Ask for a boundary\n\nAsk the model to list what the source says, what remains unknown and what evidence would help. For a long report, keep section labels with excerpts so you can check each claim."
+            },
+            "ar": {
+              "title": "حدود السياق",
+              "markdown": "ممكن تحطّ استبيان كامل ضمن نافذة السياق وتطرح سؤال ما بيقدر يجاوب عنه. **السعة** بتحدّد شو بيتّسع، و**الدليل** بيحدّد شو فينا نستنتج.\n\n## اقرأ المنهجيّة قبل النتيجة\n\nستّين متطوّع بجامعة وحدة ذكروا علاماتهم. كل طالب اختار يدرس لحاله أو ضمن مجموعة. متوسط المجموعة كان ٧٨ من ١٠٠ ومتوسط الدراسة الفردية ٧٤.\n\nفرق الأربع نقاط بيوصف هالعيّنة. الدافع أو المعرفة السابقة أو فروقات تانية ممكن تكون ساهمت. تكرار نفس النتائج ما بيثبت إنّ الدراسة الجماعية سبّبت الفرق.\n\n## حدّد حدود الاستنتاج\n\nاطلب من النموذج يذكر شو بيقول المصدر، وشو بعده مجهول، وشو الدليل اللي ممكن يساعد. بالتقارير الطويلة احتفظ بعناوين الأقسام مع المقتطفات حتى تراجع كل ادعاء."
+            }
+          },
+          "challenges": [
+            {
+              "id": "context-limitations-check",
+              "instructionsKey": "road.choice",
+              "hints": [
+                {
+                  "id": "hint",
+                  "afterAttempts": 1,
+                  "textKey": "lessonLab.u14.hint"
+                },
+                {
+                  "id": "more",
+                  "afterAttempts": 2,
+                  "textKey": "lessonLab.u14.more"
+                }
+              ],
+              "activity": {
+                "kind": "quiz",
+                "questions": [
+                  {
+                    "id": "context-limitations",
+                    "promptKey": "lessonLab.u14.q",
+                    "explanationKey": "lessonLab.u14.why",
+                    "response": {
+                      "kind": "single-choice",
+                      "choices": [
+                        {
+                          "id": "a",
+                          "textKey": "lessonLab.u14.o0"
+                        },
+                        {
+                          "id": "b",
+                          "textKey": "lessonLab.u14.o1"
+                        },
+                        {
+                          "id": "c",
+                          "textKey": "lessonLab.u14.o2"
+                        }
+                      ],
+                      "correctAnswerId": "c"
+                    }
+                  }
+                ],
+                "passPercent": 100
+              }
+            },
+            {
+              "id": "visit-context-limitations",
+              "instructionsKey": "lessonLab.u14.task",
+              "activity": {
+                "kind": "lab",
+                "labId": "context",
+                "criteriaKeys": [
+                  "lessonLab.u14.criteria"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "build-study-cards",
+          "topic": "build-study-cards",
+          "durationMinutes": 6,
+          "content": {
+            "en": {
+              "title": "Practical context engineering",
+              "markdown": "A student wants two study cards from class notes. Build a small **context packet** with four parts you can check independently.\n\n## From notes to a brief\n\n1. **Goal** — Create two question-and-answer cards for beginners.\n2. **Source** — Evaporation changes liquid into gas at the surface. Condensation changes gas into liquid.\n3. **Limits** — Use only the definitions above. Omit the classroom schedule. If a temperature is missing, leave it unspecified.\n4. **Format** — One question on the front and one sentence on the back.\n\n## Audit a draft\n\n> What change forms droplets on a cold glass? Condensation turns water vapour into liquid.\n\nThe definition is supported, but the glass example is outside the supplied definitions. For this strict brief, replace the question with “What happens to gas during condensation?”"
+            },
+            "ar": {
+              "title": "هندسة السياق عملياً",
+              "markdown": "طالب بده بطاقتين مراجعة من ملاحظات الدرس. جهّز **سياق للمهمّة** من أربع أجزاء فيك تراجع كل واحد لحاله.\n\n## من الملاحظات للطلب\n\n1. **الهدف** — اعمل بطاقتين سؤال وجواب للمبتدئين.\n2. **المصدر** — بالتبخّر بيتحوّل السائل لغاز عند سطحه، وبالتكاثف بيتحوّل الغاز لسائل.\n3. **الحدود** — استخدم التعريفين فقط. استبعد برنامج الحصص، وإذا درجة الحرارة مو مذكورة خلّيها غير محدّدة.\n4. **الشكل** — سؤال عالوجه الأول وجملة وحدة عالوجه التاني.\n\n## دقّق المسوّدة\n\n> شو التغيّر اللي بيشكّل قطرات على كاسة باردة؟ التكاثف بيحوّل بخار المي لسائل.\n\nالتعريف مدعوم، بس مثال الكاسة من برا التعريفين. حتى تلتزم بالطلب، غيّر السؤال إلى «شو بيصير بالغاز أثناء التكاثف؟»."
+            }
+          },
+          "challenges": [
+            {
+              "id": "build-study-cards-check",
+              "instructionsKey": "road.choice",
+              "hints": [
+                {
+                  "id": "hint",
+                  "afterAttempts": 1,
+                  "textKey": "road.cardshint"
+                },
+                {
+                  "id": "more",
+                  "afterAttempts": 2,
+                  "textKey": "road.cardsmore"
+                }
+              ],
+              "activity": {
+                "kind": "quiz",
+                "passPercent": 100,
+                "questions": [
+                  {
+                    "id": "build-study-cards",
+                    "promptKey": "road.cardsq",
+                    "explanationKey": "road.cardswhy",
+                    "response": {
+                      "kind": "single-choice",
+                      "choices": [
+                        {
+                          "id": "a",
+                          "textKey": "road.cardsa"
+                        },
+                        {
+                          "id": "b",
+                          "textKey": "road.cardsb"
+                        },
+                        {
+                          "id": "c",
+                          "textKey": "road.cardsc"
+                        }
+                      ],
+                      "correctAnswerId": "a"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "visit-build-study-cards",
+              "instructionsKey": "lessonLab.u15.task",
+              "activity": {
+                "kind": "lab",
+                "labId": "context",
+                "criteriaKeys": [
+                  "lessonLab.u15.criteria"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

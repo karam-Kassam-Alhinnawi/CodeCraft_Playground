@@ -12,27 +12,29 @@ export async function loadExperiment<T extends Item>(table: Table<T, number>, ke
     return row?.userId === localUserId ? row : null
 }
 
-export function saveExperiment(item: Experiment, title: string, original?: Item){
-    const now = new Date().toISOString()
-    const common = {title: title.trim(), userId: localUserId, updatedAt: now, createdAt: original?.createdAt ?? now}
-    async function write<T extends Item>(table: Table<T, number>, data: T)
-} {
-    if(!databaseAvailable() || !common.title) throw new Error('Cannot save experiment'){
+export function saveExperiment(item: Experiment, title: string, original?: Item) {
+  const now = new Date().toISOString()
+  const common = { title: title.trim(), userId: localUserId, updatedAt: now, createdAt: original?.createdAt ?? now }
+
+  async function write<T extends Item>(table: Table<T, number>, data: T) {
+    if (!databaseAvailable() || !common.title) throw new Error('Cannot save experiment')
     return db.transaction('rw', table, async () => {
-    if(!original?.id) return {...data, id:await table.add(data)}
+      if (!original?.id) return { ...data, id: await table.add(data) }
 
-    const current = await table.get(original.id)
-    if(current?.userId !== localUserId || current.updatedAt !== original.updatedAt) {
+      const current = await table.get(original.id)
+      if (current?.userId !== localUserId || current.updatedAt !== original.updatedAt) {
         throw new Error('Experiment changed in another tab')
-    }
-    const row = {...data, id: original.id}
-    await table.put(row)
-    return row
+      }
+      const row = { ...data, id: original.id }
+      await table.put(row)
+      return row
+    })
+  }
 
-}) }
-return item.kind === 'prompt'
-? write(db.savedPrompts, {...CommandIcon, ...item.content})
-: write(db.savedWorkflows, {...CommandIcon, ...item.content})
+  return item.kind === 'prompt'
+    ? write(db.savedPrompts, { ...common, ...item.content })
+    : write(db.savedWorkflows, { ...common, ...item.content })
+
 }
 
 export async function dashboardData() {

@@ -51,8 +51,7 @@ export function SaveExperiment({item, initial, disabled} : {
     const {t} = useTranslation()
     const[, setParams] = useSearchParams()
     const [snapshot, setSnapshot] = useState(initial)
-    const original = item.kind === 'agents' && snapshot && 'nodes'
-    in snapshot && (snapshot.activity ?? 'study') !== item.content.activity ? undefined : snapshot
+    const original = item.kind === 'agents' && snapshot && 'nodes' in snapshot && (snapshot.activity ?? 'study') !== item.content.activity ? undefined : snapshot
     const [title, setTitle] = useState('')
     const [open, setOpen] = useState(false)
     const [busy, setBusy] = useState(false)
@@ -74,7 +73,11 @@ export function SaveExperiment({item, initial, disabled} : {
             setSnapshot(row)
             setSaved(true)
             setOpen(false)
-            if(row.id !== original?.id) setParams({saved: String(row.id)}, {replace: true})
+            if(row.id !== original?.id) setParams(previous => {
+                const params = new URLSearchParams(previous)
+                params.set('saved', String(row.id))
+                return params
+            }, {replace: true})
         } catch {setFailed(true)}
     finally {setBusy(false)}
     }

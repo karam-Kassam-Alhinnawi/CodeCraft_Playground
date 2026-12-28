@@ -37,9 +37,9 @@ function insert(board: Board, id: Id, { zone, before }: Target): Board {
   return next
 }
 
-export function ContextCards() {
+export function ContextCards({preset = 'agency'}: {preset?: ExerciseId}) {
   const { t, i18n } = useTranslation()
-  const [exercise, setExercise] = useState<ExerciseId>('agency')
+  const [exercise, setExercise] = useState<ExerciseId>(preset)
   const [flagged, setFlagged] = useState<Id[]>([])
   const [resetId, setResetId] = useState(0)
   const [board, setBoard] = useState(() => freshBoard(exercise))

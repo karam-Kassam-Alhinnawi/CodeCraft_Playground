@@ -1,5 +1,5 @@
 import Dexie from 'dexie'
-import {activites, calculateXP, firstTry, type Experience} from '../engine/xp'
+import {activites, calculateXP, firstTry, previousCourseCredits, type Experience} from '../engine/xp'
 import {courses, lessons, loadLesson, progress} from '../data/catalog'
 import {
     db, localUserId as userId, progressSchema, draftSchema, type ChallengeProgress, type LessonProgress, type QuizDraft, type Settings,} from './database'
@@ -29,6 +29,14 @@ let settings: Settings = {userId, language: 'ar', theme: 'system'}
 let completed: string[] = []
 const challenges = new Map<string, ChallengeProgress>()
 let available = false
+let legacyCredits: string[] = []
+
+function importedCredits(ids: string[]){
+    const cached = cachedJSON('legacyCourseCredits')
+    const earned = previousCourseCredits(ids)
+    return Array.isArray(cached) ? earned.filter(id => cached.includes(id)) : earned
+}
+
 export function databaseAvailable() {return available}
 export function getSettings() {return settings}
 
@@ -169,7 +177,8 @@ export async function initializeDatabase() {
             db.userProfile, db.settings, db.courseProgress, db.lessonProgress, 
             db.achievements, db.challengeAttempts,
         ], async () => {
-            if(!await db.userProfile.get(userId)) {
+            const profile = await db.userProfile.get(userId)
+            if(!profile) {
                 await db.userProfile.add({id: userId, createdAt: new Date().toISOString()})
             }
             const existing = await db.settings.get(userId)
@@ -180,8 +189,16 @@ export async function initializeDatabase() {
             }
             await db.settings.put(settings)
             completed = await updateCourses(readCompleted(), true)
+            legacyCredits = profile?.legacyCourseCredits ?? importedCredits(completed)
+            if(!profile?.legacyCourseCredits){
+                await db.userProfile.update(userId, {legacyCourseCredits: legacyCredits})
+            }
             const rows = await db.lessonProgress.where('userId').equals(userId).toArray()
             for(const row of rows) {
+                const owner = courses.find(c => c.lessons.some(l => l.id === row.lessonId))
+                if(owner && owner.id !== row.courseId) {
+                    await db.lessonProgress.update([userId, row.lessonId], {courseId: owner.id})
+                }
                 if(row.lastVisitedAt) visits.set(row.lessonId, row.lastVisitedAt)
                 for(const [id, draft] of Object.entries(row.drafts ?? {})) {
                    const parsed = draftSchema.safeParse(draft)
@@ -208,6 +225,7 @@ export async function initializeDatabase() {
 
     } catch (error) {
         available = false
+        legacyCredits = importedCredits(readCompleted())
         if(language === 'en' || language === 'ar') settings.language = language
         if(theme === 'light' || theme === 'dark') settings.theme = theme 
         reportFailure(error)
@@ -218,8 +236,10 @@ export async function initializeDatabase() {
             if(value) challenges.set(id, value)
         }
     }
+    writeCache('legacyCourseCredits', JSON.stringify(legacyCredits))
     refreshXP(false)
     const dates = [...challenges.values()].flatMap(value => value.completedAt ? [value.completedAt] : [])
+    await restoreAchievements(achievementFacts(xp, challenges), available, dates)
 }
 
 const drafts = new Map<string, QuizDraft>()
@@ -301,7 +321,7 @@ const awards = new Set<(before: Experience, after: Experience) => void>()
 export function readXP() {return xp}
 
 function refreshXP(notify: boolean) {
-    const next = calculateXP(courses, readCompleted(), challenges)
+    const next = calculateXP(courses, readCompleted(), challenges, legacyCredits)
     const before = xp
     if(activites.every(type => before.count[type] === next.count[type])) return
 

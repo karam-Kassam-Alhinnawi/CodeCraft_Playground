@@ -10,15 +10,16 @@
       "lessons": [
         {
           "id": "define-the-task",
-          "topic": "task",
+          "topic": "define-the-task",
+          "durationMinutes": 4,
           "content": {
-            "ar": {
-              "title": "حدّد المطلوب",
-              "markdown": "بدل ما تكتب «ساعدني أدرس»، اسأل حالك شو بدك يكون قدّامك بعد ما تقرأ الإجابة.\n\n## ابدأ بفعل واضح\n\n- **لخّص** إذا بدك تراجع الأفكار بسرعة.\n- **قارن** إذا في مفهومين عم تخلط بينهن.\n- **اختبرني** إذا بدك تتأكد إنك فهمت.\n\n## مثال\n\n> اكتب لي خمس أسئلة مراجعة من ملاحظات المحاضرة اللي رح أرفقها.\n\n## جرّب بنفسك\n\nحوّل «ساعدني بالإنجليزي» لطلب فيه فعل واضح وعدد محدّد من الأمثلة."
-            },
             "en": {
-              "title": "Define the task",
-              "markdown": "Before writing “help me study,” decide what you want to have in front of you when the model finishes.\n\n## Start with a precise verb\n\n- **Summarize** for a quick review.\n- **Compare** to distinguish two similar ideas.\n- **Quiz me** to test what you remember.\n\n## Example\n\n> Write five practice questions based on the lecture notes I attach.\n\n## Try it yourself\n\nTurn “help me with English” into a request with a specific action and a number of examples."
+              "title": "Writing clear instructions",
+              "markdown": "“Help me with English” could produce a grammar lesson, a study plan or a list of words. Start with the piece of work you want to use when the reply is ready.\n\n## Give the model a job\n\nPick a verb such as **compare**, **rewrite** or **extract**. Name the material, the reader and one way to check success. A role like “teacher” can guide tone, but the action still needs to be explicit.\n\n> Compare the simple past and present for a beginner. Give two pairs of sentences about the same trip. Highlight the verb in each sentence.\n\n## Check the result\n\nCount the pairs. Does each pair describe the same action at different times? A polished definition without examples would miss the task."
+            },
+            "ar": {
+              "title": "كتابة تعليمات واضحة",
+              "markdown": "«ساعدني بالإنجليزي» ممكن يعطيك درس قواعد أو خطة دراسة أو قائمة كلمات. ابدأ بالشي اللي بدك تستخدمه بعد ما يوصلك الرد.\n\n## حدّد المهمّة\n\nاختَر فعل مثل **قارن** أو **أعد صياغة** أو **استخرج**. حدّد المادة والقارئ وطريقة تتأكّد فيها من النتيجة. دور مثل «مدرّس» بيوجّه الأسلوب، بس لازم تحدّد الفعل المطلوب.\n\n> قارن الماضي البسيط والمضارع البسيط لمبتدئ. أعطِ زوجين من الجمل عن نفس الرحلة، وميّز الفعل بكل جملة.\n\n## راجع النتيجة\n\nعدّ أزواج الجمل. هل كل زوج بيحكي عن نفس الفعل بزمنين مختلفين؟ حتى لو التعريف ممتاز، بيضل الطلب ناقص بدون الأمثلة."
             }
           },
           "challenges": [
@@ -73,85 +74,178 @@
                   "textKey": "practice.taskHint2"
                 }
               ]
+            },
+            {
+              "id": "visit-define-the-task",
+              "instructionsKey": "lessonLab.u6.task",
+              "activity": {
+                "kind": "lab",
+                "labId": "prompt",
+                "criteriaKeys": [
+                  "lessonLab.u6.criteria"
+                ]
+              }
             }
           ]
         },
         {
-          "id": "add-context",
-          "topic": "context",
+          "id": "providing-examples",
+          "topic": "providing-examples",
+          "durationMinutes": 5,
           "content": {
-            "ar": {
-              "title": "أضف السياق",
-              "markdown": "لو طلبت نفس الأسئلة لطالب سنة أولى ولأستاذ اقتصاد، أكيد بيختلف مستوى الصعوبة. اختَر التفاصيل اللي بتأثّر على الإجابة.\n\n## أي تفاصيل بتغيّر النتيجة؟\n\n- **المستوى** — شو بتعرف عن الموضوع؟\n- **المصدر** — أي ملاحظات لازم يعتمد عليها النموذج؟\n- **الهدف** — بدك تفهم الفكرة ولا تتدرّب على الحساب؟\n\n## مثال\n\n> أنا طالب سنة أولى وهاي أول مرة بدرس مرونة الطلب. اكتب لي خمس أسئلة من الملاحظات المرفقة، وركّز على أمثلة من الحياة اليومية.\n\n## جرّب بنفسك\n\nخد طلبك من الدرس السابق وحدّد مستواك وموقف واحد رح تستخدم فيه الإنجليزي."
-            },
             "en": {
-              "title": "Add context",
-              "markdown": "A first-year student and an economics professor need different practice questions. Include the details that change the difficulty or focus.\n\n## Which details change the answer?\n\n- **Level** — What do you already know?\n- **Source** — Which notes should the model use?\n- **Goal** — Do you need to explain the concept or do the math?\n\n## Example\n\n> I’m a first-year student studying demand elasticity for the first time. Write five questions from the attached notes using everyday examples.\n\n## Try it yourself\n\nTake your previous request and add your English level and one situation where you plan to use the language."
+              "title": "Providing examples",
+              "markdown": "When “make it friendly” is open to interpretation, show a small input and the output you would accept. A model can follow the pattern in the current request. This is often called **few-shot prompting** when you provide a few demonstrations.\n\n## Show what stays the same\n\n> Topic — writing. Caption — Staring at a blank page? Start with one sentence.\n> Topic — revision. Caption — Lost in your notes? Turn one heading into a question.\n\nBoth captions ask a question and suggest one small action. Give the model a new topic, “planning”, and ask for the same pattern. “Too many tasks? Pick one for the next ten minutes” follows it.\n\n## Guard against copying\n\nLabel examples separately from the real task. Use different topics so the model can distinguish style from facts, then test on a topic it has not seen."
+            },
+            "ar": {
+              "title": "إعطاء أمثلة",
+              "markdown": "عبارة «خلّي الأسلوب ودّي» إلها أكتر من تفسير. فرجي النموذج مدخل صغير والجواب اللي بتقبله. النموذج بيقدر يتّبع النمط ضمن الطلب الحالي. استخدام بضعة أمثلة بهالطريقة اسمه **Few-shot prompting**.\n\n## وضّح شو لازم يضل ثابت\n\n> الموضوع — الكتابة. النص — محتار من وين تبدأ؟ اكتب جملة وحدة.\n> الموضوع — المراجعة. النص — ضايع بين ملاحظاتك؟ حوّل عنوان واحد لسؤال.\n\nالنصّين بيبدأوا بسؤال وبيقترحوا خطوة صغيرة. أعطِ النموذج موضوع جديد، «التخطيط»، واطلب نفس النمط. «عندك مهام كتيرة؟ اختَر وحدة للعشر دقايق الجاية» بيتّبع النمط.\n\n## انتبه للنسخ\n\nافصل الأمثلة عن المهمّة الفعلية. نوّع المواضيع حتى يقدر يميّز الأسلوب عن المعلومات، وبعدين اختبره بموضوع جديد."
             }
           },
           "challenges": [
             {
-              "id": "add-context-practice",
-              "instructionsKey": "practice.contextTitle",
-              "activity": {
-                "kind": "quiz",
-                "passPercent": 100,
-                "questions": [
-                  {
-                    "id": "context",
-                    "promptKey": "practice.context",
-                    "explanationKey": "practice.contextTip",
-                    "response": {
-                      "kind": "ordering",
-                      "items": [
-                        {
-                          "id": "goal",
-                          "textKey": "practice.goal"
-                        },
-                        {
-                          "id": "level",
-                          "textKey": "practice.level"
-                        },
-                        {
-                          "id": "source",
-                          "textKey": "practice.source"
-                        }
-                      ],
-                      "correctOrder": [
-                        "level",
-                        "source",
-                        "goal"
-                      ]
-                    }
-                  }
-                ]
-              },
+              "id": "providing-examples-check",
+              "instructionsKey": "road.choice",
               "hints": [
                 {
-                  "id": "context-1",
+                  "id": "hint",
                   "afterAttempts": 1,
-                  "textKey": "practice.contextHint1"
+                  "textKey": "lessonLab.u7.hint"
                 },
                 {
-                  "id": "context-2",
+                  "id": "more",
                   "afterAttempts": 2,
-                  "textKey": "practice.contextHint2"
+                  "textKey": "lessonLab.u7.more"
                 }
-              ]
+              ],
+              "activity": {
+                "kind": "quiz",
+                "questions": [
+                  {
+                    "id": "providing-examples",
+                    "promptKey": "lessonLab.u7.q",
+                    "explanationKey": "lessonLab.u7.why",
+                    "response": {
+                      "kind": "single-choice",
+                      "choices": [
+                        {
+                          "id": "a",
+                          "textKey": "lessonLab.u7.o0"
+                        },
+                        {
+                          "id": "b",
+                          "textKey": "lessonLab.u7.o1"
+                        },
+                        {
+                          "id": "c",
+                          "textKey": "lessonLab.u7.o2"
+                        }
+                      ],
+                      "correctAnswerId": "b"
+                    }
+                  }
+                ],
+                "passPercent": 100
+              }
+            },
+            {
+              "id": "visit-providing-examples",
+              "instructionsKey": "lessonLab.u7.task",
+              "activity": {
+                "kind": "lab",
+                "labId": "prompt",
+                "criteriaKeys": [
+                  "lessonLab.u7.criteria"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "adding-constraints",
+          "topic": "adding-constraints",
+          "durationMinutes": 4,
+          "content": {
+            "en": {
+              "title": "Adding constraints",
+              "markdown": "Imagine a volunteer reading an announcement on a phone. “Keep it short” gives no clear stopping point. **Constraints** set boundaries you can check, such as a word limit, an audience level or a list of allowed sources.\n\n## Make the conditions compatible\n\n> Write five English airport phrases for an A2 learner. Use at most eight words per phrase. Put the phrase and its Arabic meaning in a table.\n\n“Where can I collect my bag?” uses six words, so it fits. A requirement of exactly ten words per phrase would contradict the eight-word maximum.\n\n## Verify the output\n\nCount the rows and check each English phrase separately. If a rule fails, point to the exact row. Ask for a revision that leaves valid rows untouched."
+            },
+            "ar": {
+              "title": "إضافة القيود",
+              "markdown": "تخيّل متطوّع عم يقرأ إعلان عالموبايل. «خلّيه قصير» ما بتعطي حدّ واضح. **القيود** بتحطّ حدود فيك تختبرها، مثل عدد الكلمات أو مستوى الجمهور أو المصادر المسموحة.\n\n## تأكّد إنّ الشروط بتنسجم\n\n> اكتب خمس عبارات إنجليزية بالمطار لمتعلّم مستواه A2. استخدم ثماني كلمات كحد أقصى لكل عبارة. حطّ العبارة ومعناها بالعربي بجدول.\n\nعبارة «Where can I collect my bag?» فيها ست كلمات، فبتناسب الحدّ. لو اشترطنا عشر كلمات بالضبط لكل عبارة، منكون ناقضنا حدّ الثماني كلمات.\n\n## افحص المخرجات\n\nعدّ الصفوف وراجع كل عبارة إنجليزية لحالها. إذا شرط ما تحقّق، حدّد الصف بالضبط واطلب تعديله مع الحفاظ على الصفوف الصحيحة."
+            }
+          },
+          "challenges": [
+            {
+              "id": "adding-constraints-check",
+              "instructionsKey": "road.choice",
+              "hints": [
+                {
+                  "id": "hint",
+                  "afterAttempts": 1,
+                  "textKey": "lessonLab.u8.hint"
+                },
+                {
+                  "id": "more",
+                  "afterAttempts": 2,
+                  "textKey": "lessonLab.u8.more"
+                }
+              ],
+              "activity": {
+                "kind": "quiz",
+                "questions": [
+                  {
+                    "id": "adding-constraints",
+                    "promptKey": "lessonLab.u8.q",
+                    "explanationKey": "lessonLab.u8.why",
+                    "response": {
+                      "kind": "single-choice",
+                      "choices": [
+                        {
+                          "id": "a",
+                          "textKey": "lessonLab.u8.o0"
+                        },
+                        {
+                          "id": "b",
+                          "textKey": "lessonLab.u8.o1"
+                        },
+                        {
+                          "id": "c",
+                          "textKey": "lessonLab.u8.o2"
+                        }
+                      ],
+                      "correctAnswerId": "a"
+                    }
+                  }
+                ],
+                "passPercent": 100
+              }
+            },
+            {
+              "id": "visit-adding-constraints",
+              "instructionsKey": "lessonLab.u8.task",
+              "activity": {
+                "kind": "lab",
+                "labId": "prompt",
+                "criteriaKeys": [
+                  "lessonLab.u8.criteria"
+                ]
+              }
             }
           ]
         },
         {
           "id": "choose-the-format",
-          "topic": "format",
+          "topic": "choose-the-format",
+          "durationMinutes": 6,
           "content": {
-            "ar": {
-              "title": "اختَر شكل الإجابة",
-              "markdown": "تخيّل إنك عم تحلّ اختبار قصير. كيف بتفضّل ترتّب الأسئلة والأجوبة حتى تقدر تختبر حالك؟\n\n## خلي الإجابة سهلة الاستخدام\n\n- حدّد عدد الأسئلة وطريقة ترقيمها.\n- اطلب قسم مستقل للإجابات بعد آخر سؤال.\n- حدّد طول الشرح لكل إجابة.\n\n## مثال\n\n> رقّم الأسئلة من ١ إلى ٥. بعد آخر سؤال، حطّ الإجابات بقسم منفصل واشرح كل إجابة بجملة.\n\n## جرّب بنفسك\n\nاجمع المهمة والسياق وشكل الإجابة ببرومبت واحد. بعدها افتح مختبر البرومبت وقارن طلبك بالمثال."
-            },
             "en": {
-              "title": "Choose the response format",
-              "markdown": "Imagine taking a short practice test. How should the questions and answers be arranged so you can test yourself?\n\n## Make the answer easy to use\n\n- Specify the number of questions and how to label them.\n- Ask for a separate answer key after the last question.\n- Choose how much explanation each answer needs.\n\n## Example\n\n> Number the questions from 1 to 5. After the last question, add a separate answer key with a one-sentence explanation for each answer.\n\n## Try it yourself\n\nCombine the task, context and format into one prompt. Open the prompt lab and compare your request with the example."
+              "title": "Structured outputs",
+              "markdown": "An answer can be correct and still hard to use. A student needs the answer key out of sight until the end. An app needs stable field names and types. Specify the **structure** for the reader or program that will use it.\n\n## Revision quiz\n\n> Write five numbered questions. Put the answer key at the end, after all five questions. Give a one-sentence explanation for each answer.\n\n## A record an app can read\n\nFor a course called AI Basics, ask for **JSON only**. Specify `title` as a string, `lessons` as a number and `free` as a boolean.\n\n```json\n{\n  \"title\": \"AI Basics\",\n  \"lessons\": 5,\n  \"free\": true\n}\n```\n\nFirst parse the JSON, then check the keys, types and values against the source. A quoted \"5\" is a string. Valid JSON can still describe the wrong course."
+            },
+            "ar": {
+              "title": "المخرجات المنظّمة",
+              "markdown": "الجواب ممكن يكون صح بس صعب الاستخدام. الطالب بده الأجوبة بالآخر حتى يختبر حاله، والتطبيق بده أسماء حقول وأنواع ثابتة. حدّد **بنية المخرجات** حسب مين رح يستخدمها.\n\n## اختبار المراجعة\n\n> اكتب خمسة أسئلة مرقّمة. حطّ الأجوبة بالنهاية بعد الأسئلة الخمسة، واشرح كل جواب بجملة وحدة.\n\n## سجلّ بيقدر التطبيق يقرأه\n\nلدورة اسمها AI Basics، اطلب **JSON فقط**. حدّد إنّ `title` نص و`lessons` رقم و`free` قيمة منطقية.\n\n```json\n{\n  \"title\": \"AI Basics\",\n  \"lessons\": 5,\n  \"free\": true\n}\n```\n\nأول شي تأكّد إنّ البرنامج بيقدر يقرأ JSON، وبعدين قارن الحقول والأنواع والقيم مع المصدر. «5» بين علامتَي تنصيص نصّ. حتى JSON سليم ممكن يوصف دورة غلط."
             }
           },
           "challenges": [
@@ -227,6 +321,94 @@
                   "textKey": "practice.formatHint2"
                 }
               ]
+            },
+            {
+              "id": "visit-choose-the-format",
+              "instructionsKey": "lessonLab.u9.task",
+              "activity": {
+                "kind": "lab",
+                "labId": "prompt",
+                "criteriaKeys": [
+                  "lessonLab.u9.criteria"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "add-context",
+          "topic": "add-context",
+          "durationMinutes": 5,
+          "content": {
+            "en": {
+              "title": "Improving prompts",
+              "markdown": "A student asks “Quiz me” and gets advanced questions outside the course. Before adding words, identify what went wrong. Here the model lacked the learner’s level and the material to test.\n\n## Build a revision you can test\n\n> I’m a first-year student learning about demand elasticity. Use the attached lecture notes. Quiz me with five everyday examples.\n\nAttach the notes when using this request. The order here makes the audience, source and goal easy to inspect. Other orders can work too.\n\n## Compare one change at a time\n\nKeep the source and goal fixed. Change just the audience from first-year to advanced. Compare the vocabulary, check each question against the notes and keep the version that suits the learner."
+            },
+            "ar": {
+              "title": "تحسين البرومبتات",
+              "markdown": "طالب طلب «اختبرني» وطلع له أسئلة متقدّمة من برا المنهاج. قبل ما تزيد كلمات، حدّد الخلل. هون النموذج ما بيعرف مستوى الطالب ولا المادة اللي بدّه يختبره فيها.\n\n## عدّل بطريقة فيك تختبرها\n\n> أنا طالب سنة أولى وعم أدرس مرونة الطلب لأول مرة. اعتمد على ملاحظات المحاضرة المرفقة. اختبرني بخمسة أمثلة من الحياة اليومية.\n\nأرفِق الملاحظات فعلاً وقت تستخدم الطلب. ترتيب الجمهور والمصدر والهدف هون بيسهّل المراجعة. في ترتيبات تانية ممكن تنجح كمان.\n\n## قارن تعديل واحد كل مرة\n\nثبّت المصدر والهدف. غيّر بس الجمهور من طالب سنة أولى لطالب متقدّم. قارن المصطلحات، وطابق كل سؤال مع الملاحظات، واحتفظ بالنسخة اللي بتناسب الطالب."
+            }
+          },
+          "challenges": [
+            {
+              "id": "add-context-practice",
+              "instructionsKey": "practice.contextTitle",
+              "activity": {
+                "kind": "quiz",
+                "passPercent": 100,
+                "questions": [
+                  {
+                    "id": "context",
+                    "promptKey": "practice.context",
+                    "explanationKey": "practice.contextTip",
+                    "response": {
+                      "kind": "ordering",
+                      "items": [
+                        {
+                          "id": "goal",
+                          "textKey": "practice.goal"
+                        },
+                        {
+                          "id": "level",
+                          "textKey": "practice.level"
+                        },
+                        {
+                          "id": "source",
+                          "textKey": "practice.source"
+                        }
+                      ],
+                      "correctOrder": [
+                        "level",
+                        "source",
+                        "goal"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "hints": [
+                {
+                  "id": "context-1",
+                  "afterAttempts": 1,
+                  "textKey": "practice.contextHint1"
+                },
+                {
+                  "id": "context-2",
+                  "afterAttempts": 2,
+                  "textKey": "practice.contextHint2"
+                }
+              ]
+            },
+            {
+              "id": "visit-add-context",
+              "instructionsKey": "lessonLab.u10.task",
+              "activity": {
+                "kind": "lab",
+                "labId": "prompt",
+                "criteriaKeys": [
+                  "lessonLab.u10.criteria"
+                ]
+              }
             }
           ]
         }

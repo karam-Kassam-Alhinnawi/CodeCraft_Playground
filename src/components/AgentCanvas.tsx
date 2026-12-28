@@ -23,21 +23,24 @@ import {OpenExperiment, SaveExperiment} from './Experiments'
 const defaults = { type: 'smoothstep', markerEnd: { type: MarkerType.ArrowClosed, color: 'var(--color-primary)' } }
 const fit = { padding: 0.18, maxZoom: 1.15 }
 
-export default function AgentCanvas() {
-  return <OpenExperiment table={db.savedWorkflows}>
-    {saved => <Canvas saved={saved} />} </OpenExperiment>
+export default function AgentCanvas({preset} : {preset?: Activity}) {
+  return <OpenExperiment table={db.savedWorkflows}>{saved => <Canvas saved={saved} preset={preset} />} </OpenExperiment>
 }
 
-function Canvas({saved}:{saved?: SavedWorkflow}) {
+function Canvas({saved, preset}:{saved?: SavedWorkflow; preset?: Activity}) {
   const { i18n } = useTranslation()
   const ar = i18n.resolvedLanguage !== 'en'
   const lang = ar ? 'ar' : 'en'
   const [compact] = useState(() => window.matchMedia('(max-width: 640px)').matches)
-  const [activity, setActivity] = useState<Activity>(saved?.activity ?? 'study')
+  const [activity, setActivity] = useState<Activity>(saved ? saved?.activity ?? 'study' : preset ?? 'study')
   const drafts = useRef(new Map<Activity, { nodes: AgentNode[]; edges: Edge[] }>())
   const initial = compact ? compactNodes : starterNodes
-  const [nodes, setNodes, onNodesChange] = useNodesState(saved?.nodes ?? initial)
-  const [edges, setEdges, onEdgesChange] = useEdgesState(saved?.edges ?? starterEdges)
+  const [graph] = useState(() => saved ?? (activity === 'study' ?
+    {nodes: initial,edges: starterEdges}
+    : exerciseGraph(activity, compact)
+  ))
+  const [nodes, setNodes, onNodesChange] = useNodesState(graph.nodes)
+  const [edges, setEdges, onEdgesChange] = useEdgesState(graph.edges)
   const [revision, setRevision] = useState(0)
   const playback = useWorkflowRun()
   const { report, status, busy } = playback

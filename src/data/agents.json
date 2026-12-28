@@ -1,0 +1,402 @@
+{
+  "id": "agents-and-ai-literacy",
+  "titleKey": "pathway.agents",
+  "introKey": "pathway.agentsIntro",
+  "level": "beginner",
+  "modules": [
+    {
+      "id": "agents-and-ai-literacy-basics",
+      "titleKey": "pathway.agents",
+      "lessons": [
+        {
+          "id": "check-ai-answers",
+          "topic": "check-ai-answers",
+          "durationMinutes": 5,
+          "content": {
+            "en": {
+              "title": "AI hallucinations",
+              "markdown": "A model can produce a convincing statement that is false or unsupported by the source. This is often called a **hallucination**. Names, dates, quotations and references deserve particular attention.\n\n## Check one claim at a time\n\n> Source — 40 students registered for the workshop.\n> Draft — 40 students registered for Thursday’s workshop in Room 3.\n\nSeparate the count, day and location. Only the count appears in the source. Ask for the lines supporting the other claims and check those lines yourself. If you have no second source, omit both details or mark them unknown.\n\n## Watch for invented explanations\n\nTwo events can happen together. A summary that claims one caused the other needs evidence beyond timing. Ask for a separate list of uncertainties."
+            },
+            "ar": {
+              "title": "هلوسة الذكاء الاصطناعي",
+              "markdown": "النموذج ممكن يعطيك عبارة مقنعة بس غلط أو ما إلها سند بالمصدر. هالظاهرة غالباً منسمّيها **هلوسة**. انتبه خصوصاً للأسماء والتواريخ والاقتباسات والمراجع.\n\n## راجع كل ادعاء لحاله\n\n> المصدر — سجّل ٤٠ طالب بالورشة.\n> المسوّدة — سجّل ٤٠ طالب بورشة الخميس بالقاعة ٣.\n\nافصل العدد واليوم والمكان. العدد وحده موجود بالمصدر. اطلب السطور اللي بتدعم باقي التفاصيل وراجعها بنفسك. إذا ما معك مصدر تاني، احذف اليوم والمكان أو اذكر إنّهن غير محدّدين.\n\n## انتبه للتفسيرات المخترعة\n\nممكن حدثين يصيروا بنفس الوقت. إذا الملخّص بيقول إنّ الأول سبّب التاني، لازم يكون في دليل غير التوقيت. اطلب قائمة منفصلة بالأمور غير المؤكّدة."
+            }
+          },
+          "challenges": [
+            {
+              "id": "check-ai-answers-check",
+              "instructionsKey": "road.choice",
+              "hints": [
+                {
+                  "id": "hint",
+                  "afterAttempts": 1,
+                  "textKey": "road.verifyhint"
+                },
+                {
+                  "id": "more",
+                  "afterAttempts": 2,
+                  "textKey": "road.verifymore"
+                }
+              ],
+              "activity": {
+                "kind": "quiz",
+                "passPercent": 100,
+                "questions": [
+                  {
+                    "id": "check-ai-answers",
+                    "promptKey": "road.verifyq",
+                    "explanationKey": "road.verifywhy",
+                    "response": {
+                      "kind": "single-choice",
+                      "choices": [
+                        {
+                          "id": "a",
+                          "textKey": "road.verifya"
+                        },
+                        {
+                          "id": "b",
+                          "textKey": "road.verifyb"
+                        },
+                        {
+                          "id": "c",
+                          "textKey": "road.verifyc"
+                        }
+                      ],
+                      "correctAnswerId": "b"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "visit-check-ai-answers",
+              "instructionsKey": "lessonLab.u16.task",
+              "activity": {
+                "kind": "lab",
+                "labId": "prompt",
+                "criteriaKeys": [
+                  "lessonLab.u16.criteria"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "temperature",
+          "topic": "temperature",
+          "durationMinutes": 5,
+          "content": {
+            "en": {
+              "title": "Temperature and sampling",
+              "markdown": "**Temperature** changes how strongly token selection favours high scores. With the same scores, a lower positive temperature concentrates probability on the leading tokens. A higher one spreads it more evenly.\n\n## Predict before sampling\n\nIn our five-drink example, coffee has the highest score. At 0.3 it should dominate most draws. At 1.5 other drinks get more chances, although coffee still leads in probability. At zero this simulator simply picks the highest score.\n\n## Probability and frequency\n\nA token with a 20% chance can appear three times in ten draws. With many independent draws, the observed share tends to approach its probability. Lower temperature can repeat the same wrong answer. Verify facts separately."
+            },
+            "ar": {
+              "title": "الحرارة وأخذ العيّنات",
+              "markdown": "**الحرارة** بتغيّر قديش الاختيار بيفضّل التوكنات الأعلى درجة. مع ثبات الدرجات، الحرارة الموجبة المنخفضة بتركّز الاحتمال عالخيارات الأولى، ورفعها بيقرّب الاحتمالات من بعضها.\n\n## توقّع قبل التجربة\n\nبمثال المشروبات الخمسة، القهوة إلها أعلى درجة. عند ٠٫٣ متوقّع تظهر بمعظم السحبات. عند ١٫٥ بتزيد فرص المشروبات التانية، مع إنّ احتمال القهوة بيضل الأعلى. عند الصفر المحاكي بيختار أعلى درجة مباشرة.\n\n## الاحتمال والتكرار\n\nتوكن احتماله ٢٠٪ ممكن يظهر تلات مرّات بعشر سحبات. مع عدد كبير من السحبات المستقلّة، النسبة المرصودة بتميل تقرّب من الاحتمال. خفض الحرارة ممكن يكرّر نفس الجواب الغلط. تحقّق من الحقائق بشكل مستقل."
+            }
+          },
+          "challenges": [
+            {
+              "id": "temperature-check",
+              "instructionsKey": "road.choice",
+              "hints": [
+                {
+                  "id": "hint",
+                  "afterAttempts": 1,
+                  "textKey": "lessonLab.u17.hint"
+                },
+                {
+                  "id": "more",
+                  "afterAttempts": 2,
+                  "textKey": "lessonLab.u17.more"
+                }
+              ],
+              "activity": {
+                "kind": "quiz",
+                "questions": [
+                  {
+                    "id": "temperature",
+                    "promptKey": "lessonLab.u17.q",
+                    "explanationKey": "lessonLab.u17.why",
+                    "response": {
+                      "kind": "single-choice",
+                      "choices": [
+                        {
+                          "id": "a",
+                          "textKey": "lessonLab.u17.o0"
+                        },
+                        {
+                          "id": "b",
+                          "textKey": "lessonLab.u17.o1"
+                        },
+                        {
+                          "id": "c",
+                          "textKey": "lessonLab.u17.o2"
+                        }
+                      ],
+                      "correctAnswerId": "a"
+                    }
+                  }
+                ],
+                "passPercent": 100
+              }
+            },
+            {
+              "id": "visit-temperature",
+              "instructionsKey": "lessonLab.u17.task",
+              "activity": {
+                "kind": "lab",
+                "labId": "temperature",
+                "criteriaKeys": [
+                  "lessonLab.u17.criteria"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ai-agents",
+          "topic": "ai-agents",
+          "durationMinutes": 6,
+          "content": {
+            "en": {
+              "title": "AI agents",
+              "markdown": "An **AI agent** uses a model to decide how to pursue a goal. It can select a tool, inspect the result and decide whether to continue. A workflow with fixed routes can simulate parts of that process.\n\n## Trace a study assistant\n\nA student wants a revision plan. The **trigger** starts a run. **Input** supplies a subject, **memory** keeps the last topic and a **condition** selects a route. A model can draft a plan. A tool could prepare a reminder and the output shows the result.\n\n## Decide where to stop\n\nA safe design stops when it has a draft, lacks required information or reaches an action limit. Preview a calendar entry and ask for approval before creating it. In this lab everything is simulated locally."
+            },
+            "ar": {
+              "title": "وكلاء الذكاء الاصطناعي",
+              "markdown": "**وكيل الذكاء الاصطناعي** بيستخدم نموذج ليقرّر كيف يوصل لهدف. ممكن يختار أداة، يراجع النتيجة ويقرّر إذا لازم يتابع. مسار بخطوات ثابتة بيقدر يحاكي أجزاء من هالعملية.\n\n## تتبّع مساعد للدراسة\n\nطالب بده خطة مراجعة. **البداية** بتشغّل المسار. **المدخلات** بتعطي المادة، و**الذاكرة** بتحتفظ بآخر موضوع، و**الشرط** بيحدّد المسار. النموذج ممكن يجهّز خطة والأداة تحضّر تذكير، وبتظهر النتيجة بالمخرجات.\n\n## حدّد وين لازم يتوقّف\n\nالتصميم المدروس بيتوقّف عند تجهيز المسوّدة أو نقص معلومة أساسية أو الوصول لحدّ الإجراءات. اعرض موعد التقويم وخد الموافقة قبل إنشائه. بهالمختبر كل شي محاكاة محلية."
+            }
+          },
+          "challenges": [
+            {
+              "id": "ai-agents-check",
+              "instructionsKey": "practice.taskTitle",
+              "hints": [
+                {
+                  "id": "hint",
+                  "afterAttempts": 1,
+                  "textKey": "lessonLab.u18.hint"
+                },
+                {
+                  "id": "more",
+                  "afterAttempts": 2,
+                  "textKey": "lessonLab.u18.more"
+                }
+              ],
+              "activity": {
+                "kind": "quiz",
+                "questions": [
+                  {
+                    "id": "ai-agents",
+                    "promptKey": "lessonLab.u18.q",
+                    "explanationKey": "lessonLab.u18.why",
+                    "response": {
+                      "kind": "multiple-choice",
+                      "choices": [
+                        {
+                          "id": "a",
+                          "textKey": "lessonLab.u18.o0"
+                        },
+                        {
+                          "id": "b",
+                          "textKey": "lessonLab.u18.o1"
+                        },
+                        {
+                          "id": "c",
+                          "textKey": "lessonLab.u18.o2"
+                        },
+                        {
+                          "id": "d",
+                          "textKey": "lessonLab.u18.o3"
+                        }
+                      ],
+                      "correctAnswerIds": [
+                        "b",
+                        "d"
+                      ]
+                    }
+                  }
+                ],
+                "passPercent": 100
+              }
+            },
+            {
+              "id": "visit-ai-agents",
+              "instructionsKey": "lessonLab.u18.task",
+              "activity": {
+                "kind": "lab",
+                "labId": "agents",
+                "criteriaKeys": [
+                  "lessonLab.u18.criteria"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "automation",
+          "topic": "automation",
+          "durationMinutes": 6,
+          "content": {
+            "en": {
+              "title": "Automation and branching",
+              "markdown": "**Automation** runs a repeatable process after an event. Some steps need only a rule. Others, such as drafting a reply, can benefit from a model. Choose the simplest step that meets the requirement.\n\n## Route a message\n\n> When an email arrives, check whether the subject contains “invoice”. If yes, label it Billing. Otherwise, label it General. Keep the original subject.\n\n“Invoice for July” should reach Billing. “What is the price?” should reach General under this rule. A message titled “Missing receipt” shows the limit of a keyword rule if the actual goal is to catch every billing issue.\n\n## Test both branches\n\nWrite the expected label before running each case. Inspect the first step where the actual result differs. If a real workflow can send messages, guard against processing the same event twice."
+            },
+            "ar": {
+              "title": "الأتمتة والتفرّع",
+              "markdown": "**الأتمتة** بتشغّل عملية قابلة للتكرار بعد حدث معيّن. بعض الخطوات بيكفيها شرط واضح، وخطوات مثل صياغة ردّ ممكن تستفيد من نموذج. اختَر أبسط خطوة بتحقّق المطلوب.\n\n## وجّه الرسالة\n\n> وقت يوصل إيميل، افحص إذا العنوان فيه كلمة «فاتورة». إذا موجودة، صنّفه «الفوترة»، وإذا غايبة صنّفه «عام». حافظ على العنوان الأصلي.\n\n«فاتورة تمّوز» لازم توصل للفوترة، و«قديش السعر؟» بتروح للعام حسب القاعدة. عنوان «إيصال مفقود» بيبيّن حدود الاعتماد على كلمة وحدة إذا الهدف أوسع وبيشمل كل مشاكل الدفع.\n\n## اختبر الفرعين\n\nاكتب التصنيف المتوقّع قبل تشغيل كل حالة. راجع أول خطوة اختلفت فيها النتيجة. إذا المسار الحقيقي بيرسل رسائل، تأكّد إنّه ما بيعالج نفس الحدث مرّتين."
+            }
+          },
+          "challenges": [
+            {
+              "id": "automation-check",
+              "instructionsKey": "pathway.order",
+              "hints": [
+                {
+                  "id": "hint",
+                  "afterAttempts": 1,
+                  "textKey": "lessonLab.u19.hint"
+                },
+                {
+                  "id": "more",
+                  "afterAttempts": 2,
+                  "textKey": "lessonLab.u19.more"
+                }
+              ],
+              "activity": {
+                "kind": "quiz",
+                "questions": [
+                  {
+                    "id": "automation",
+                    "promptKey": "lessonLab.u19.q",
+                    "explanationKey": "lessonLab.u19.why",
+                    "response": {
+                      "kind": "ordering",
+                      "items": [
+                        {
+                          "id": "a",
+                          "textKey": "lessonLab.u19.o0"
+                        },
+                        {
+                          "id": "b",
+                          "textKey": "lessonLab.u19.o1"
+                        },
+                        {
+                          "id": "c",
+                          "textKey": "lessonLab.u19.o2"
+                        },
+                        {
+                          "id": "d",
+                          "textKey": "lessonLab.u19.o3"
+                        }
+                      ],
+                      "correctOrder": [
+                        "c",
+                        "d",
+                        "a",
+                        "b"
+                      ]
+                    }
+                  }
+                ],
+                "passPercent": 100
+              }
+            },
+            {
+              "id": "visit-automation",
+              "instructionsKey": "lessonLab.u19.task",
+              "activity": {
+                "kind": "lab",
+                "labId": "agents",
+                "criteriaKeys": [
+                  "lessonLab.u19.criteria"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "responsible-ai",
+          "topic": "responsible-ai",
+          "durationMinutes": 6,
+          "content": {
+            "en": {
+              "title": "Responsible AI use",
+              "markdown": "A student team wants to publish a story about workshop feedback. The original form contains names, phone numbers and private comments. A useful first decision is what to leave out before any tool sees the text.\n\n## Before sharing input\n\nUse only information you have permission to share. For a practice draft, replace personal records with fictional examples. Check whether a combination of details could still identify someone.\n\n## Before using output\n\n- Check numbers and quotations against the source. Never attribute a generated quote to a real participant.\n- Look for groups missing from the sample. Two positive comments cannot represent the whole class.\n- Follow the course or publication rules for disclosing AI assistance. Choose a person to approve the final draft.\n\n**Decision:** if a claim cannot be verified or permission is unclear, stop and ask. Drafting a post and approving its publication are separate actions."
+            },
+            "ar": {
+              "title": "الاستخدام المسؤول للذكاء الاصطناعي",
+              "markdown": "فريق طلابي بده ينشر قصّة عن آراء المشاركين بورشة. الاستمارة فيها أسماء وأرقام هواتف وتعليقات خاصة. أول قرار مهم هو شو لازم تستبعد قبل ما تعطي النص لأي أداة.\n\n## قبل مشاركة المدخلات\n\nاستخدم بس معلومات عندك إذن بمشاركتها. لمسودة تدريبية استبدل السجلّات الشخصية بأمثلة خيالية. تأكّد إنّ جمع عدّة تفاصيل ما بيكشف هوية شخص.\n\n## قبل استخدام النتيجة\n\n- طابق الأرقام والاقتباسات مع المصدر. لا تنسب اقتباس مولّد لمشارك حقيقي.\n- انتبه لمين غايب عن العيّنة. تعليقين إيجابيين ما بيمثّلوا الصف كلّه.\n- اتّبع قواعد الدورة أو جهة النشر بخصوص توضيح استخدام الذكاء الاصطناعي. حدّد شخص يوافق على المسوّدة النهائية.\n\n**القرار:** إذا ما قدرت تتأكّد من ادعاء أو الإذن مو واضح، توقّف واسأل. كتابة المسوّدة والموافقة على نشرها خطوتين منفصلتين."
+            }
+          },
+          "challenges": [
+            {
+              "id": "responsible-ai-check",
+              "instructionsKey": "practice.taskTitle",
+              "hints": [
+                {
+                  "id": "hint",
+                  "afterAttempts": 1,
+                  "textKey": "lessonLab.u20.hint"
+                },
+                {
+                  "id": "more",
+                  "afterAttempts": 2,
+                  "textKey": "lessonLab.u20.more"
+                }
+              ],
+              "activity": {
+                "kind": "quiz",
+                "questions": [
+                  {
+                    "id": "responsible-ai",
+                    "promptKey": "lessonLab.u20.q",
+                    "explanationKey": "lessonLab.u20.why",
+                    "response": {
+                      "kind": "multiple-choice",
+                      "choices": [
+                        {
+                          "id": "a",
+                          "textKey": "lessonLab.u20.o0"
+                        },
+                        {
+                          "id": "b",
+                          "textKey": "lessonLab.u20.o1"
+                        },
+                        {
+                          "id": "c",
+                          "textKey": "lessonLab.u20.o2"
+                        },
+                        {
+                          "id": "d",
+                          "textKey": "lessonLab.u20.o3"
+                        }
+                      ],
+                      "correctAnswerIds": [
+                        "a",
+                        "c"
+                      ]
+                    }
+                  }
+                ],
+                "passPercent": 100
+              }
+            },
+            {
+              "id": "visit-responsible-ai",
+              "instructionsKey": "lessonLab.u20.task",
+              "activity": {
+                "kind": "lab",
+                "labId": "agents",
+                "criteriaKeys": [
+                  "lessonLab.u20.criteria"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

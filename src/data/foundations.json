@@ -10,16 +10,16 @@
       "lessons": [
         {
           "id": "what-is-ai",
-          "topic": "models",
+          "topic": "what-is-ai",
           "durationMinutes": 4,
           "content": {
-            "ar": {
-              "title": "شو يعني ذكاء اصطناعي؟",
-              "markdown": "عندك ملاحظات محاضرة وبدك تراجعها. فيك تستخدم الذكاء الاصطناعي لترتيبها حسب الموضوع أو لتوليد أسئلة جديدة. شو الفرق؟\n\n## التصنيف والتوليد\n\nنموذج التصنيف بيختار فئة من خيارات محدّدة. النموذج التوليدي بيبني محتوى جديد بناءً على الأنماط اللي تعلّمها والطلب اللي أعطيته ياه.\n\n> «صنّف الفقرة كتعريف أو مثال» مهمة تصنيف. «اكتب سؤال من الفقرة» مهمة توليد.\n\n## جرّب بنفسك\n\nاختَر فقرة من ملاحظاتك. اكتب اسم الموضوع، وبعدين حوّل الفقرة لسؤال. أي خطوة أنتجت نص جديد؟"
-            },
             "en": {
               "title": "What is AI?",
-              "markdown": "You have a page of lecture notes. AI can sort them by topic or turn them into new practice questions. What changes between these tasks?\n\n## Classification and generation\n\nA classifier picks a category from a set of options. A generative model creates content using patterns it learned and the instructions you give it.\n\n> “Label this paragraph as a definition or an example” asks for classification. “Write a question about this paragraph” asks for generation.\n\n## Try it yourself\n\nPick a paragraph. Assign it a topic, then turn it into a question. Which step required new wording?"
+              "markdown": "Your inbox moves a message to spam. A study app writes a question about a paragraph. Both can use **artificial intelligence (AI)**, software that draws inferences from inputs to make predictions, recommendations or new content.\n\n## What does the system learn?\n\nIn machine learning, a model learns patterns from examples. A spam filter might learn from thousands of messages people have labelled. If a real invitation uses words common in ads, the filter might still get it wrong.\n\n## Two tasks for one note\n\n> The library closes at six on Saturday.\n\n**Classify** the note as “opening hours” or “membership”. Now **generate** a question with the answer “six”. The first task has fixed labels. The second allows many phrasings. In both cases you can check the answer against the note."
+            },
+            "ar": {
+              "title": "شو يعني ذكاء اصطناعي؟",
+              "markdown": "بريدك الإلكتروني نقل رسالة لمجلّد الرسائل المزعجة، وتطبيق الدراسة كتب سؤال عن فقرة. التنين ممكن يستخدموا **الذكاء الاصطناعي**، يعني برامج بتستنتج من المدخلات حتى تتوقّع نتيجة، أو تقترح خيار، أو تولّد محتوى.\n\n## شو بيتعلّم النظام؟\n\nبالتعلّم الآلي، النموذج بيتعلّم أنماط من أمثلة. فلتر البريد ممكن يتدرّب على آلاف الرسائل اللي صنّفها الناس. إذا دعوة حقيقية استخدمت كلمات منتشرة بالإعلانات، ممكن يخطئ بتصنيفها.\n\n## مهمّتين لنفس الملاحظة\n\n> المكتبة بتسكّر الساعة ستة يوم السبت.\n\n**صنّف** الملاحظة ضمن «أوقات الدوام» أو «العضوية». بعدين **ولّد** سؤال جوابه «الساعة ستة». بالمهمّة الأولى عندك خيارات محدّدة، وبالتانية في أكتر من صياغة صحيحة. بالحالتين فيك تراجع الجواب بالرجوع للملاحظة."
             }
           },
           "challenges": [
@@ -67,21 +67,105 @@
                   }
                 ]
               }
+            },
+            {
+              "id": "visit-what-is-ai",
+              "instructionsKey": "lessonLab.u1.task",
+              "activity": {
+                "kind": "lab",
+                "labId": "prompt",
+                "criteriaKeys": [
+                  "lessonLab.u1.criteria"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "what-is-an-llm",
+          "topic": "what-is-an-llm",
+          "durationMinutes": 5,
+          "content": {
+            "en": {
+              "title": "What is a large language model?",
+              "markdown": "A **large language model (LLM)** is a neural network trained on large collections of text. Its many adjustable numbers, called parameters, help it estimate which pieces of text fit a context.\n\n## Training and use\n\nDuring training, a model might see “Please close the …” and try to predict the next piece. Comparing predictions with the training text lets the training process adjust the parameters. Repeating this over many examples teaches patterns in language.\n\nWhen you use the model, it applies the learned patterns to your current input. Giving it a fact in the chat can change its answer immediately without changing the model’s parameters.\n\n## What can it know about you?\n\nAsk “Which room is my next class in?” Without a timetable or access to a calendar, a plausible room number is a guess. Supply “Physics, Room B12” and ask it to extract the room instead."
+            },
+            "ar": {
+              "title": "شو هو النموذج اللغوي الكبير (LLM)؟",
+              "markdown": "**النموذج اللغوي الكبير (LLM)** شبكة عصبية تدرّبت على كمّيات كبيرة من النصوص. فيها أعداد قابلة للتعديل اسمها معاملات، بتساعدها تقدّر أي أجزاء من النص ممكن تناسب السياق.\n\n## التدريب والاستخدام\n\nخلال التدريب ممكن يشوف النموذج «لو سمحت سكّر…» ويحاول يتوقّع الجزء التالي. بمقارنة التوقّع مع النص الأصلي، عملية التدريب بتعدّل المعاملات. تكرار هالخطوة على أمثلة كتيرة بيساعده يتعلّم أنماط اللغة.\n\nوقت تستخدم النموذج، بيطبّق الأنماط اللي تعلّمها على طلبك الحالي. إذا أعطيته معلومة بالمحادثة ممكن يتغيّر جوابه فوراً من دون ما تتغيّر معاملاته.\n\n## شو بيعرف عنك؟\n\nاسأله «بأي قاعة محاضرتي الجاية؟». إذا ما معه برنامجك ولا عنده وصول للتقويم، أي رقم معقول ممكن يكون تخمين. أعطه «فيزياء، قاعة B12» واطلب منه يستخرج القاعة."
+            }
+          },
+          "challenges": [
+            {
+              "id": "what-is-an-llm-check",
+              "instructionsKey": "road.choice",
+              "hints": [
+                {
+                  "id": "hint",
+                  "afterAttempts": 1,
+                  "textKey": "lessonLab.u2.hint"
+                },
+                {
+                  "id": "more",
+                  "afterAttempts": 2,
+                  "textKey": "lessonLab.u2.more"
+                }
+              ],
+              "activity": {
+                "kind": "quiz",
+                "questions": [
+                  {
+                    "id": "what-is-an-llm",
+                    "promptKey": "lessonLab.u2.q",
+                    "explanationKey": "lessonLab.u2.why",
+                    "response": {
+                      "kind": "single-choice",
+                      "choices": [
+                        {
+                          "id": "a",
+                          "textKey": "lessonLab.u2.o0"
+                        },
+                        {
+                          "id": "b",
+                          "textKey": "lessonLab.u2.o1"
+                        },
+                        {
+                          "id": "c",
+                          "textKey": "lessonLab.u2.o2"
+                        }
+                      ],
+                      "correctAnswerId": "c"
+                    }
+                  }
+                ],
+                "passPercent": 100
+              }
+            },
+            {
+              "id": "visit-what-is-an-llm",
+              "instructionsKey": "lessonLab.u2.task",
+              "activity": {
+                "kind": "lab",
+                "labId": "tokenizer",
+                "criteriaKeys": [
+                  "lessonLab.u2.criteria"
+                ]
+              }
             }
           ]
         },
         {
           "id": "how-models-write",
-          "topic": "tokens",
-          "durationMinutes": 4,
+          "topic": "how-models-write",
+          "durationMinutes": 5,
           "content": {
-            "ar": {
-              "title": "كيف بيكتب النموذج؟",
-              "markdown": "جرّب تكمّل جملة «لما برد الجو لبست…». ممكن تقول جاكيت أو كنزة. السياق بيخلّي بعض الكلمات أرجح من غيرها.\n\n## من أجزاء صغيرة لجواب كامل\n\nالنموذج اللغوي بيقسّم النص لوحدات اسمها **توكنات**. التوكن ممكن يكون كلمة، جزء منها أو علامة ترقيم. بيقدّر احتمالات التوكن التالي، بيختار واحد، وبيرجع بيكرّر الخطوة.\n\n> «عاصمة فرنسا هي…» إلها تكملة متوقّعة. بس سهولة توقّع كلمة ما بتضمن صحّة كل جواب.\n\n## جرّب بنفسك\n\nافتح مختبر التوكنات وجرّب جملتين بنفس المعنى بالعربي والإنجليزي. قارن التقديرات."
-            },
             "en": {
-              "title": "How a model writes",
-              "markdown": "Finish “When it got cold, I put on my…” You could say coat or sweater. Context makes some continuations more likely.\n\n## From tokens to an answer\n\nA language model breaks text into **tokens**. A token can be a word, part of a word or punctuation. The model estimates probabilities for the next token, selects one and repeats the process.\n\n> “The capital of France is…” has a predictable continuation. A likely continuation is no guarantee of factual accuracy.\n\n## Try it yourself\n\nTry two sentences with the same meaning in Arabic and English in the tokenizer lab. Compare the estimates."
+              "title": "How AI generates text",
+              "markdown": "Imagine the unfinished sentence “Every morning, I like to drink …”. Coffee, tea and water all fit. A language model generates a continuation through a series of small choices.\n\n## One step at a time\n\n1. The model reads the available text as **tokens**, units that may be words, pieces of words or punctuation.\n2. It assigns a score to each possible next token. A decoding rule turns those scores into a choice.\n3. The selected token joins the input. The updated sentence changes the next prediction.\n\n## Why the first choice matters\n\nAfter “coffee”, a continuation such as “with milk” may become likely. After “water”, “with ice” might fit better. The process repeats until a stop signal or a limit ends the reply. A fluent continuation can still contain a false claim."
+            },
+            "ar": {
+              "title": "كيف بيولّد الذكاء الاصطناعي نص؟",
+              "markdown": "تخيّل جملة «كل صباح، بحب اشرب…». القهوة والشاي والمي كلّها خيارات معقولة. النموذج اللغوي بيكمّل الجملة من خلال سلسلة اختيارات صغيرة.\n\n## خطوة بخطوة\n\n1. النموذج بيقرأ النص المتاح على شكل **توكنات**، وحدات ممكن تكون كلمات أو أجزاء كلمات أو علامات ترقيم.\n2. بيعطي كل توكن محتمل درجة، وطريقة الاختيار بتحدّد كيف نختار واحد من هالدرجات.\n3. التوكن المختار بينضاف للنص. الجملة الجديدة بتأثّر على التوقّع اللي بعدها.\n\n## ليش أول اختيار مهم؟\n\nبعد «قهوة» ممكن تصير «مع حليب» تكملة مرجّحة، وبعد «مي» ممكن «مع تلج» تناسب أكتر. العملية بتتكرّر لحدّ ما توصل لإشارة توقّف أو لحدّ طول الجواب. حتى الجملة السلسة ممكن تتضمّن معلومة غلط."
             }
           },
           "challenges": [
@@ -129,190 +213,169 @@
                   }
                 ]
               }
-            }
-          ]
-        },
-        {
-          "id": "give-ai-context",
-          "topic": "source",
-          "durationMinutes": 5,
-          "content": {
-            "ar": {
-              "title": "شو بيعرف عن ملاحظاتك؟",
-              "markdown": "إذا قلت للنموذج «اختبرني بمحاضرة مبارح»، كيف رح يعرف شو أخدتوا؟\n\n## حدّد المصدر\n\nافتح محادثة جديدة. انسخ الجزء المطلوب من ملاحظاتك بعد حذف الأسماء والبيانات الخاصة. حدّد شو لازم يعمل النموذج إذا المعلومة ناقصة.\n\n> اعتمد بس على النص التالي. إذا الجواب مو موجود، اكتب «غير مذكور». النص: بيتحوّل الماء من سائل لغاز بالتبخّر.\n\n## جرّب بنفسك\n\nاسأل عن اسم العملية، وبعدين عن درجة الحرارة. أي جواب موجود بالنص؟"
             },
-            "en": {
-              "title": "What can the model see?",
-              "markdown": "If you say “Quiz me on yesterday’s lecture,” how will the model know what you covered?\n\n## Give it a source\n\nOpen a fresh chat. Paste the relevant excerpt after removing names and private details. Tell the model what to do when a detail is missing.\n\n> Use only this note. If the answer is missing, say “not stated.” Note: Water turns from liquid to gas through evaporation.\n\n## Try it yourself\n\nAsk for the name of the process, then ask for the temperature. Which answer does the note contain?"
-            }
-          },
-          "challenges": [
             {
-              "id": "give-ai-context-check",
-              "instructionsKey": "road.choice",
-              "hints": [
-                {
-                  "id": "hint",
-                  "afterAttempts": 1,
-                  "textKey": "road.sourcehint"
-                },
-                {
-                  "id": "more",
-                  "afterAttempts": 2,
-                  "textKey": "road.sourcemore"
-                }
-              ],
+              "id": "visit-how-models-write",
+              "instructionsKey": "lessonLab.u3.task",
               "activity": {
-                "kind": "quiz",
-                "passPercent": 100,
-                "questions": [
-                  {
-                    "id": "give-ai-context",
-                    "promptKey": "road.sourceq",
-                    "explanationKey": "road.sourcewhy",
-                    "response": {
-                      "kind": "single-choice",
-                      "choices": [
-                        {
-                          "id": "a",
-                          "textKey": "road.sourcea"
-                        },
-                        {
-                          "id": "b",
-                          "textKey": "road.sourceb"
-                        },
-                        {
-                          "id": "c",
-                          "textKey": "road.sourcec"
-                        }
-                      ],
-                      "correctAnswerId": "c"
-                    }
-                  }
+                "kind": "lab",
+                "labId": "temperature",
+                "criteriaKeys": [
+                  "lessonLab.u3.criteria"
                 ]
               }
             }
           ]
         },
         {
-          "id": "check-ai-answers",
-          "topic": "verify",
+          "id": "tokens",
+          "topic": "tokens",
           "durationMinutes": 5,
           "content": {
-            "ar": {
-              "title": "دقّق بالجواب",
-              "markdown": "الملاحظات بتقول «شارك ١٢ طالب بالورشة». النموذج كتب «شارك ١٢ طالب يوم الخميس». من وين إجت كلمة الخميس؟\n\n## اربط كل ادّعاء بدليل\n\nقسّم الجواب لمعلومات صغيرة. ارجع للمصدر وحدّد الجملة اللي بتدعم كل معلومة. إذا ما لقيت دليل، احذف التفصيل أو تحقّق منه بمصدر موثوق.\n\n> عدد المشاركين مدعوم بالنص. يوم الورشة غير مذكور، حتى لو كان الجواب واثق.\n\n## جرّب بنفسك\n\nراجع هالجواب: «شارك ١٢ طالب بالورشة المجانية». أي كلمة بدها دليل إضافي؟"
-            },
             "en": {
-              "title": "Check the answer",
-              "markdown": "Your notes say “12 students attended the workshop.” The model writes “12 students attended on Thursday.” Where did Thursday come from?\n\n## Match each claim to evidence\n\nSplit the answer into claims. Find a line in the source supporting each one. Remove unsupported details or check them against a reliable source.\n\n> The attendance count is supported. The day is missing, however confident the answer sounds.\n\n## Try it yourself\n\nReview “12 students attended the free workshop.” Which word needs more evidence?"
+              "title": "Tokens and token IDs",
+              "markdown": "A **tokenizer** converts text into a sequence of IDs from a vocabulary. An encoding defines the vocabulary and the rules for splitting the text. Decoding the full sequence reconstructs the text.\n\n## Why counting words fails\n\nCompare `code`, ` code` and `Code!`. The leading space, capital letter and punctuation can all affect the split. Even if two counts match, the IDs can differ.\n\nSome encodings split the bytes of a single Arabic character across tokens. Decoding each piece in isolation can display a replacement symbol. Decode the pieces together and check the original word.\n\n## Compare fairly\n\nKeep the encoding fixed while comparing “Good morning” with “صباح الخير”. Then switch encoding and repeat. The result describes these phrases in these encodings. It cannot establish a fixed cost ratio between languages."
+            },
+            "ar": {
+              "title": "التوكنات ومعرّفاتها",
+              "markdown": "**محلّل التوكنات** بيحوّل النص لسلسلة معرّفات من قاموس. الترميز بيحدّد القاموس وقواعد تقسيم النص، وفكّ ترميز السلسلة الكاملة بيرجّع النص.\n\n## ليش عدّ الكلمات ما بيكفي؟\n\nقارن بين `code` و` code` و`Code!`. المسافة بالبداية، والحرف الكبير، وعلامة التعجّب ممكن يغيّروا التقسيم. حتى لو العدد متساوي، المعرّفات ممكن تختلف.\n\nبعض الترميزات بتقسّم بايتات الحرف العربي الواحد بين أكتر من توكن. إذا فكّيت ترميز كل جزء لحاله ممكن تشوف رمز بديل. فكّ ترميز الأجزاء مع بعض وقارنها بالكلمة الأصلية.\n\n## كيف تقارن؟\n\nثبّت الترميز وقارن «صباح الخير» مع «Good morning». غيّر الترميز وكرّر التجربة. النتيجة بتوصف هالعبارتين بهالترميزين، وما فيك تعمّم منها نسبة تكلفة ثابتة بين اللغتين."
             }
           },
           "challenges": [
             {
-              "id": "check-ai-answers-check",
-              "instructionsKey": "road.choice",
+              "id": "tokens-check",
+              "instructionsKey": "practice.taskTitle",
               "hints": [
                 {
                   "id": "hint",
                   "afterAttempts": 1,
-                  "textKey": "road.verifyhint"
+                  "textKey": "lessonLab.u4.hint"
                 },
                 {
                   "id": "more",
                   "afterAttempts": 2,
-                  "textKey": "road.verifymore"
+                  "textKey": "lessonLab.u4.more"
                 }
               ],
               "activity": {
                 "kind": "quiz",
-                "passPercent": 100,
                 "questions": [
                   {
-                    "id": "check-ai-answers",
-                    "promptKey": "road.verifyq",
-                    "explanationKey": "road.verifywhy",
+                    "id": "tokens",
+                    "promptKey": "lessonLab.u4.q",
+                    "explanationKey": "lessonLab.u4.why",
                     "response": {
-                      "kind": "single-choice",
+                      "kind": "multiple-choice",
                       "choices": [
                         {
                           "id": "a",
-                          "textKey": "road.verifya"
+                          "textKey": "lessonLab.u4.o0"
                         },
                         {
                           "id": "b",
-                          "textKey": "road.verifyb"
+                          "textKey": "lessonLab.u4.o1"
                         },
                         {
                           "id": "c",
-                          "textKey": "road.verifyc"
+                          "textKey": "lessonLab.u4.o2"
+                        },
+                        {
+                          "id": "d",
+                          "textKey": "lessonLab.u4.o3"
                         }
                       ],
-                      "correctAnswerId": "b"
+                      "correctAnswerIds": [
+                        "a",
+                        "d"
+                      ]
                     }
                   }
+                ],
+                "passPercent": 100
+              }
+            },
+            {
+              "id": "visit-tokens",
+              "instructionsKey": "lessonLab.u4.task",
+              "activity": {
+                "kind": "lab",
+                "labId": "tokenizer",
+                "criteriaKeys": [
+                  "lessonLab.u4.criteria"
                 ]
               }
             }
           ]
         },
         {
-          "id": "build-study-cards",
-          "topic": "cards",
-          "durationMinutes": 7,
+          "id": "context-windows",
+          "topic": "context-windows",
+          "durationMinutes": 5,
           "content": {
-            "ar": {
-              "title": "مشروعك الأول: بطاقات مراجعة",
-              "markdown": "صار وقت تجمع الخطوات بمشروع صغير. رح تعمل بطاقتين فيك تختبر حالك فيهن وتراجع مصدر كل جواب.\n\n## اكتب الطلب وجرّبه\n\nاستخدم هالملاحظات: التبخّر تحوّل السائل لغاز. التكاثف تحوّل الغاز لسائل.\n\n1. اطلب بطاقتين، كل وحدة عن عملية مختلفة.\n2. حدّد الحقول: السؤال، الجواب، والدليل من النص.\n3. طابق كل دليل مع الملاحظات وصحّح أي خطأ.\n\n> سؤال: شو اسم تحوّل الغاز لسائل؟ **الجواب:** التكاثف. **الدليل:** «التكاثف تحوّل الغاز لسائل».\n\n## جرّب بنفسك\n\nاكتب البطاقة التانية بنفسك. غطّي الجواب وجرّب تحلّها، وبعدين كرّر التجربة مع فقرة من دراستك."
-            },
             "en": {
-              "title": "First project: study cards",
-              "markdown": "Combine the steps into a small project. Make two cards you can use to test yourself and trace each answer to its source.\n\n## Write and test the prompt\n\nUse these notes: Evaporation changes liquid into gas. Condensation changes gas into liquid.\n\n1. Ask for two cards, one per process.\n2. Specify three fields: question, answer and supporting quote.\n3. Compare each quote with the notes and fix any errors.\n\n> Question: What changes gas into liquid? **Answer:** Condensation. **Evidence:** “Condensation changes gas into liquid.”\n\n## Try it yourself\n\nWrite the second card yourself. Cover the answer and try it, then repeat with a paragraph from your own notes."
+              "title": "Context windows",
+              "markdown": "A **context window** limits how many tokens a model can consider in one request. The app may include instructions, previous messages, retrieved documents and tool results along with your question.\n\n## Leave room for the reply\n\nIn this example, input and output share a 4,096-token window. Reserve 600 tokens for the answer. Instructions and history use another 496 tokens.\n\n> 4,096 − 600 − 496 = **3,000 tokens** left for the document.\n\nA 3,200-token document is 200 tokens over budget. Remove duplicated paragraphs or split the request. Actual systems can impose separate output limits and extra formatting costs. A large window alone cannot guarantee the right detail will be used."
+            },
+            "ar": {
+              "title": "نوافذ السياق",
+              "markdown": "**نافذة السياق** بتحدّد عدد التوكنات اللي النموذج بيقدر يتعامل معها بطلب واحد. التطبيق ممكن يضيف تعليمات ورسائل سابقة ومستندات ونتائج أدوات مع سؤالك.\n\n## اترك مساحة للجواب\n\nبهالمثال المدخلات والمخرجات بيتشاركوا نافذة من ٤٠٩٦ توكن. احجز ٦٠٠ للجواب، والتعليمات والمحادثة السابقة بيستهلكوا ٤٩٦ توكن كمان.\n\n> بيضل للمستند **٣٠٠٠ توكن** بعد ما نطرح ٦٠٠ و٤٩٦ من ٤٠٩٦.\n\nمستند من ٣٢٠٠ توكن بيتجاوز الميزانية بـ٢٠٠. احذف الفقرات المكرّرة أو قسّم الطلب. الأنظمة الفعلية ممكن تحطّ حدّ منفصل للجواب وتضيف تكلفة للتنسيق. كبر النافذة لحاله ما بيضمن استخدام التفصيل الصح."
             }
           },
           "challenges": [
             {
-              "id": "build-study-cards-check",
-              "instructionsKey": "road.choice",
+              "id": "context-windows-check",
+              "instructionsKey": "pathway.fields",
               "hints": [
                 {
                   "id": "hint",
                   "afterAttempts": 1,
-                  "textKey": "road.cardshint"
+                  "textKey": "lessonLab.u5.hint"
                 },
                 {
                   "id": "more",
                   "afterAttempts": 2,
-                  "textKey": "road.cardsmore"
+                  "textKey": "lessonLab.u5.more"
                 }
               ],
               "activity": {
                 "kind": "quiz",
-                "passPercent": 100,
                 "questions": [
                   {
-                    "id": "build-study-cards",
-                    "promptKey": "road.cardsq",
-                    "explanationKey": "road.cardswhy",
+                    "id": "context-windows",
+                    "promptKey": "lessonLab.u5.q",
+                    "explanationKey": "lessonLab.u5.why",
                     "response": {
-                      "kind": "single-choice",
-                      "choices": [
+                      "kind": "structured-text",
+                      "fields": [
                         {
                           "id": "a",
-                          "textKey": "road.cardsa"
+                          "labelKey": "lessonLab.u5.o0",
+                          "accepted": [
+                            "6000"
+                          ]
                         },
                         {
                           "id": "b",
-                          "textKey": "road.cardsb"
-                        },
-                        {
-                          "id": "c",
-                          "textKey": "road.cardsc"
+                          "labelKey": "lessonLab.u5.o1",
+                          "accepted": [
+                            "300"
+                          ]
                         }
-                      ],
-                      "correctAnswerId": "a"
+                      ]
                     }
                   }
+                ],
+                "passPercent": 100
+              }
+            },
+            {
+              "id": "visit-context-windows",
+              "instructionsKey": "lessonLab.u5.task",
+              "activity": {
+                "kind": "lab",
+                "labId": "tokenizer",
+                "criteriaKeys": [
+                  "lessonLab.u5.criteria"
                 ]
               }
             }

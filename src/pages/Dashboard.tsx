@@ -16,7 +16,7 @@ import { useCourseCopy, usePlayground } from '@/layout/preferences'
 import { readXP, subscribeXP } from '@/db/storage'
 import { LabGrid } from './Labs'
 import {dashboardData} from '../db/experiments'
-import { continueLearning, readXp, subscribeXP } from '@/db/storage'
+import { continueLearning } from '@/db/storage'
 import {levelProgress, recentBadges, studyWeek, xpPerLevel} from '../engine/dashboard'
 import '../styles/dashboard.css'
 
@@ -142,12 +142,12 @@ function CourseProgress() {
         <div className="desk-row">
             <h2>{t('desk.courses')}</h2>
             <Link className="text-link" to="/learn">
-            {('desk.all')} <ArrowRight className="directional" size={16}/>
+            {t('desk.all')} <ArrowRight className="directional" size={16}/>
             </Link>
         </div>
-        {courses.map((course, index) => {
+        {courses.map((course) => {
             const {count} = progress(course, completed)
-            const Icon = index === 0 ? Sparkles : MessageSquareText 
+            const Icon = course.icon
             return <Link key={course.id} className="desk-course" to={'/learn/' + course.id}>
                 <span className="desk-icon">
                     <Icon size={21} />
@@ -173,14 +173,21 @@ function CourseProgress() {
 
 function ActivityCard() {
     const {t, i18n} = useTranslation()
+    const {count} = useSyncExternalStore(subscribeXP, readXP)
     const {days, current, today} = useSyncExternalStore(subscribeAchievements, readAchievements)
     const week = studyWeek(today, days)
     const lang = i18n.resolvedLanguage
     const weekday = new Intl.DateTimeFormat(lang, {weekday: 'short', timeZone: 'UTC'})
     const narrow = new Intl.DateTimeFormat(lang, {weekday: 'narrow', timeZone: 'UTC'})
-    const full = new Intl.DateTimeFormat(lang, {dataStyle: 'long', timeZone: 'UTC'})
-    return <Card className="desk-box desk-activity">
+    const full = new Intl.DateTimeFormat(lang, {dateStyle: 'long', timeZone: 'UTC'})
+    return <Card className="desk-box desk-activity justify-center gap-[1.5rem]">
         <h2>{t('desk.activity')}</h2>
+        <dl className="grid grid-cols-2 gap-3 text-sm">
+            {(['lesson', 'challenge'] as const).map(type => <div key={type}>
+                <dt>{t(`xp.${type}`)}</dt>
+                <dd className="text-xl font-bold text-primary">{count[type]}</dd>
+            </div>)}
+        </dl>
         <div className="desk-fire" title={t('badges.current')}>
             <Flame className="tone-temperature" size={21} />
             {t('badges.current')} · {t('badges.days', {count: current})}
@@ -231,7 +238,7 @@ function RecentAchievements() {
         </div>}
         {latest.map(({id, date}) => {
             const Icon = badgeIcons[id]
-            return <div className="dask-entry" key={id}>
+            return <div className="desk-entry" key={id}>
                 <span className="desk-icon">
                     <Icon size={19}/>
                 </span>
@@ -254,7 +261,7 @@ function Experiments({data} : {data:
     return <Card className="desk-box desk-files">
         <div className="desk-row">
             <h2>{t('desk.experiments')}</h2>
-            {items.length > 3 && <Button variant="ghost" size="sm" aria-expanded={expended}
+            {items.length > 3 && <Button variant="ghost" size="sm" aria-expanded={expanded}
             onClick={() => setExpanded(!expanded)}>
               {expanded ? t('desk.less') : t('desk.more', {count: items.length})}    
             </Button>}
@@ -281,7 +288,8 @@ function Experiments({data} : {data:
                     <Icon size={19} />
                 </span>
                 <div>
-                    <strong>{t(`desk.${kind}`)} · {new Date(updatedAt).toLocaleDateString(i18n.resolvedLanguage, {dataStyle: 'medium'})} </strong>
+                    <strong><bdi>{title}</bdi></strong>
+                    <small>{t(`desk.${kind}`)} · {new Date(updatedAt).toLocaleDateString(i18n.resolvedLanguage, {dateStyle: 'medium'})} </small>
                 </div>
                 <ChevronRight className="directional" size={18}/>
             </Link>
@@ -296,7 +304,7 @@ export function Dashboard(){
     const date = new Date(today * 86_400_000)
     return <div className="desk">
         <header className="desk-row">
-            <Greeting name={date?.name}/>
+            <Greeting name={data?.name}/>
             <time dateTime={date.toISOString().slice(0,10)}>
               <CalendarDays size={17} />
               {date.toLocaleDateString(i18n.resolvedLanguage, {dateStyle: 'full', timeZone: 'UTC'})}
@@ -313,7 +321,9 @@ export function Dashboard(){
         <section>
             <div className="section-header">
                 <h2>{t('shell.explore')}</h2>
-                <Link className="text-link" to="/labs">{t('shell.allLabs')}</Link>
+                <Link className="text-link" to="/labs">{t('shell.allLabs')}
+                <ArrowRight className="directional" size={17}/>
+                </Link>
 
             </div>
             <LabGrid featured/>

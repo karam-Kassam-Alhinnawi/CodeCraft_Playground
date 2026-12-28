@@ -8,11 +8,14 @@ import { usePlayground } from '../layout/preferences'
 import {XPBreakdown} from '../components/Experience'
 import {AchievementGrid} from '../components/Achievements'
 export {Dashboard} from './Dashboard'
+import { useSyncExternalStore } from 'react'
+import {readXP, subscribeXP} from '../db/storage'
 
 export function  Achievements() {
   const { t } = useTranslation()
   const { completed } = usePlayground()
-  const left = Math.min(...courses.map(course => progress(course, completed).remaining))
+  const {count} = useSyncExternalStore(subscribeXP, readXP)
+  const left = count.course ? 0 : Math.min(...courses.map(course => progress(course, completed).remaining))
   
   return (
     <>

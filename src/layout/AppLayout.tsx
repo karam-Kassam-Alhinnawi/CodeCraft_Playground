@@ -1,7 +1,7 @@
 import {useLayoutEffect, useRef, useState} from 'react'
 import {useTranslation} from 'react-i18next'
 import {Outlet, useLocation} from 'react-router-dom'
-import {AchievementNotice} from '../components/Achievements'
+import {AchievementNotice} from '../components/Achievements.tsx'
 import {Navbar} from './Navbar'
 import { MobileNavigation, Sidebar } from './Navigation.tsx'
 import {useProgress, useTheme} from './preferences.ts'

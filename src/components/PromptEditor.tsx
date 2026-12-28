@@ -9,7 +9,7 @@ import {Button, Card, Tabs, Textarea} from './ui'
 import '../styles/prompt-editor.css'
 import {db, type SavedPrompt} from '../db/database'
 import {OpenExperiment, SaveExperiment} from './Experiments'
-import { initial } from '@/engine/verification'
+
 
 const templates = [
   ['quiz', ClipboardList],
@@ -35,16 +35,14 @@ function measure(text: string, language: string){
     return {characters, words}
 }
 
-export function PromptEditor() {
-  return <OpenExperiment table={db.savedPrompts}>
-    {initial => <Editor initial={initial} />}
-  </OpenExperiment>
+export function PromptEditor({preset} : {preset?: Exercise}) {
+  return <OpenExperiment table={db.savedPrompts}> {initial => <Editor initial={initial} preset={preset} />} </OpenExperiment>
 }
 
-function Editor({initial}: {initial?: SavedPrompt}) {
+function Editor({initial, preset}: {initial?: SavedPrompt; preset?: Exercise}) {
   const {t, i18n} = useTranslation()
   const [draft, setDraft] = useState<Draft>(initial?.draft ??{})
-  const [exercise, setExercise] = useState<Exercise | "">(initial?.exercise ?? "")
+  const [exercise, setExercise] = useState<Exercise | "">(initial?.exercise ?? preset ?? "")
   const [mode, setMode] = useState<string>(initial?.mode ?? (initial  && !initial.draft ? 'editor' : 'builder'))
   const [text, setText] = useState(initial?.text ?? "")
 

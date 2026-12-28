@@ -8,7 +8,7 @@ export function useTheme() {
     const [theme, setTheme] = useState(() => {
         const saved = getSettings().theme 
         if(saved === 'dark' || saved === 'light') return saved
-        return window.matchMedia('(prefers-colors-scheme: dark)').matches ? 'dark' : 'light'
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
     })
 
     useLayoutEffect(() => {
@@ -31,7 +31,7 @@ export function useProgress() {
 
     useLayoutEffect(() => {
         function refresh(event: StorageEvent) {
-            if(event.key === 'codecraft-playground:lesson' || event.key === null) setCompleted(readCompleted())
+            if(event.key === 'codecraft-playground:lessons' || event.key === null) setCompleted(readCompleted())
         }
         window.addEventListener('storage', refresh)
         return () => window.removeEventListener('storage', refresh)
@@ -58,7 +58,7 @@ export function usePlayground() {
 export function useCourseCopy() {
     const {t} = useTranslation()
     return (course: Track) => ({
-        title: t(course.titleKey as 'road.title' | 'course.title'),
-        intro: t(course.introKey as 'road.intro' | 'course.intro')
+        title: t(course.titleKey as 'road.title' | 'course.title' | 'pathway.context' | 'pathway.agents'),
+        intro: t(course.introKey as 'road.intro' | 'course.intro' | 'pathway.contextIntro' | 'pathway.agentsIntro')
     })
 }

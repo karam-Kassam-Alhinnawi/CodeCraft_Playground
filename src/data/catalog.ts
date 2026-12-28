@@ -1,8 +1,11 @@
 import {z} from 'zod'
-import foundations from './foundations.json'
-import {Blocks, Layers, MessageSquareText, SlidersHorizontal, Workflow} from 'lucide-react'
+import {Blocks, Layers, MessageSquareText, BrainCircuit,SlidersHorizontal, Workflow} from 'lucide-react'
 import curriculum from './curriculum.json'
 import {courseSchema} from './lessonSchema'
+
+import foundations from './foundations.json'
+import context from './context.json'
+import agents from './agents.json'
 
 export const labs =[
     {id: 'prompt', icon: MessageSquareText},
@@ -21,11 +24,13 @@ const result = z.array(courseSchema).refine(items=> {
 
 'Course, lesson and challenge IDs must be unique across the catalog'
 
-).safeParse([foundations, curriculum])
+).safeParse([foundations, curriculum, context, agents])
 
 export const curriculumError = result.error
 
-export const courses = (result.data ?? []).map(course => ({
+const courseIcons = [BrainCircuit, MessageSquareText, Layers, Workflow]
+export const courses = (result.data ?? []).map((course, index) => ({
+    icon: courseIcons[index] ?? BrainCircuit, 
     ...course, lessons: course.modules.flatMap(unit => unit.lessons),
 }))
 
@@ -53,5 +58,17 @@ export function loadLesson(id: string | undefined, completed: readonly string[])
         lesson, course, current, locked: !accessible(lesson), position: index + 1,
         previous: accessible(course.lessons[index-1]),
         next: accessible(course.lessons[index+1])
+    }
+}
+
+export function lessonLab(lesson: typeof lessons[number]){
+    const item = lesson.challenges?.find(c => c.activity.kind === 'lab')
+    if(!item || item.activity.kind !== 'lab') return 
+    const {labId} = item.activity
+    const lab = labs.find(l => l.id === labId)
+    if(!lab) return
+    return {
+        ...lab, task: item.instructionsKey, criteria: item.activity.criteriaKeys,
+        to: `/labs/${lab.id}?lesson=${lesson.id}`,
     }
 }

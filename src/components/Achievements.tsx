@@ -1,7 +1,7 @@
 import {useEffect, useState, useSyncExternalStore} from 'react'
 import {useTranslation} from 'react-i18next'
 import {Link} from 'react-router-dom'
-import {ArrowRight, BookOpenCheck, CheckCricle2, Flame, Layers, LockKeyhole, MessageSquareText, Trophy, Workflow, X} from 'lucide-react'
+import {ArrowRight, BookOpenCheck, CheckCircle2, Flame, Layers, LockKeyhole, MessageSquareText, Trophy, Workflow, X} from 'lucide-react'
 import {onUnlock, readAchievements, subscribeAchievements} from '../db/achievementStore'
 import {badgeIds, targets, type BadgeId} from '../engine/achievements'
 import {ProgressBar} from './ui'
