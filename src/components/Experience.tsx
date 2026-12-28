@@ -1,4 +1,4 @@
-import {useEffect, useState, useSyncExternalStore, useSynsExternalStore} from 'react'
+import {useEffect, useState, useSyncExternalStore} from 'react'
 import {useTranslation} from 'react-i18next'
 import {Link} from 'react-router-dom'
 import {BookOpen, Crosshair, GraduationCap, Layers, Medal, X, Zap} from 'lucide-react'

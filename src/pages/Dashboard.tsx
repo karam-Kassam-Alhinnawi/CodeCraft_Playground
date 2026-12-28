@@ -4,7 +4,7 @@ import {useTranslation} from 'react-i18next'
 import {Link} from 'react-router-dom'
 import {
     ArrowRight, BookOpen, BookOpenCheck, CalendarDays, Check, ChevronRight, Clock3, Flame,
-    Layers, MessageSquareText, Pencil, Sparkles, Trophy, Workflow, Zap
+    Layers, MessageSquareText, Pencil, Trophy, Workflow, Zap
 } from 'lucide-react'
 
 import {PathArt} from '../components/PageElements'

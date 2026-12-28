@@ -14,6 +14,10 @@ export type BadgeId = keyof typeof targets
 export const badgeIds = Object.keys(targets) as BadgeId[]
 export type Unlocks = Partial <Record<BadgeId, string>>
 
+export function validUnlockDate(date?: string): date is string {
+    return Boolean(date && Number.isFinite(Date.parse(date)))
+}
+
 export function studyDay(date = new Date()) {
     return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000
 }
@@ -69,5 +73,5 @@ export function evaluateAchievements(facts: Facts, days: readonly number[], earn
             added.push(id)
         }
     }
-    return {unlocked, added, current, best, today, activeToday: days.includes(today), values}
+    return {unlocked, added, current, days, best, today, activeToday: days.includes(today), values}
 }

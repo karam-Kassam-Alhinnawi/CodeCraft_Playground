@@ -1,7 +1,7 @@
 const text = (en: string, ar: string) => ({en, ar})
 const check = (en: string, ar: string, pattern: RegExp) => ({label: text(en, ar), pattern})
 
-const workshop = check('AI workshop ', 'ورشة ذكاء اصطناعي', /ai workshop | workshop (?:on|about) ai |ل?ورشة (?:عمل )?(?:عن |لل)?(?:ال)?ذكاء (?:ال)?اصطناعي/u)
+const workshop = check('AI workshop', 'ورشة ذكاء اصطناعي', /ai workshop|workshop (?:on|about) ai|ل?ورشة (?:عمل )?(?:عن |لل)?(?:ال)?ذكاء (?:ال)?اصطناعي/u)
 const beginners = check('For beginners', 'للمبتدئين', /beginners?|(?:لل|ال|ل)?مبتدي(?:ين|ون)?/u)
 const table = check('Use a table', 'استخدم جدول', /table|tabular|(?:ب|بال|ال)?جدول/u)
 const article = text(

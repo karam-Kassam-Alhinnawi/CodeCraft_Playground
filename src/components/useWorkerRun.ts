@@ -1,5 +1,6 @@
 import {useCallback, useEffect, useRef, useState} from 'react'
 import type {Edge} from '@xyflow/react'
+import { recordWorkflow } from '@/db/achievementStore';
 import {executeWorkflow, type AgentNode, type Memory, type Run} from '../engine/agentWorkflow'
 
 const empty = (): Run => ({
@@ -23,7 +24,10 @@ export function useWorkflowRun() {
         const frame = active.next()
         if(frame.done) {
             iterator.current = null
-            if(!frame.value.error) memory.current = frame.value.memory
+            if(!frame.value.error){ memory.current = frame.value.memory
+
+                if(frame.value.output?.trim()) recordWorkflow()
+            }
             setStatus('idle')
             setReport(frame.value)
             return

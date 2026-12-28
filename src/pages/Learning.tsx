@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { Album, ArrowLeft, ArrowRight, CheckCircle2, LockKeyhole, Play } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CheckCircle2, LockKeyhole, Play } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router-dom'
 import { ChallengeEngine } from '../components/ChallengeEngine'
@@ -215,7 +215,7 @@ export function Lesson() {
             </Link>
           ) : (
             <Link className="text-link" to={completed.length === lessons.length ? '/dashboard' : '/learn'}>
-              {t(completed.length === lesson.length ? 'shell.return' : 'road.all')}
+              {t(completed.length === lessons.length ? 'shell.return' : 'road.all')}
             </Link>
           )
           

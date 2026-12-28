@@ -36,7 +36,9 @@ function measure(text: string, language: string){
 }
 
 export function PromptEditor({preset} : {preset?: Exercise}) {
-  return <OpenExperiment table={db.savedPrompts}> {initial => <Editor initial={initial} preset={preset} />} </OpenExperiment>
+  return <OpenExperiment table={db.savedPrompts}> 
+  {initial => <Editor initial={initial} preset={preset} />} 
+  </OpenExperiment>
 }
 
 function Editor({initial, preset}: {initial?: SavedPrompt; preset?: Exercise}) {

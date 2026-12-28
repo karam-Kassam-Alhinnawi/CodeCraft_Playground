@@ -52,7 +52,7 @@ type Challenge = {
 export const challenges: Record<Exercise, Challenge> = {
     support: {
         title: copy('Customer support automation', 'أتمتة خدمة العملاء'),
-        brief: copy('Edit the Condition so messages containing "refunt" go to a human. For other order questions, draft a reply asking for the order number.',  'عدّل الشرط حتى تتحوّل الرسائل اللي فيها كلمة «استرجاع» لموظف الدعم. لباقي الاستفسارات، حضّر مسودة رد بتطلب رقم الطلب.'),
+        brief: copy('Edit the Condition so messages containing "refund" go to a human. For other order questions, draft a reply asking for the order number.',  'عدّل الشرط حتى تتحوّل الرسائل اللي فيها كلمة «استرجاع» لموظف الدعم. لباقي الاستفسارات، حضّر مسودة رد بتطلب رقم الطلب.'),
         hint: copy('The starter keyword "order" also catches routine questions. Look for the request type instead.', 
                 'كلمة «طلب» موجودة كمان بالاستفسارات العادية. دور على الكلمة اللي بتحدّد نوع المشكلة.'
         ),

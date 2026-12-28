@@ -50,7 +50,7 @@ export function Labs() {
 
 const promptTasks: Partial<Record<string, Exercise>> = {
   'define-the-task': 'quiz', 'providing-examples': 'caption', 'adding-constraints': 'airport',
-  'chooise-the-format': 'json', 'add-context': 'quiz', 'check-ai-answers': 'summary'
+  'choose-the-format': 'json', 'add-context': 'quiz', 'check-ai-answers': 'summary'
 }
 
 const contextTasks: Partial<Record<string, ExerciseId>> = {

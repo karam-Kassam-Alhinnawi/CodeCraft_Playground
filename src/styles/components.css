@@ -194,7 +194,7 @@
         padding: var(--cc-space-2) var(--cc-space-3);
         border: var(--cc-border-width) solid var(--cc-border-strong);
         border-radius:var(--cc-radius-sm);
-        color: var(--color-surface-container-lowest);
+        color: var(--color-on-surface);
         background: var(--color-surface-container-lowest);
         font-size: 1rem;
         transition: border-color var(--cc-transition-fast);

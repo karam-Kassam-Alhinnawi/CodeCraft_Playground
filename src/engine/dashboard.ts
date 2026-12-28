@@ -1,4 +1,4 @@
-import {badgeIds, type Unlocks} from './achievements'
+import {badgeIds, validUnlockDate, type Unlocks} from './achievements'
 
 export const xpPerLevel = 250
 
@@ -11,7 +11,7 @@ export function levelProgress(total: number) {
 export function recentBadges(unlocked: Unlocks) {
     return badgeIds.flatMap(id => {
         const date = unlocked[id]
-        return date ? [{id, date}] : []
+        return validUnlockDate(date) ? [{id, date}] : []
     }).sort((a,b) => Date.parse(b.date) - Date.parse(a.date)).slice(0,3)
 }
 

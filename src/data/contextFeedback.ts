@@ -39,8 +39,21 @@ export const contextFeedback: Record<ExerciseId, Guide> = {
             brand: pair('Color and photography choices make the page recognizable as this bakery.', 'الألوان وصور الخبز بتعطي الصفحة هوية المخبز.'),
             feedback: pair('Testers missed the footer link. The ordering action needs to stay within reach.',' المستخدمين ما انتبهوا للرابط بآخر الصفحة. لازم زر الطلب يضل بمتناولهم.'),
         },
-        output: pair(`I'm sorry your order is late. Tracking for K-204 hasn't updated in 72 hours, beyond our 48-hour threshold. I'll open an inquiry with the carrier now and share their update. They haven't confirmed a delivery date yet.`,       'منعتذر عن تأخير طلبك K-204. مرّت 72 ساعة على آخر تحديث، وهي أكتر من مهلة الـ48 ساعة. رح نفتح استفسار مع شركة الشحن هلّق ونخبرك بأول تحديث. لسه ما أكّدوا موعد التوصيل.'),
+        output: pair('Build one mobile-first bakery page. Switch between Arabic RTL and English LTR. Show real bread photos, the menu and opening hours in dark brown on cream. Keep a prominent WhatsApp order button visible while scrolling.',
+'صمّم صفحة واحدة للمخبز تبدأ من شاشة الموبايل. بدّل بين العربية من اليمين والإنجليزية من اليسار. اعرض صور حقيقية للخبز والقائمة وساعات الدوام بنص بني غامق على خلفية كريمية. خلّي زر الطلب عبر واتساب واضح وثابت أثناء التمرير.'),
+
     },
+
+        support: {
+      why: {
+        feedback: pair('The customer asks what happens next. A tracking update alone leaves that unanswered.', 'العميل عم يسأل عن الخطوة الجاية. تحديث التتبّع لحاله ما بيجاوب على سؤاله.'),
+        company: pair('The last scan tells you whether the order qualifies for an inquiry.', 'وقت آخر تحديث بيحدّد إذا صار فينا نفتح استفسار.'),
+        requirements: pair('The policy defines when to contact the carrier and who can approve a refund.', 'السياسة بتحدّد إمتى نتواصل مع شركة الشحن ومين بيقدر يوافق على استرجاع المبلغ.'),
+      },
+      output: pair('I’m sorry your order is late. Tracking for K-204 hasn’t updated in 72 hours, beyond our 48-hour threshold. I’ll open an inquiry with the carrier now and share their update. They haven’t confirmed a delivery date yet.',
+        'منعتذر عن تأخير طلبك K-204. مرّت 72 ساعة على آخر تحديث، وهي أكتر من مهلة الـ48 ساعة. رح نفتح استفسار مع شركة الشحن هلّق ونخبرك بأول تحديث. لسه ما أكّدوا موعد التوصيل.'),
+    },
+
 
     social: {
         why: {

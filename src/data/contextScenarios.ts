@@ -61,7 +61,7 @@ export const scenarios = {
         ),
         hint: copy('Which design would prevent a phone user from browsing the menu in Arabic?', 'أي تصميم بيمنع مستخدم الموبايل من تصفّح القائمة بالعربي؟'),
         rules: {first: 'requirements', required:
-            ['requirements', 'brand'], taskCard: ['feedback'], irrelevant:
+            ['requirements', 'brand'], taskCards: ['feedback'], irrelevant:
             ['company', 'irrelevant'], conflicts: ['conflict']
         },
         cards: {

@@ -24,7 +24,9 @@ const defaults = { type: 'smoothstep', markerEnd: { type: MarkerType.ArrowClosed
 const fit = { padding: 0.18, maxZoom: 1.15 }
 
 export default function AgentCanvas({preset} : {preset?: Activity}) {
-  return <OpenExperiment table={db.savedWorkflows}>{saved => <Canvas saved={saved} preset={preset} />} </OpenExperiment>
+  return <OpenExperiment table={db.savedWorkflows}>
+    {saved => <Canvas saved={saved} preset={preset} />} 
+    </OpenExperiment>
 }
 
 function Canvas({saved, preset}:{saved?: SavedWorkflow; preset?: Activity}) {

@@ -130,7 +130,7 @@ function AttemptHistory({id, questions, translate}: {
                   {t('practice.attemptNo', {n: attemptNumber})} · <bdi>{Math.round(submission.score)}%</bdi>
                 </strong>
                 <time dateTime={submission.submittedAt}>
-                  {new Date(submission.submittedAt).toLocaleString(i18n.resolvedLanguage, {dataStyle: 'medium', timeStyle: 'short'})}
+                  {new Date(submission.submittedAt).toLocaleString(i18n.resolvedLanguage, {dateStyle: 'medium', timeStyle: 'short'})}
                 </time>
               </div>
 
@@ -145,7 +145,7 @@ function AttemptHistory({id, questions, translate}: {
                         <span key={j}>
                           {response.kind === 'ordering' && (j+1) + '.'}
                           {response.kind === 'structured-text' && translate(response.fields[j].labelKey) + '.'}
-                          <bdi>{options ? translate(options.textKey) : value}</bdi>
+                          <bdi>{option ? translate(option.textKey) : value}</bdi>
                         </span>
                       )
                     })}
@@ -173,8 +173,8 @@ export function ChallengeEngine({ lessonId, quiz, instructionsKey, challengeId, 
   const fresh = () => questions.map(q => initial(q.response))
  const [restored] = useState(() => {
   const draft = readDraft(challengeId)
-  const value = restore(questions, draft?.answers)
-  return {values, checked: Boolean(values && draft?.value)}
+  const values = restore(questions, draft?.answers)
+  return {values, checked: Boolean(values && draft?.checked)}
  })
 
  const [answers, setAnswers] = useState(() => restored.values ?? fresh())

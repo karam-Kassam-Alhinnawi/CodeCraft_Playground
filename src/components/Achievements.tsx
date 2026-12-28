@@ -3,9 +3,9 @@ import {useTranslation} from 'react-i18next'
 import {Link} from 'react-router-dom'
 import {ArrowRight, BookOpenCheck, CheckCircle2, Flame, Layers, LockKeyhole, MessageSquareText, Trophy, Workflow, X} from 'lucide-react'
 import {onUnlock, readAchievements, subscribeAchievements} from '../db/achievementStore'
-import {badgeIds, targets, type BadgeId} from '../engine/achievements'
+import {badgeIds, targets, validUnlockDate, type BadgeId} from '../engine/achievements'
 import {ProgressBar} from './ui'
-// import '../styles/'
+import '../styles/achievement.css'
 
 const badges = {
     'first-lesson': {icon: BookOpenCheck, to: '/learn'},
@@ -16,11 +16,37 @@ const badges = {
     'seven-day-streak': {icon: Flame, to: '/dashboard'}
 }
 
+export function AchievementNotice(){
+    const {t} = useTranslation()
+    const [ids, setIds] = useState<BadgeId[]>([])
+    useEffect(() => onUnlock(added => setIds(previous => [...new Set([...previous, ...added])])), [])
+    useEffect(() => {
+        if(!ids.length) return
+        const timer = window.setTimeout(() => setIds([]), 5000)
+        return () => window.clearTimeout(timer)
+    }, [ids])
+
+    return (
+        <div role="status" aria-atomic="true" className="badge-notices">
+            {ids.length > 0 && <div className="badge-toast">
+              <Trophy aria-hidden="true"/>
+              <Link to="/achievements" title={t('badges.open')} onClick={() => setIds([])}>
+               <small>{t('badges.notice')}</small>
+               <strong>{ids.map(id => t(`badges.${id}.title`)).join(' · ')}</strong>
+              </Link>   
+              <button type="button" aria-label={t(`badges.close`)} onClick={() => setIds([])}>
+                <X size={18} aria-hidden="true"/>
+              </button>
+            </div>}
+        </div>
+    )
+}
+
 export function AchievementGrid() {
     const {t, i18n} = useTranslation()
     const {unlocked, values, activeToday, current} = useSyncExternalStore(subscribeAchievements, readAchievements)
     const earned = badgeIds.filter(id => unlocked[id]).length
-    const format = new Intl.DateTimeFormat(i18n.resolvedLanguage, {dataStyle: 'medium'})
+    const format = new Intl.DateTimeFormat(i18n.resolvedLanguage, {dateStyle: 'medium'})
     return (
         <section className="badge-collection" aria-label={t('badges.collection')}>
             <div className="badge-summary">
@@ -64,7 +90,7 @@ export function AchievementGrid() {
 
                             <h3>{t(`badges.${id}.title`)}</h3>
                             <p>{t(`badges.${id}.body`)}</p>
-                            {date ? <time dataTime={date} >{format.format(new Date(date))}</time>
+                            { date ? (validUnlockDate(date) && <time dateTime={date}>{format.format(new Date(date))}</time>)
                             : <Link to={to} className="badge-next" aria-label={t(`badges.${id}.title`)}>
                                 <bdi dir="ltr">
                                     {amount} / {targets[id]}
